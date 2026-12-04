@@ -1,0 +1,171 @@
+package expo.modules.standaloneruntime
+
+import android.content.Context
+import android.os.Build
+import com.flyfishxu.kadb.Kadb
+import com.flyfishxu.kadb.mdns.KadbMdnsAndroid
+import com.flyfishxu.kadb.mdns.MdnsStatus
+import java.io.File
+
+object AdbShellManager {
+  @Volatile private var mdns: KadbMdnsAndroid? = null
+  @Volatile private var kadb: Kadb? = null
+  @Volatile private var connectedHost: String? = null
+  @Volatile private var connectedPort: Int? = null
+  @Volatile private var cachedUid: String? = null
+  @Volatile private var lastError: String? = null
+
+  private val lock = Any()
+
+  fun startDiscovery(context: Context): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+      lastError = "Wireless Debugging mDNS discovery requires Android 11+"
+      return false
+    }
+    synchronized(lock) {
+      if (mdns == null) {
+        mdns = KadbMdnsAndroid(context.applicationContext)
+      }
+      mdns?.start()
+      return true
+    }
+  }
+
+  fun stopDiscovery(): Boolean {
+    synchronized(lock) {
+      mdns?.stop()
+      return true
+    }
+  }
+
+  fun getDiscoveryState(): Map<String, Any> {
+    val current = mdns
+    if (current == null) {
+      return mapOf(
+        "running" to false,
+        "pairDevices" to emptyList<Map<String, Any>>(),
+        "connectDevices" to emptyList<Map<String, Any>>()
+      )
+    }
+    val state = current.state.value
+    val pairDevices = state.pairDevices.map { ep ->
+      mapOf(
+        "name" to ep.name,
+        "host" to ep.host,
+        "port" to ep.port,
+        "type" to "pair"
+      )
+    }
+    val connectDevices = state.connectDevices.map { ep ->
+      mapOf(
+        "name" to ep.name,
+        "host" to ep.host,
+        "port" to ep.port,
+        "type" to "connect"
+      )
+    }
+    return mapOf(
+      "running" to (state.status == MdnsStatus.STARTED),
+      "pairDevices" to pairDevices,
+      "connectDevices" to connectDevices
+    )
+  }
+
+  fun pair(host: String, port: Int, pairingCode: String): Boolean {
+    return try {
+      lastError = null
+      Kadb.pair(host.trim(), port, pairingCode.trim())
+      true
+    } catch (t: Throwable) {
+      lastError = t.message ?: t.javaClass.simpleName
+      throw t
+    }
+  }
+
+  fun connect(host: String, port: Int): Map<String, Any?> {
+    synchronized(lock) {
+      try {
+        lastError = null
+        kadb?.close()
+        val client = Kadb.create(host.trim(), port)
+        val idRes = client.shell("id")
+        if (idRes.exitCode != 0 && idRes.output.isBlank()) {
+          client.close()
+          throw IllegalStateException("ADB shell handshake failed: ${idRes.errorOutput}")
+        }
+        kadb = client
+        connectedHost = host.trim()
+        connectedPort = port
+        cachedUid = idRes.output.trim().ifBlank { "uid=2000(shell)" }
+      } catch (t: Throwable) {
+        kadb = null
+        connectedHost = null
+        connectedPort = null
+        cachedUid = null
+        lastError = t.message ?: t.javaClass.simpleName
+      }
+      return getStatus()
+    }
+  }
+
+  fun disconnect(): Boolean {
+    synchronized(lock) {
+      runCatching { kadb?.close() }
+      kadb = null
+      connectedHost = null
+      connectedPort = null
+      cachedUid = null
+      return true
+    }
+  }
+
+  fun isConnected(): Boolean {
+    val client = kadb ?: return false
+    return runCatching { client.connectionCheck() }.getOrDefault(false)
+  }
+
+  fun getStatus(): Map<String, Any?> {
+    val alive = isConnected()
+    if (!alive && kadb != null) {
+      synchronized(lock) {
+        runCatching { kadb?.close() }
+        kadb = null
+        cachedUid = null
+      }
+    }
+    return mapOf(
+      "connected" to alive,
+      "host" to if (alive) connectedHost else null,
+      "port" to if (alive) connectedPort else null,
+      "uid" to if (alive) cachedUid else null,
+      "lastError" to lastError
+    )
+  }
+
+  fun execShell(command: String): Map<String, Any> {
+    val client = kadb ?: throw IllegalStateException("Shizuku/ADB shell is not connected")
+    if (!client.connectionCheck()) {
+      throw IllegalStateException("Shizuku/ADB connection dropped; reconnect first")
+    }
+    val res = client.shell(command)
+    return mapOf(
+      "exitCode" to res.exitCode,
+      "stdout" to res.output,
+      "stderr" to res.errorOutput
+    )
+  }
+
+  fun pushFile(localPath: String, remotePath: String): Boolean {
+    val client = kadb ?: throw IllegalStateException("Shizuku/ADB shell is not connected")
+    client.push(File(localPath), remotePath)
+    return true
+  }
+
+  fun pullFile(remotePath: String, localPath: String): Boolean {
+    val client = kadb ?: throw IllegalStateException("Shizuku/ADB shell is not connected")
+    val outFile = File(localPath)
+    outFile.parentFile?.mkdirs()
+    client.pull(outFile, remotePath)
+    return true
+  }
+}

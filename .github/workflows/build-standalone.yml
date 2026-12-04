@@ -1,0 +1,70 @@
+name: Build Standalone OpenCode APK (ARM64)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch: {}
+
+jobs:
+  build-standalone:
+    runs-on: ubuntu-latest
+    env:
+      SENTRY_DISABLE_AUTO_UPLOAD: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            android/.gradle
+          key: ${{ runner.os }}-gradle-standalone-${{ hashFiles('android/**/*.gradle*', 'modules/**/*.gradle*') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-standalone-
+
+      - name: Install JS dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Download Bionic ARM64 opencode binary
+        run: |
+          mkdir -p android/app/src/main/jniLibs/arm64-v8a
+          curl -fsSL -L https://github.com/bd-loser/opencode-bionic/releases/latest/download/opencode \
+            -o android/app/src/main/jniLibs/arm64-v8a/libopencode.so
+          curl -fsSL -L https://github.com/bd-loser/opencode-bionic/releases/latest/download/SHA256SUMS \
+            -o /tmp/opencode-SHA256SUMS
+          EXPECTED=$(grep ' opencode$' /tmp/opencode-SHA256SUMS | awk '{print $1}')
+          ACTUAL=$(sha256sum android/app/src/main/jniLibs/arm64-v8a/libopencode.so | awk '{print $1}')
+          echo "Expected: $EXPECTED"
+          echo "Actual:   $ACTUAL"
+          test -n "$EXPECTED" && test "$EXPECTED" = "$ACTUAL"
+          chmod +x android/app/src/main/jniLibs/arm64-v8a/libopencode.so
+
+      - name: Build Standalone ARM64 Release APK
+        working-directory: android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+
+      - name: Upload Standalone APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: opencode-mobile-standalone-arm64
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
