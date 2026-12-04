@@ -1,14 +1,25 @@
 package expo.modules.standaloneruntime
 
 import android.content.Context
+import android.net.nsd.NsdManager
+import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import com.flyfishxu.kadb.Kadb
-import com.flyfishxu.kadb.mdns.KadbMdnsAndroid
-import com.flyfishxu.kadb.mdns.MdnsStatus
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 object AdbShellManager {
-  @Volatile private var mdns: KadbMdnsAndroid? = null
+  private const val SERVICE_PAIR = "_adb-tls-pairing._tcp."
+  private const val SERVICE_CONNECT = "_adb-tls-connect._tcp."
+
+  @Volatile private var nsdManager: NsdManager? = null
+  @Volatile private var discoveryRunning = false
+  @Volatile private var pairListener: NsdManager.DiscoveryListener? = null
+  @Volatile private var connectListener: NsdManager.DiscoveryListener? = null
+
+  private val pairEndpoints = ConcurrentHashMap<String, Map<String, Any>>()
+  private val connectEndpoints = ConcurrentHashMap<String, Map<String, Any>>()
+
   @Volatile private var kadb: Kadb? = null
   @Volatile private var connectedHost: String? = null
   @Volatile private var connectedPort: Int? = null
@@ -23,55 +34,81 @@ object AdbShellManager {
       return false
     }
     synchronized(lock) {
-      if (mdns == null) {
-        mdns = KadbMdnsAndroid(context.applicationContext)
-      }
-      mdns?.start()
+      if (discoveryRunning) return true
+      val mgr = context.applicationContext.getSystemService(NsdManager::class.java)
+      nsdManager = mgr
+      pairEndpoints.clear()
+      connectEndpoints.clear()
+
+      val pListener = createListener(mgr, pairEndpoints, "pair")
+      val cListener = createListener(mgr, connectEndpoints, "connect")
+      pairListener = pListener
+      connectListener = cListener
+
+      mgr.discoverServices(SERVICE_PAIR, NsdManager.PROTOCOL_DNS_SD, pListener)
+      mgr.discoverServices(SERVICE_CONNECT, NsdManager.PROTOCOL_DNS_SD, cListener)
+      discoveryRunning = true
       return true
+    }
+  }
+
+  private fun createListener(
+    mgr: NsdManager,
+    target: ConcurrentHashMap<String, Map<String, Any>>,
+    type: String
+  ): NsdManager.DiscoveryListener {
+    return object : NsdManager.DiscoveryListener {
+      override fun onDiscoveryStarted(regType: String) {}
+      override fun onDiscoveryStopped(serviceType: String) {}
+      override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
+        runCatching { mgr.stopServiceDiscovery(this) }
+      }
+      override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {
+        runCatching { mgr.stopServiceDiscovery(this) }
+      }
+      override fun onServiceLost(serviceInfo: NsdServiceInfo) {
+        target.remove(serviceInfo.serviceName)
+      }
+      @Suppress("DEPRECATION")
+      override fun onServiceFound(serviceInfo: NsdServiceInfo) {
+        mgr.resolveService(serviceInfo, object : NsdManager.ResolveListener {
+          override fun onResolveFailed(info: NsdServiceInfo, errorCode: Int) {}
+          override fun onServiceResolved(info: NsdServiceInfo) {
+            val host = info.host?.hostAddress ?: return
+            if (info.port <= 0) return
+            target[info.serviceName] = mapOf(
+              "name" to info.serviceName,
+              "host" to host,
+              "port" to info.port,
+              "type" to type
+            )
+          }
+        })
+      }
     }
   }
 
   fun stopDiscovery(): Boolean {
     synchronized(lock) {
-      mdns?.stop()
+      val mgr = nsdManager
+      pairListener?.let { runCatching { mgr?.stopServiceDiscovery(it) } }
+      connectListener?.let { runCatching { mgr?.stopServiceDiscovery(it) } }
+      pairListener = null
+      connectListener = null
+      discoveryRunning = false
       return true
     }
   }
 
   fun getDiscoveryState(): Map<String, Any> {
-    val current = mdns
-    if (current == null) {
-      return mapOf(
-        "running" to false,
-        "pairDevices" to emptyList<Map<String, Any>>(),
-        "connectDevices" to emptyList<Map<String, Any>>()
-      )
-    }
-    val state = current.state.value
-    val pairDevices = state.pairDevices.map { ep ->
-      mapOf(
-        "name" to ep.name,
-        "host" to ep.host,
-        "port" to ep.port,
-        "type" to "pair"
-      )
-    }
-    val connectDevices = state.connectDevices.map { ep ->
-      mapOf(
-        "name" to ep.name,
-        "host" to ep.host,
-        "port" to ep.port,
-        "type" to "connect"
-      )
-    }
     return mapOf(
-      "running" to (state.status == MdnsStatus.STARTED),
-      "pairDevices" to pairDevices,
-      "connectDevices" to connectDevices
+      "running" to discoveryRunning,
+      "pairDevices" to pairEndpoints.values.toList(),
+      "connectDevices" to connectEndpoints.values.toList()
     )
   }
 
-  fun pair(host: String, port: Int, pairingCode: String): Boolean {
+  suspend fun pair(host: String, port: Int, pairingCode: String): Boolean {
     return try {
       lastError = null
       Kadb.pair(host.trim(), port, pairingCode.trim())
