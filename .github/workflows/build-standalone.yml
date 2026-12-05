@@ -58,6 +58,12 @@ jobs:
           test -n "$EXPECTED" && test "$EXPECTED" = "$ACTUAL"
           chmod +x android/app/src/main/jniLibs/arm64-v8a/libopencode.so
 
+      - name: Generate debug keystore for CI signing
+        run: |
+          if [ ! -f android/app/debug.keystore ]; then
+            keytool -genkeypair -v -keystore android/app/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
       - name: Build Standalone ARM64 Release APK
         working-directory: android
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
