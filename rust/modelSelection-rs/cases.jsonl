@@ -1,0 +1,25 @@
+{"fn":"isModelAvailable","args":[[{"id":"anthropic","models":[{"id":"claude-sonnet"},{"id":"claude-opus"}]}],{"providerID":"anthropic","modelID":"claude-opus"}],"ok":true,"post":true}
+{"fn":"isModelAvailable","args":[[{"id":"anthropic","models":[{"id":"claude-sonnet"}]}],{"providerID":"anthropic","modelID":"gpt-5"}],"ok":false,"post":true}
+{"fn":"isModelAvailable","args":[[{"id":"anthropic","models":[]}],{"providerID":"openai","modelID":"gpt-5"}],"ok":false,"post":true}
+{"fn":"isModelAvailable","args":[[{"id":"anthropic","models":[{"id":"m"}]}],null],"ok":false,"post":true}
+{"fn":"isModelAvailable","args":[[{"id":"anthropic","models":[{"id":"m"}]}],{"$undefined":true}],"ok":false,"post":true}
+{"fn":"isModelAvailable","args":[[],{"providerID":"x","modelID":"y"}],"ok":false,"post":true}
+{"fn":"isModelAvailable","args":[[null],{"providerID":"x","modelID":"y"}],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
+{"fn":"isModelAvailable","args":[[{"id":"x"}],{"providerID":"x","modelID":"y"}],"error":"Cannot read properties of undefined (reading 'some')","error_type":"TypeError","post":true}
+{"fn":"isModelAvailable","args":[[{"id":"x","models":[null]}],{"providerID":"x","modelID":"y"}],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
+{"fn":"isModelAvailable","args":[[{"id":"x","models":[{"id":"y"}]}],42],"ok":false,"post":true}
+{"fn":"isModelAvailable","args":[[{"id":7,"models":[{"id":"y"}]}],{"providerID":7,"modelID":"y"}],"ok":true,"post":true}
+{"fn":"chooseModelSelection","args":[{"providers":[{"id":"a","models":[{"id":"m1"}]}],"existing":{"providerID":"a","modelID":"m1"}}],"ok":{"providerID":"a","modelID":"m1"},"post":true}
+{"fn":"chooseModelSelection","args":[{"providers":[{"id":"a","models":[{"id":"m1"}]}],"existing":{"providerID":"a","modelID":"gone"}}],"ok":null,"post":true}
+{"fn":"chooseModelSelection","args":[{"providers":[],"existing":null}],"ok":null,"post":true}
+{"fn":"chooseModelSelection","args":[{"providers":[],"agentModel":{"providerID":"a","modelID":"m"}}],"ok":null,"post":true}
+{"fn":"chooseModelSelection","args":[{}],"ok":null,"post":true}
+{"fn":"chooseModelSelection","args":[null],"error":"Cannot destructure property 'providers' of 'params' as it is null.","error_type":"TypeError","post":true}
+{"fn":"chooseModelSelection","args":[{"providers":[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],"defaults":{"azure":"gpt-5.4"},"existing":{"providerID":"azure","modelID":"gpt-5.2"},"agentModel":null}],"ok":{"providerID":"azure","modelID":"gpt-5.2"},"post":true}
+{"fn":"chooseModelSelection","args":[{"providers":[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],"defaults":{"azure":"claude-sonnet-4-6"},"existing":null,"agentModel":{"providerID":"azure","modelID":"claude-sonnet-4-6"}}],"ok":null,"post":true}
+{"fn":"chooseModelSelection","args":[{"providers":[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],"defaults":{"azure":"gpt-5.4"},"existing":{"providerID":"azure","modelID":"nonexistent-model"},"agentModel":null}],"ok":null,"post":true}
+{"fn":"chooseModelSelection","args":[{"providers":[],"defaults":{},"existing":null,"agentModel":null}],"ok":null,"post":true}
+{"fn":"isModelAvailable","args":[[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],{"providerID":"azure","modelID":"gpt-5.2"}],"ok":true,"post":true}
+{"fn":"isModelAvailable","args":[[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],null],"ok":false,"post":true}
+{"fn":"isModelAvailable","args":[[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],{"providerID":"azure","modelID":"nonexistent-model"}],"ok":false,"post":true}
+{"fn":"isModelAvailable","args":[[],null],"ok":false,"post":true}

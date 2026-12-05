@@ -1,0 +1,8 @@
+{"fn":"chooseModelSelection","args":[{"providers":[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],"defaults":{"azure":"gpt-5.4"},"existing":{"providerID":"azure","modelID":"gpt-5.2"},"agentModel":null}]}
+{"fn":"chooseModelSelection","args":[{"providers":[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],"defaults":{"azure":"claude-sonnet-4-6"},"existing":null,"agentModel":{"providerID":"azure","modelID":"claude-sonnet-4-6"}}]}
+{"fn":"chooseModelSelection","args":[{"providers":[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],"defaults":{"azure":"gpt-5.4"},"existing":{"providerID":"azure","modelID":"nonexistent-model"},"agentModel":null}]}
+{"fn":"chooseModelSelection","args":[{"providers":[],"defaults":{},"existing":null,"agentModel":null}]}
+{"fn":"isModelAvailable","args":[[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],{"providerID":"azure","modelID":"gpt-5.2"}]}
+{"fn":"isModelAvailable","args":[[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],null]}
+{"fn":"isModelAvailable","args":[[{"id":"azure","models":[{"id":"gpt-5.4"},{"id":"gpt-5.2"},{"id":"claude-sonnet-4-6"}]}],{"providerID":"azure","modelID":"nonexistent-model"}]}
+{"fn":"isModelAvailable","args":[[],null]}

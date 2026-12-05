@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "model-selection.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "model-selection-rs",
+  "exports": [
+    {
+      "name": "isModelAvailable",
+      "file": "model-selection.ts",
+      "line": 15,
+      "params": [
+        {
+          "name": "providers",
+          "ts_type": "ProviderRef[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "selection",
+          "ts_type": "ModelSelection | null | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "selection is ModelSelection",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "chooseModelSelection",
+      "file": "model-selection.ts",
+      "line": 37,
+      "params": [
+        {
+          "name": "params",
+          "ts_type": "{\r\n  providers: ProviderRef[]\r\n  defaults: Record<string, string>\r\n  existing: ModelSelection | null\r\n  agentModel: ModelSelection | null\r\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ModelSelection | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
