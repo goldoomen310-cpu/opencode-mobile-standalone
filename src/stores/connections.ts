@@ -40,6 +40,7 @@ interface ConnectionsState {
 
   // Actions
   loadConnections: () => Promise<void>
+  connectBuiltInLocal: (port: number, password: string, directory?: string) => Promise<void>
   addConnection: (connection: Omit<ServerConnection, "id">, password?: string) => Promise<void>
   removeConnection: (id: string) => Promise<void>
   setActiveConnection: (id: string) => Promise<void>
@@ -129,6 +130,30 @@ export const useConnections = create<ConnectionsState>((set, get) => ({
   isLoading: true,
   error: null,
 
+  connectBuiltInLocal: async (port, password, directory) => {
+    const url = `http://127.0.0.1:${port}`
+    const auth = { username: "opencode", password }
+    const builtInConn: ServerConnection = {
+      id: "__builtin_local__",
+      name: "On-Device Engine",
+      type: "local",
+      url,
+      username: "opencode",
+      directory: directory || undefined,
+      active: true,
+      lastConnected: Date.now(),
+    }
+    const { client, base } = buildClient(url, directory || undefined, auth)
+    set({
+      activeConnection: builtInConn,
+      client,
+      clientBase: base,
+      isLoading: false,
+      error: null,
+    })
+    get().refreshProject().catch(() => {})
+  },
+
   loadConnections: async () => {
     try {
       set({ isLoading: true, error: null })
@@ -136,7 +161,8 @@ export const useConnections = create<ConnectionsState>((set, get) => ({
         SecureStore.getItemAsync(CONNECTIONS_KEY),
         SecureStore.getItemAsync(RECENT_DIRS_KEY),
       ])
-      const connections: ServerConnection[] = stored ? JSON.parse(stored) : []
+      const rawConnections: ServerConnection[] = stored ? JSON.parse(stored) : []
+      const connections = rawConnections.filter((c) => c.name !== "Standalone (On-Device)" && c.id !== "__builtin_local__")
       const recentDirectories: string[] = recentRaw ? JSON.parse(recentRaw) : []
 
       // Find active connection

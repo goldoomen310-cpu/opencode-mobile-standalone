@@ -14,7 +14,6 @@ import {
 import { Ionicons } from "@expo/vector-icons"
 import { router } from "expo-router"
 import { useStandalone } from "../src/stores/standalone"
-import { useConnections } from "../src/stores/connections"
 
 export default function StandaloneScreen() {
   const isDark = useColorScheme() === "dark"
@@ -41,6 +40,7 @@ export default function StandaloneScreen() {
     startServer,
     stopServer,
     rotateProxyAndRestart,
+    startShizukuNotificationSetup,
     startAdbDiscovery,
     stopAdbDiscovery,
     pairAdb,
@@ -49,7 +49,6 @@ export default function StandaloneScreen() {
     execShell,
   } = useStandalone()
 
-  const { connections, addConnection, setActiveConnection } = useConnections()
 
   const [portInput, setPortInput] = useState(String(port))
   const [workDirInput, setWorkDirInput] = useState(workDir)
@@ -90,18 +89,7 @@ export default function StandaloneScreen() {
       Alert.alert("Server failed to start", useStandalone.getState().serverStatus?.lastError || "Check logs below")
       return
     }
-    const targetUrl = `http://127.0.0.1:${parsedPort}`
-    const existing = connections.find((c) => c.url === targetUrl)
-    if (existing) {
-      await setActiveConnection(existing.id)
-    } else {
-      await addConnection({
-        name: "Standalone (On-Device)",
-        type: "local",
-        url: targetUrl,
-        directory: workDirInput.trim() || undefined,
-      })
-    }
+
     router.replace("/(tabs)")
   }
 

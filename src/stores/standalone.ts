@@ -1,5 +1,7 @@
 import { create } from "zustand"
 import * as SecureStore from "expo-secure-store"
+import * as Crypto from "expo-crypto"
+import { PermissionsAndroid, Platform } from "react-native"
 import StandaloneRuntime, {
   type AdbDiscoveryState,
   type AdbStatus,
@@ -7,6 +9,7 @@ import StandaloneRuntime, {
   type RuntimeInfo,
 } from "../../modules/standalone-runtime"
 import { DEFAULT_PROXY_LIST_URL, fetchProxyCandidates } from "../lib/infinite"
+import { useConnections } from "./connections"
 
 const STANDALONE_PREFS_KEY = "opencode_standalone_prefs"
 export const STANDALONE_CONNECTION_URL = "http://127.0.0.1:4096"
@@ -18,6 +21,8 @@ interface StandalonePrefs {
   infiniteEnabled: boolean
   infiniteProxyListUrl: string
   infiniteCustomProxies: string
+  setupCompleted: boolean
+  serverPassword: string
 }
 
 const DEFAULT_PREFS: StandalonePrefs = {
@@ -27,10 +32,13 @@ const DEFAULT_PREFS: StandalonePrefs = {
   infiniteEnabled: false,
   infiniteProxyListUrl: DEFAULT_PROXY_LIST_URL,
   infiniteCustomProxies: "",
+  setupCompleted: false,
+  serverPassword: "",
 }
 
 interface StandaloneState extends StandalonePrefs {
   loaded: boolean
+  booting: boolean
   runtimeInfo: RuntimeInfo | null
   serverStatus: LocalServerStatus | null
   serverLogs: string[]
@@ -45,9 +53,13 @@ interface StandaloneState extends StandalonePrefs {
   load: () => Promise<void>
   refreshStatus: () => Promise<void>
   updatePrefs: (patch: Partial<StandalonePrefs>) => Promise<void>
+  markSetupCompleted: () => Promise<void>
+  ensureBuiltInServerRunning: () => Promise<boolean>
   startServer: (proxyUrl?: string | null) => Promise<LocalServerStatus | null>
   stopServer: () => Promise<void>
   rotateProxyAndRestart: () => Promise<string | null>
+  startShizukuNotificationSetup: () => Promise<void>
+  stopShizukuNotificationSetup: () => Promise<void>
   startAdbDiscovery: () => Promise<void>
   stopAdbDiscovery: () => Promise<void>
   pairAdb: (host: string, port: number, code: string) => Promise<boolean>
@@ -65,14 +77,19 @@ async function waitForHealth(port: number, timeoutMs = 15000): Promise<boolean> 
     } catch {
       // Server still booting
     }
-    await new Promise((r) => setTimeout(r, 500))
+    await new Promise((r) => setTimeout(r, 400))
   }
   return false
+}
+
+function generateLocalPassword(): string {
+  return Crypto.randomUUID().replace(/-/g, "")
 }
 
 export const useStandalone = create<StandaloneState>((set, get) => ({
   ...DEFAULT_PREFS,
   loaded: false,
+  booting: false,
   runtimeInfo: null,
   serverStatus: null,
   serverLogs: [],
@@ -85,16 +102,21 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
   error: null,
 
   load: async () => {
+    let nextPrefs: StandalonePrefs = { ...DEFAULT_PREFS }
     try {
       const raw = await SecureStore.getItemAsync(STANDALONE_PREFS_KEY)
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<StandalonePrefs>
-        set({ ...DEFAULT_PREFS, ...parsed })
+        nextPrefs = { ...DEFAULT_PREFS, ...parsed }
       }
     } catch {
       // Use defaults
     }
-    set({ loaded: true })
+    if (!nextPrefs.serverPassword) {
+      nextPrefs.serverPassword = generateLocalPassword()
+      await SecureStore.setItemAsync(STANDALONE_PREFS_KEY, JSON.stringify(nextPrefs)).catch(() => {})
+    }
+    set({ ...nextPrefs, loaded: true })
     await get().refreshStatus()
   },
 
@@ -106,9 +128,15 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
       infiniteEnabled: patch.infiniteEnabled ?? get().infiniteEnabled,
       infiniteProxyListUrl: patch.infiniteProxyListUrl ?? get().infiniteProxyListUrl,
       infiniteCustomProxies: patch.infiniteCustomProxies ?? get().infiniteCustomProxies,
+      setupCompleted: patch.setupCompleted ?? get().setupCompleted,
+      serverPassword: patch.serverPassword ?? get().serverPassword,
     }
     set(next)
     await SecureStore.setItemAsync(STANDALONE_PREFS_KEY, JSON.stringify(next))
+  },
+
+  markSetupCompleted: async () => {
+    await get().updatePrefs({ setupCompleted: true })
   },
 
   refreshStatus: async () => {
@@ -121,16 +149,48 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
         StandaloneRuntime.getAdbStatus(),
         StandaloneRuntime.getAdbDiscoveryState(),
       ])
-      set({
-        runtimeInfo,
-        serverStatus,
-        serverLogs,
-        adbStatus,
-        adbDiscovery,
-        workDir: get().workDir || runtimeInfo.workspaceDir,
-      })
+      set({ runtimeInfo, serverStatus, serverLogs, adbStatus, adbDiscovery, error: null })
     } catch (e) {
       set({ error: e instanceof Error ? e.message : String(e) })
+    }
+  },
+
+  ensureBuiltInServerRunning: async () => {
+    if (!StandaloneRuntime) return false
+    if (get().booting) return false
+    set({ booting: true, error: null })
+    try {
+      if (!get().loaded) {
+        await get().load()
+      }
+      const { port, workDir, useAdbForServer, serverPassword, infiniteActiveProxy } = get()
+      const password = serverPassword || generateLocalPassword()
+      if (!serverPassword) {
+        await get().updatePrefs({ serverPassword: password })
+      }
+
+      const currentStatus = await StandaloneRuntime.getServerStatus()
+      if (!currentStatus.running) {
+        await StandaloneRuntime.startLocalServer(port, workDir, infiniteActiveProxy, useAdbForServer, password)
+      }
+
+      const healthy = await waitForHealth(port, 15000)
+      await get().refreshStatus()
+
+      if (healthy) {
+        const connState = useConnections.getState()
+        const hasRemoteActive =
+          connState.activeConnection && connState.activeConnection.id !== "__builtin_local__"
+        if (!hasRemoteActive) {
+          await connState.connectBuiltInLocal(port, password, workDir || undefined)
+        }
+      }
+      return healthy
+    } catch (e) {
+      set({ error: e instanceof Error ? e.message : String(e) })
+      return false
+    } finally {
+      set({ booting: false })
     }
   },
 
@@ -138,20 +198,15 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
     if (!StandaloneRuntime) return null
     set({ busy: true, error: null })
     try {
-      const info = get().runtimeInfo ?? (await StandaloneRuntime.getRuntimeInfo())
-      const workDir = get().workDir || info.workspaceDir
-      const status = await StandaloneRuntime.startLocalServer(
-        get().port,
-        workDir,
-        proxyUrl ?? get().infiniteActiveProxy,
-        get().useAdbForServer,
-      )
-      await waitForHealth(get().port, 12000)
+      const { port, workDir, useAdbForServer, serverPassword } = get()
+      const password = serverPassword || generateLocalPassword()
+      const status = await StandaloneRuntime.startLocalServer(port, workDir, proxyUrl, useAdbForServer, password)
+      await waitForHealth(port, 15000)
       await get().refreshStatus()
+      await useConnections.getState().connectBuiltInLocal(port, password, workDir || undefined)
       return status
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e)
-      set({ error: msg })
+      set({ error: e instanceof Error ? e.message : String(e) })
       return null
     } finally {
       set({ busy: false })
@@ -190,32 +245,48 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
       await get().startServer(nextProxy)
       return nextProxy
     } catch (e) {
-      set({ infiniteLastEvent: `Rotation failed: ${e instanceof Error ? e.message : String(e)}` })
+      set({ infiniteLastEvent: e instanceof Error ? e.message : String(e) })
       return null
     } finally {
       set({ busy: false })
     }
   },
 
+  startShizukuNotificationSetup: async () => {
+    if (!StandaloneRuntime) return
+    if (Platform.OS === "android" && Platform.Version >= 33) {
+      await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS).catch(() => {})
+    }
+    await StandaloneRuntime.startAdbPairingNotification()
+    await get().refreshStatus()
+    await StandaloneRuntime.openDeveloperSettings()
+  },
+
+  stopShizukuNotificationSetup: async () => {
+    if (!StandaloneRuntime) return
+    await StandaloneRuntime.stopAdbPairingNotification()
+    await get().refreshStatus()
+  },
+
   startAdbDiscovery: async () => {
     if (!StandaloneRuntime) return
     await StandaloneRuntime.startAdbDiscovery()
-    const adbDiscovery = await StandaloneRuntime.getAdbDiscoveryState()
-    set({ adbDiscovery })
+    await get().refreshStatus()
   },
 
   stopAdbDiscovery: async () => {
     if (!StandaloneRuntime) return
     await StandaloneRuntime.stopAdbDiscovery()
-    const adbDiscovery = await StandaloneRuntime.getAdbDiscoveryState()
-    set({ adbDiscovery })
+    await get().refreshStatus()
   },
 
   pairAdb: async (host, port, code) => {
     if (!StandaloneRuntime) return false
     set({ busy: true, error: null })
     try {
-      return await StandaloneRuntime.pairAdb(host, port, code)
+      const ok = await StandaloneRuntime.pairAdb(host, port, code)
+      await get().refreshStatus()
+      return ok
     } catch (e) {
       set({ error: e instanceof Error ? e.message : String(e) })
       return false
@@ -230,9 +301,9 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
     }
     set({ busy: true, error: null })
     try {
-      const status = await StandaloneRuntime.connectAdb(host, port)
-      set({ adbStatus: status, error: status.lastError })
-      return status
+      const adbStatus = await StandaloneRuntime.connectAdb(host, port)
+      set({ adbStatus })
+      return adbStatus
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e)
       set({ error: msg })
@@ -249,8 +320,9 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
   },
 
   execShell: async (command, useAdb) => {
-    if (!StandaloneRuntime) throw new Error("Android only")
-    const workDir = get().workDir || get().runtimeInfo?.workspaceDir || ""
-    return StandaloneRuntime.execCommand(command, workDir, useAdb)
+    if (!StandaloneRuntime) {
+      throw new Error("StandaloneRuntime unavailable")
+    }
+    return StandaloneRuntime.execCommand(command, get().workDir, useAdb)
   },
 }))

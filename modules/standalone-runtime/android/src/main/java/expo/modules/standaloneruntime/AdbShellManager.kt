@@ -12,8 +12,10 @@ object AdbShellManager {
   private const val SERVICE_PAIR = "_adb-tls-pairing._tcp."
   private const val SERVICE_CONNECT = "_adb-tls-connect._tcp."
 
+  @Volatile private var appContext: Context? = null
   @Volatile private var nsdManager: NsdManager? = null
   @Volatile private var discoveryRunning = false
+  @Volatile private var notificationPairingActive = false
   @Volatile private var pairListener: NsdManager.DiscoveryListener? = null
   @Volatile private var connectListener: NsdManager.DiscoveryListener? = null
 
@@ -28,13 +30,22 @@ object AdbShellManager {
 
   private val lock = Any()
 
-  fun startDiscovery(context: Context): Boolean {
+  fun startDiscovery(context: Context, withNotification: Boolean = false): Boolean {
+    appContext = context.applicationContext
+    if (withNotification) {
+      notificationPairingActive = true
+    }
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
       lastError = "Wireless Debugging mDNS discovery requires Android 11+"
       return false
     }
     synchronized(lock) {
-      if (discoveryRunning) return true
+      if (discoveryRunning) {
+        if (withNotification) {
+          AdbPairingNotification.showPrompt(context.applicationContext)
+        }
+        return true
+      }
       val mgr = context.applicationContext.getSystemService(NsdManager::class.java)
       nsdManager = mgr
       pairEndpoints.clear()
@@ -48,6 +59,9 @@ object AdbShellManager {
       mgr.discoverServices(SERVICE_PAIR, NsdManager.PROTOCOL_DNS_SD, pListener)
       mgr.discoverServices(SERVICE_CONNECT, NsdManager.PROTOCOL_DNS_SD, cListener)
       discoveryRunning = true
+      if (withNotification) {
+        AdbPairingNotification.showPrompt(context.applicationContext)
+      }
       return true
     }
   }
@@ -82,6 +96,9 @@ object AdbShellManager {
               "port" to info.port,
               "type" to type
             )
+            if (type == "pair" && notificationPairingActive) {
+              appContext?.let { AdbPairingNotification.showPrompt(it) }
+            }
           }
         })
       }
@@ -90,6 +107,7 @@ object AdbShellManager {
 
   fun stopDiscovery(): Boolean {
     synchronized(lock) {
+      notificationPairingActive = false
       val mgr = nsdManager
       pairListener?.let { runCatching { mgr?.stopServiceDiscovery(it) } }
       connectListener?.let { runCatching { mgr?.stopServiceDiscovery(it) } }

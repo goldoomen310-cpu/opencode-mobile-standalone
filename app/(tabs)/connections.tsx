@@ -140,30 +140,6 @@ export default function ConnectionsScreen() {
         }
         ListHeaderComponent={
           <View style={[styles.header, isDark && styles.headerDark]}>
-            <TouchableOpacity
-              onPress={() => router.push("/standalone")}
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                backgroundColor: isDark ? "#172554" : "#eff6ff",
-                borderColor: isDark ? "#1d4ed8" : "#bfdbfe",
-                borderWidth: 1,
-                borderRadius: 10,
-                padding: 12,
-                marginBottom: 10,
-              }}
-            >
-              <View style={{ flex: 1, paddingRight: 8 }}>
-                <Text style={{ fontSize: 14, fontWeight: "600", color: isDark ? "#ffffff" : "#0f172a" }}>
-                  Standalone On-Device & Shizuku
-                </Text>
-                <Text style={{ fontSize: 12, color: isDark ? "#93c5fd" : "#1e40af", marginTop: 2 }}>
-                  Run opencode locally, pair Wireless ADB (uid 2000), or enable Infinite mode
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={18} color={isDark ? "#93c5fd" : "#1d4ed8"} />
-            </TouchableOpacity>
             <Text style={[styles.headerText, isDark && styles.metaDark]}>{t("connectionsList.header")}</Text>
           </View>
         }

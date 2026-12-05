@@ -24,6 +24,7 @@ class OpenCodeServerService : Service() {
     const val EXTRA_WORKDIR = "workDir"
     const val EXTRA_PROXY = "proxyUrl"
     const val EXTRA_USE_ADB = "useAdbShell"
+    const val EXTRA_SERVER_PASSWORD = "serverPassword"
 
     private const val CHANNEL_ID = "opencode_local_server"
     private const val NOTIFICATION_ID = 40961
@@ -147,15 +148,16 @@ class OpenCodeServerService : Service() {
       ?: defaultWorkDir(this)
     val proxyUrl = intent?.getStringExtra(EXTRA_PROXY)?.takeIf { it.isNotBlank() }
     val useAdb = intent?.getBooleanExtra(EXTRA_USE_ADB, false) ?: false
+    val serverPassword = intent?.getStringExtra(EXTRA_SERVER_PASSWORD)?.takeIf { it.isNotBlank() }
 
     executor.execute {
-      launchProcess(port, workDir, proxyUrl, useAdb)
+      launchProcess(port, workDir, proxyUrl, useAdb, serverPassword)
     }
 
     return START_STICKY
   }
 
-  private fun launchProcess(port: Int, workDir: String, proxyUrl: String?, useAdb: Boolean) {
+  private fun launchProcess(port: Int, workDir: String, proxyUrl: String?, useAdb: Boolean, serverPassword: String?) {
     synchronized(lock) {
       runCatching { process?.destroyForcibly() }
       process = null
@@ -191,6 +193,7 @@ class OpenCodeServerService : Service() {
             "HOME='${homeDir.absolutePath}' XDG_CONFIG_HOME='${configDir.absolutePath}' " +
             "XDG_DATA_HOME='${dataDir.absolutePath}' TMPDIR='${tmpDir.absolutePath}' " +
             proxyPrefix +
+            (if (!serverPassword.isNullOrBlank()) "OPENCODE_SERVER_USERNAME=opencode OPENCODE_SERVER_PASSWORD='${serverPassword.replace("'", "")}' " else "") +
             "nohup '${binary.absolutePath}' serve --hostname 127.0.0.1 --port $port >/data/local/tmp/opencode-serve.log 2>&1 </dev/null & echo \$!"
           val res = AdbShellManager.execShell(shellCmd)
           val pidVal = res["stdout"]?.toString()?.trim()?.toIntOrNull()
@@ -224,6 +227,10 @@ class OpenCodeServerService : Service() {
         env["TMPDIR"] = tmpDir.absolutePath
         env["PATH"] = "${applicationInfo.nativeLibraryDir}:/system/bin:/system/xbin"
         env["TERM"] = "xterm-256color"
+        if (!serverPassword.isNullOrBlank()) {
+          env["OPENCODE_SERVER_USERNAME"] = "opencode"
+          env["OPENCODE_SERVER_PASSWORD"] = serverPassword
+        }
         if (!proxyUrl.isNullOrBlank()) {
           env["HTTP_PROXY"] = proxyUrl
           env["HTTPS_PROXY"] = proxyUrl

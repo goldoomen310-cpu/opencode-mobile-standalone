@@ -2,6 +2,7 @@ package expo.modules.standaloneruntime
 
 import android.content.Intent
 import android.os.Build
+import android.provider.Settings
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import kotlinx.coroutines.Dispatchers
@@ -26,7 +27,7 @@ class StandaloneRuntimeModule : Module() {
       )
     }
 
-    AsyncFunction("startLocalServer") { port: Int, workDir: String, proxyUrl: String?, useAdbShell: Boolean ->
+    AsyncFunction("startLocalServer") { port: Int, workDir: String, proxyUrl: String?, useAdbShell: Boolean, serverPassword: String? ->
       val context = appContext.reactContext
         ?: throw IllegalStateException("React context unavailable")
       val intent = Intent(context, OpenCodeServerService::class.java).apply {
@@ -35,6 +36,7 @@ class StandaloneRuntimeModule : Module() {
         putExtra(OpenCodeServerService.EXTRA_WORKDIR, workDir)
         putExtra(OpenCodeServerService.EXTRA_PROXY, proxyUrl)
         putExtra(OpenCodeServerService.EXTRA_USE_ADB, useAdbShell)
+        putExtra(OpenCodeServerService.EXTRA_SERVER_PASSWORD, serverPassword)
       }
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         context.startForegroundService(intent)
@@ -91,7 +93,38 @@ class StandaloneRuntimeModule : Module() {
     AsyncFunction("startAdbDiscovery") {
       val context = appContext.reactContext
         ?: throw IllegalStateException("React context unavailable")
-      AdbShellManager.startDiscovery(context)
+      AdbShellManager.startDiscovery(context, withNotification = false)
+    }
+
+    AsyncFunction("startAdbPairingNotification") {
+      val context = appContext.reactContext
+        ?: throw IllegalStateException("React context unavailable")
+      AdbShellManager.startDiscovery(context, withNotification = true)
+    }
+
+    AsyncFunction("stopAdbPairingNotification") {
+      val context = appContext.reactContext
+        ?: throw IllegalStateException("React context unavailable")
+      AdbPairingNotification.cancel(context)
+      AdbShellManager.stopDiscovery()
+    }
+
+    AsyncFunction("openDeveloperSettings") {
+      val context = appContext.reactContext
+        ?: throw IllegalStateException("React context unavailable")
+      val devIntent = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS).apply {
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      }
+      try {
+        context.startActivity(devIntent)
+        true
+      } catch (_: Throwable) {
+        val fallback = Intent(Settings.ACTION_SETTINGS).apply {
+          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        context.startActivity(fallback)
+        false
+      }
     }
 
     AsyncFunction("stopAdbDiscovery") {

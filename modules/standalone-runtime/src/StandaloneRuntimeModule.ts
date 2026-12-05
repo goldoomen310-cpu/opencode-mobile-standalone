@@ -49,13 +49,22 @@ export interface ShellExecResult {
 
 interface StandaloneRuntimeNative {
   getRuntimeInfo(): Promise<RuntimeInfo>
-  startLocalServer(port: number, workDir: string, proxyUrl: string | null, useAdbShell: boolean): Promise<LocalServerStatus>
+  startLocalServer(
+    port: number,
+    workDir: string,
+    proxyUrl: string | null,
+    useAdbShell: boolean,
+    serverPassword: string | null,
+  ): Promise<LocalServerStatus>
   stopLocalServer(): Promise<LocalServerStatus>
   getServerStatus(): Promise<LocalServerStatus>
   getServerLogs(limit: number): Promise<string[]>
   execCommand(command: string, workDir: string, useAdb: boolean): Promise<ShellExecResult>
   startAdbDiscovery(): Promise<boolean>
   stopAdbDiscovery(): Promise<boolean>
+  startAdbPairingNotification(): Promise<boolean>
+  stopAdbPairingNotification(): Promise<boolean>
+  openDeveloperSettings(): Promise<boolean>
   getAdbDiscoveryState(): Promise<AdbDiscoveryState>
   pairAdb(host: string, port: number, pairingCode: string): Promise<boolean>
   connectAdb(host: string, port: number): Promise<AdbStatus>

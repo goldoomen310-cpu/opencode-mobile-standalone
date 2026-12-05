@@ -1,6 +1,7 @@
 import { create } from "zustand"
 import * as SecureStore from "expo-secure-store"
 import StandaloneRuntime from "../../modules/standalone-runtime"
+import { useStandalone } from "./standalone"
 import {
   classifyOpenCodeError,
   DEFAULT_PROXY_LIST_URL,
@@ -117,7 +118,7 @@ export const useInfinite = create<InfiniteState>((set, get) => ({
       const workDir = status.workDir || get().localWorkDir
 
       await StandaloneRuntime.stopLocalServer()
-      await StandaloneRuntime.startLocalServer(port, workDir, nextProxy, get().useAdbShellForServer)
+      await StandaloneRuntime.startLocalServer(port, workDir, nextProxy, get().useAdbShellForServer, useStandalone.getState().serverPassword || null)
 
       set((prev) => ({
         isRotating: false,

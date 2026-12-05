@@ -24,6 +24,7 @@ export default {
     workDir: string,
     proxyUrl: string | null,
     useAdbShell: boolean,
+    serverPassword: string | null,
   ) => Promise<LocalServerStatus>,
   stopLocalServer: unavailable as unknown as () => Promise<LocalServerStatus>,
   getServerStatus: async (): Promise<LocalServerStatus> => ({
@@ -40,6 +41,9 @@ export default {
   execCommand: unavailable as unknown as (command: string, workDir: string, useAdb: boolean) => Promise<ShellExecResult>,
   startAdbDiscovery: async () => false,
   stopAdbDiscovery: async () => false,
+  startAdbPairingNotification: async () => false,
+  stopAdbPairingNotification: async () => false,
+  openDeveloperSettings: async () => false,
   getAdbDiscoveryState: async (): Promise<AdbDiscoveryState> => ({
     running: false,
     pairDevices: [],
