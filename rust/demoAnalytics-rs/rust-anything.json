@@ -1,0 +1,67 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "demo-analytics.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "demo-analytics-rs",
+  "exports": [
+    {
+      "name": "demoStepAdvancedProps",
+      "file": "demo-analytics.ts",
+      "line": 19,
+      "params": [
+        {
+          "name": "reply",
+          "ts_type": "(\"once\" | \"always\" | \"reject\")",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(Record<string, string | number | boolean | null>)",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "demoCompletedOutcome",
+      "file": "demo-analytics.ts",
+      "line": 29,
+      "params": [
+        {
+          "name": "reply",
+          "ts_type": "(\"once\" | \"always\" | \"reject\")",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "\"completed\" | \"denied\"",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "demoExitedToConnectProps",
+      "file": "demo-analytics.ts",
+      "line": 36,
+      "params": [
+        {
+          "name": "reachedCompletion",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(Record<string, string | number | boolean | null>)",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

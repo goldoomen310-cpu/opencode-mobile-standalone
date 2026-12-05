@@ -1,0 +1,8 @@
+{"fn":"demoCompletedOutcome","args":["reject"]}
+{"fn":"demoCompletedOutcome","args":["once"]}
+{"fn":"demoCompletedOutcome","args":["always"]}
+{"fn":"demoExitedToConnectProps","args":[true]}
+{"fn":"demoExitedToConnectProps","args":[false]}
+{"fn":"demoStepAdvancedProps","args":["once"]}
+{"fn":"demoStepAdvancedProps","args":["always"]}
+{"fn":"demoStepAdvancedProps","args":["reject"]}
