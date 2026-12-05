@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "message-text.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "message-text-rs",
+  "exports": [
+    {
+      "name": "messagePartsToSelectableTextValue",
+      "file": "message-text.ts",
+      "line": 41,
+      "params": [
+        {
+          "name": "parts",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "labels",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "hasSelectableContentValue",
+      "file": "message-text.ts",
+      "line": 79,
+      "params": [
+        {
+          "name": "parts",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "messagePartsToSelectableText",
+      "file": "message-text.ts",
+      "line": 36,
+      "reason": "uses `Part`, which mentions `Text`, a class or library type"
+    },
+    {
+      "name": "hasSelectableContent",
+      "file": "message-text.ts",
+      "line": 74,
+      "reason": "uses `Part`, which mentions `Text`, a class or library type"
+    }
+  ],
+  "end_state": "replace"
+}

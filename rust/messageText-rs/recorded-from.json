@@ -1,0 +1,27 @@
+{
+  "unit": "message-text.ts",
+  "files": 1,
+  "fingerprint": "3779e99083c2d0d6",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 29,
+  "cases_hash": "20dec99fbf12cab2",
+  "coverage": {
+    "lines": 79,
+    "reached": 73,
+    "files": [
+      {
+        "file": "message-text.ts",
+        "lines": 79,
+        "reached": 73,
+        "missed": "32-33, 37-38, 75-76"
+      }
+    ]
+  },
+  "generated": 29,
+  "dropped": 0,
+  "inapplicable": 0
+}

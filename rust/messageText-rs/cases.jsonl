@@ -1,0 +1,29 @@
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"text","text":"hello"}]],"ok":"hello","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"reasoning","text":"deep thought"}]],"ok":"Thinking:\ndeep thought","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"tool","tool":"bash","callID":"c1","state":{"input":{"command":"ls"},"output":"file.txt","status":"completed"}}]],"ok":"Tool: bash\nInput:\n{\n  \"command\": \"ls\"\n}\nResult:\nfile.txt","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"tool","tool":"edit","state":{"status":"error","error":{"message":"bad edit"}}}]],"ok":"Tool: edit\nError:\nbad edit","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"tool","callID":"call9","state":{"input":"raw string","output":[1,2]}}]],"ok":"Tool: call9\nInput:\nraw string\nResult:\n[\n  1,\n  2\n]","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"file","filename":"report.pdf"}]],"ok":"File: report.pdf","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"file"}]],"ok":"","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"text","text":"first"},{"type":"reasoning","text":"thinking"},{"type":"text","text":"second"}]],"ok":"first\n\nThinking:\nthinking\n\nsecond","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[]],"ok":"","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"tool","tool":"read","state":{"input":{"path":"/x"},"output":{"nested":[true,null]}}}],{"thinking":"T","tool":"Tool","input":"In","result":"Out","error":"Err","file":"F"}],"ok":"Tool: read\nIn:\n{\n  \"path\": \"/x\"\n}\nOut:\n{\n  \"nested\": [\n    true,\n    null\n  ]\n}","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"type":"tool","tool":"bash","state":{"status":"error"}}]],"ok":"Tool: bash\nError:\nTool call failed","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[null],"error":"parts is not iterable","error_type":"TypeError","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[null]],"error":"Cannot read properties of null (reading 'type')","error_type":"TypeError","post":true}
+{"fn":"hasSelectableContentValue","args":[[{"type":"text","text":"x"}]],"ok":true,"post":true}
+{"fn":"hasSelectableContentValue","args":[[{"type":"text","text":""}]],"ok":false,"post":true}
+{"fn":"hasSelectableContentValue","args":[[{"type":"tool"}]],"ok":true,"post":true}
+{"fn":"hasSelectableContentValue","args":[[{"type":"file","filename":"a.txt"}]],"ok":true,"post":true}
+{"fn":"hasSelectableContentValue","args":[[{"type":"file"}]],"ok":false,"post":true}
+{"fn":"hasSelectableContentValue","args":[[]],"ok":false,"post":true}
+{"fn":"hasSelectableContentValue","args":[[{"type":"other"},{"type":"reasoning","text":"r"}]],"ok":true,"post":true}
+{"fn":"hasSelectableContentValue","args":["partsstring"],"error":"parts.some is not a function","error_type":"TypeError","post":true}
+{"fn":"hasSelectableContentValue","args":[[{"id":"s1","messageID":"m1","type":"step-start"},{"id":"t1","messageID":"m1","type":"text","text":""}]],"ok":false,"post":true}
+{"fn":"hasSelectableContentValue","args":[[{"id":"r","messageID":"m","type":"reasoning","text":"x"}]],"ok":true,"post":true}
+{"fn":"hasSelectableContentValue","args":[[{"id":"t","messageID":"m","type":"tool","tool":"read"}]],"ok":true,"post":true}
+{"fn":"hasSelectableContentValue","args":[[{"id":"f","messageID":"m","type":"file","filename":"shot.png"}]],"ok":true,"post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"id":"t1","messageID":"m1","type":"text","text":"Working on it."},{"id":"r1","messageID":"m1","type":"reasoning","text":"Need to read the file first."},{"id":"tool1","messageID":"m1","type":"tool","tool":"read","callID":"call_1","state":{"status":"completed","input":{"path":"a.ts"},"output":"file contents"}},{"id":"t2","messageID":"m1","type":"text","text":"Done."}],{"thinking":"Thinking","tool":"Tool","input":"Input","result":"Result","error":"Error","file":"File"}],"ok":"Working on it.\n\nThinking:\nNeed to read the file first.\n\nTool: read\nInput:\n{\n  \"path\": \"a.ts\"\n}\nResult:\nfile contents\n\nDone.","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"id":"tool1","messageID":"m1","type":"tool","tool":"bash","state":{"status":"error","input":{"command":"exit 1"},"error":{"message":"exit code 1"}}}],{"thinking":"Thinking","tool":"Tool","input":"Input","result":"Result","error":"Error","file":"File"}],"ok":"Tool: bash\nInput:\n{\n  \"command\": \"exit 1\"\n}\nError:\nexit code 1","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"id":"r1","messageID":"m1","type":"reasoning","text":"hmm"}],{"thinking":"思考过程","tool":"工具","input":"输入","result":"结果","error":"错误","file":"文件"}],"ok":"思考过程:\nhmm","post":true}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"id":"s1","messageID":"m1","type":"step-start"},{"id":"t1","messageID":"m1","type":"text","text":""}],{"thinking":"Thinking","tool":"Tool","input":"Input","result":"Result","error":"Error","file":"File"}],"ok":"","post":true}

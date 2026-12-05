@@ -1,0 +1,8 @@
+{"fn":"hasSelectableContentValue","args":[[{"id":"s1","messageID":"m1","type":"step-start"},{"id":"t1","messageID":"m1","type":"text","text":""}]]}
+{"fn":"hasSelectableContentValue","args":[[{"id":"r","messageID":"m","type":"reasoning","text":"x"}]]}
+{"fn":"hasSelectableContentValue","args":[[{"id":"t","messageID":"m","type":"tool","tool":"read"}]]}
+{"fn":"hasSelectableContentValue","args":[[{"id":"f","messageID":"m","type":"file","filename":"shot.png"}]]}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"id":"t1","messageID":"m1","type":"text","text":"Working on it."},{"id":"r1","messageID":"m1","type":"reasoning","text":"Need to read the file first."},{"id":"tool1","messageID":"m1","type":"tool","tool":"read","callID":"call_1","state":{"status":"completed","input":{"path":"a.ts"},"output":"file contents"}},{"id":"t2","messageID":"m1","type":"text","text":"Done."}],{"thinking":"Thinking","tool":"Tool","input":"Input","result":"Result","error":"Error","file":"File"}]}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"id":"tool1","messageID":"m1","type":"tool","tool":"bash","state":{"status":"error","input":{"command":"exit 1"},"error":{"message":"exit code 1"}}}],{"thinking":"Thinking","tool":"Tool","input":"Input","result":"Result","error":"Error","file":"File"}]}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"id":"r1","messageID":"m1","type":"reasoning","text":"hmm"}],{"thinking":"思考过程","tool":"工具","input":"输入","result":"结果","error":"错误","file":"文件"}]}
+{"fn":"messagePartsToSelectableTextValue","args":[[{"id":"s1","messageID":"m1","type":"step-start"},{"id":"t1","messageID":"m1","type":"text","text":""}],{"thinking":"Thinking","tool":"Tool","input":"Input","result":"Result","error":"Error","file":"File"}]}
