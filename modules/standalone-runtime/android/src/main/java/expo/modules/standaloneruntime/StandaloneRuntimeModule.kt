@@ -47,7 +47,6 @@ class StandaloneRuntimeModule : Module() {
       } catch (t: Throwable) {
         OpenCodeServerService.appendLog("[error] startForegroundService failed: ${t.message}")
       }
-      Thread.sleep(600)
       OpenCodeServerService.getStatus()
     }
 

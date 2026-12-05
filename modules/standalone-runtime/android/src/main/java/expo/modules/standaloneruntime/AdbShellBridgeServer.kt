@@ -20,7 +20,7 @@ object AdbShellBridgeServer {
     running = true
     pool.execute {
       try {
-        val ss = ServerSocket(BRIDGE_PORT, 16, InetAddress.getByName("127.0.0.1"))
+        val ss = ServerSocket(BRIDGE_PORT, 32, InetAddress.getByName("127.0.0.1"))
         serverSocket = ss
         while (running && !ss.isClosed) {
           val client = try {
@@ -44,6 +44,7 @@ object AdbShellBridgeServer {
 
   private fun handleClient(socket: Socket) {
     socket.use { s ->
+      s.tcpNoDelay = true
       s.soTimeout = 30_000
       val input = BufferedInputStream(s.getInputStream())
       val headerBytes = ByteArrayOutputStream()
@@ -88,7 +89,8 @@ object AdbShellBridgeServer {
         String(buf, 0, read, Charsets.UTF_8)
       } else ""
 
-      val (status, jsonBody) = when {
+      var contentType = "application/json; charset=utf-8"
+      val (status, respStr) = when {
         method == "GET" && path == "/status" -> {
           val st = AdbShellManager.getStatus()
           val obj = JSONObject()
@@ -99,29 +101,53 @@ object AdbShellBridgeServer {
           obj.put("lastError", st["lastError"] ?: JSONObject.NULL)
           200 to obj.toString()
         }
-        method == "POST" && path == "/exec" -> {
+        method == "POST" && (path == "/exec" || path == "/exec-raw") -> {
+          val isRaw = path == "/exec-raw"
+          if (isRaw) contentType = "text/plain; charset=utf-8"
           val cmd = parseCommand(bodyBytes)
           if (cmd.isBlank()) {
-            400 to JSONObject().put("error", "Missing command").toString()
-          } else if (!AdbShellManager.isConnected()) {
-            503 to JSONObject().put("error", "Shizuku/ADB shell is not connected yet. Ask user to pair Wireless Debugging in Settings -> Standalone & Shizuku.").toString()
+            val err = if (isRaw) "Missing command\n" else JSONObject().put("error", "Missing command").toString()
+            400 to err
+          } else if (!AdbShellManager.ensureConnected()) {
+            val msg = "Shizuku/ADB shell is not connected. Pair Wireless Debugging in Settings -> Standalone & Shizuku."
+            val err = if (isRaw) "$msg\n" else JSONObject().put("error", msg).toString()
+            503 to err
           } else {
             try {
               val res = AdbShellManager.execShell(cmd)
-              val obj = JSONObject()
-              obj.put("exitCode", res["exitCode"] ?: -1)
-              obj.put("stdout", res["stdout"] ?: "")
-              obj.put("stderr", res["stderr"] ?: "")
-              200 to obj.toString()
+              if (isRaw) {
+                val out = res["stdout"]?.toString().orEmpty()
+                val err = res["stderr"]?.toString().orEmpty()
+                val code = (res["exitCode"] as? Number)?.toInt() ?: 0
+                val sb = StringBuilder()
+                if (out.isNotEmpty()) sb.append(out)
+                if (err.isNotEmpty()) {
+                  if (sb.isNotEmpty() && !sb.endsWith("\n")) sb.append("\n")
+                  sb.append(err)
+                }
+                if (code != 0) {
+                  if (sb.isNotEmpty() && !sb.endsWith("\n")) sb.append("\n")
+                  sb.append("[exit:").append(code).append("]\n")
+                }
+                200 to sb.toString()
+              } else {
+                val obj = JSONObject()
+                obj.put("exitCode", res["exitCode"] ?: -1)
+                obj.put("stdout", res["stdout"] ?: "")
+                obj.put("stderr", res["stderr"] ?: "")
+                200 to obj.toString()
+              }
             } catch (t: Throwable) {
-              500 to JSONObject().put("error", t.message ?: "exec failed").toString()
+              val msg = t.message ?: "exec failed"
+              val err = if (isRaw) "Error: $msg\n" else JSONObject().put("error", msg).toString()
+              500 to err
             }
           }
         }
         else -> 404 to JSONObject().put("error", "Not found").toString()
       }
 
-      val respBytes = jsonBody.toByteArray(Charsets.UTF_8)
+      val respBytes = respStr.toByteArray(Charsets.UTF_8)
       val statusText = when (status) {
         200 -> "OK"
         400 -> "Bad Request"
@@ -130,7 +156,7 @@ object AdbShellBridgeServer {
         else -> "Internal Server Error"
       }
       val headers = "HTTP/1.1 $status $statusText\r\n" +
-        "Content-Type: application/json; charset=utf-8\r\n" +
+        "Content-Type: $contentType\r\n" +
         "Content-Length: ${respBytes.size}\r\n" +
         "Connection: close\r\n\r\n"
       val out = s.getOutputStream()

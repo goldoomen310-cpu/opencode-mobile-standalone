@@ -25,6 +25,8 @@ object AdbShellManager {
   @Volatile private var kadb: Kadb? = null
   @Volatile private var connectedHost: String? = null
   @Volatile private var connectedPort: Int? = null
+  @Volatile private var lastHost: String? = null
+  @Volatile private var lastPort: Int? = null
   @Volatile private var cachedUid: String? = null
   @Volatile private var lastError: String? = null
 
@@ -151,6 +153,8 @@ object AdbShellManager {
         kadb = client
         connectedHost = host.trim()
         connectedPort = port
+        lastHost = connectedHost
+        lastPort = connectedPort
         cachedUid = idRes.output.trim().ifBlank { "uid=2000(shell)" }
       } catch (t: Throwable) {
         kadb = null
@@ -172,6 +176,24 @@ object AdbShellManager {
       cachedUid = null
       return true
     }
+  }
+
+  fun ensureConnected(): Boolean {
+    if (isConnected()) return true
+    val h = lastHost
+    val p = lastPort
+    if (h != null && p != null) {
+      val st = connect(h, p)
+      if (st["connected"] == true) return true
+    }
+    val firstConnect = connectEndpoints.values.firstOrNull()
+    val ch = firstConnect?.get("host") as? String
+    val cp = firstConnect?.get("port") as? Int
+    if (ch != null && cp != null) {
+      val st = connect(ch, cp)
+      if (st["connected"] == true) return true
+    }
+    return false
   }
 
   fun isConnected(): Boolean {

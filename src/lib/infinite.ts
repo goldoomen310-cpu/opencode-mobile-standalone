@@ -70,3 +70,34 @@ export async function fetchProxyCandidates(
     clearTimeout(timer)
   }
 }
+
+export async function probeFastestProxy(
+  candidates: string[],
+  excludeProxy?: string | null,
+  maxToProbe = 12,
+): Promise<string | null> {
+  const list = candidates.filter((p) => p !== excludeProxy).slice(0, maxToProbe)
+  if (list.length === 0) return candidates[0] ?? null
+  // Fast reachability check on proxy TCP host:port via HTTP CONNECT/GET timeout
+  const batchSize = 6
+  for (let i = 0; i < list.length; i += batchSize) {
+    const batch = list.slice(i, i + batchSize)
+    const results = await Promise.all(
+      batch.map(async (proxy) => {
+        const controller = new AbortController()
+        const timer = setTimeout(() => controller.abort(), 2000)
+        try {
+          const res = await fetch(proxy, { method: "HEAD", signal: controller.signal })
+          return res.status > 0 ? proxy : null
+        } catch {
+          return null
+        } finally {
+          clearTimeout(timer)
+        }
+      }),
+    )
+    const hit = results.find(Boolean)
+    if (hit) return hit
+  }
+  return list[0] ?? null
+}

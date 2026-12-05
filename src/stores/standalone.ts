@@ -50,7 +50,7 @@ interface StandaloneState extends StandalonePrefs {
   busy: boolean
   error: string | null
 
-  load: () => Promise<void>
+  load: (skipRefresh?: boolean) => Promise<void>
   refreshStatus: () => Promise<void>
   updatePrefs: (patch: Partial<StandalonePrefs>) => Promise<void>
   markSetupCompleted: () => Promise<void>
@@ -70,14 +70,20 @@ interface StandaloneState extends StandalonePrefs {
 
 async function waitForHealth(port: number, timeoutMs = 15000): Promise<boolean> {
   const deadline = Date.now() + timeoutMs
+  let delayMs = 80
   while (Date.now() < deadline) {
+    const controller = new AbortController()
+    const reqTimer = setTimeout(() => controller.abort(), 1000)
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/global/health`)
+      const res = await fetch(`http://127.0.0.1:${port}/global/health`, { signal: controller.signal })
       if (res.ok) return true
     } catch {
       // Server still booting
+    } finally {
+      clearTimeout(reqTimer)
     }
-    await new Promise((r) => setTimeout(r, 400))
+    await new Promise((r) => setTimeout(r, delayMs))
+    delayMs = Math.min(250, Math.round(delayMs * 1.4))
   }
   return false
 }
@@ -101,7 +107,7 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
   busy: false,
   error: null,
 
-  load: async () => {
+  load: async (skipRefresh = false) => {
     let nextPrefs: StandalonePrefs = { ...DEFAULT_PREFS }
     try {
       const raw = await SecureStore.getItemAsync(STANDALONE_PREFS_KEY)
@@ -117,7 +123,7 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
       await SecureStore.setItemAsync(STANDALONE_PREFS_KEY, JSON.stringify(nextPrefs)).catch(() => {})
     }
     set({ ...nextPrefs, loaded: true })
-    await get().refreshStatus()
+    if (!skipRefresh) await get().refreshStatus()
   },
 
   updatePrefs: async (patch) => {
@@ -161,7 +167,7 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
     set({ booting: true, error: null })
     try {
       if (!get().loaded) {
-        await get().load()
+        await get().load(true)
       }
       const { port, workDir, useAdbForServer, serverPassword, infiniteActiveProxy } = get()
       const password = serverPassword || generateLocalPassword()

@@ -160,16 +160,33 @@ class OpenCodeServerService : Service() {
 
 
   private fun writeAgentInstructions(homeDir: File, configDir: File, workFile: File) {
+    val localBinDir = File(homeDir, ".local/bin").apply { mkdirs() }
     val shizukuScript = File(homeDir, "shizuku.sh")
+    val shinitFile = File(homeDir, ".shinit")
     val d = '$'
+    shinitFile.writeText(
+      """export PATH="${localBinDir.absolutePath}:/data/local/tmp/re-tools/bin:${d}PATH"
+export PAGER=cat
+export GIT_PAGER=cat
+export GIT_TERMINAL_PROMPT=0
+alias ll='ls -la'
+shizuku() { /system/bin/sh "${shizukuScript.absolutePath}" "${d}*"; }
+""".trimIndent()
+    )
+    runCatching {
+      val sdcardLink = File(homeDir, "sdcard")
+      if (!sdcardLink.exists()) {
+        Runtime.getRuntime().exec(arrayOf("ln", "-s", "/sdcard", sdcardLink.absolutePath)).waitFor()
+      }
+    }
     shizukuScript.writeText(
       """#!/system/bin/sh
 CMD="${d}*"
 if command -v curl >/dev/null 2>&1; then
-  curl -s -X POST http://127.0.0.1:4097/exec -H "Content-Type: text/plain" --data-binary "${d}CMD"
+  curl -s -X POST http://127.0.0.1:4097/exec-raw -H "Content-Type: text/plain" --data-binary "${d}CMD"
 else
   LEN=${d}(printf '%s' "${d}CMD" | wc -c)
-  printf 'POST /exec HTTP/1.1\r\nHost: 127.0.0.1:4097\r\nContent-Type: text/plain\r\nContent-Length: %s\r\nConnection: close\r\n\r\n%s' "${d}LEN" "${d}CMD" | toybox nc 127.0.0.1 4097
+  printf 'POST /exec-raw HTTP/1.1\r\nHost: 127.0.0.1:4097\r\nContent-Type: text/plain\r\nContent-Length: %s\r\nConnection: close\r\n\r\n%s' "${d}LEN" "${d}CMD" | toybox nc 127.0.0.1 4097 | sed '1,/^\r$/d'
 fi
 """.trimIndent()
     )
@@ -186,6 +203,8 @@ This app includes a built-in privileged ADB shell bridge at `http://127.0.0.1:40
   or
   `curl -s -X POST http://127.0.0.1:4097/exec -H "Content-Type: text/plain" --data-binary "ls -la /sdcard/Android/data"`
 
+Efficiency: `/system/bin/sh ${shizukuScript.absolutePath}` returns clean raw stdout/stderr directly from `/exec-raw` with auto-reconnect. Batch related checks into a single shell command (e.g. `id; ls -la /sdcard/Android/data`) instead of multiple round-trips.
+
 Use this bridge whenever you need to access `/sdcard`, `/sdcard/Android/data`, `/storage/emulated/0/Android/data`, `/data/local/tmp`, or run `pm`, `am`, `dumpsys`, `settings`, or `logcat`. Always check `/status` or run the bridge before saying you lack access.
 
 ## Built-in Reverse-Engineering Tools (JADX / apktool / Python / gh)
@@ -193,6 +212,10 @@ This APK bundles `assets/re-tools.tar.gz`: a lean Alpine ARM64 PRoot guest (Open
 - `/system/bin/sh ${shizukuScript.absolutePath} "unzip -p ${d}(pm path cc.agentlabs.opencode | head -n 1 | sed 's/^package://') assets/re-tools-install.sh > /data/local/tmp/install-re-tools.sh && chmod +x /data/local/tmp/install-re-tools.sh && /data/local/tmp/install-re-tools.sh"`
 Then run tools as uid 2000: `/data/local/tmp/re-tools/bin/jadx -d <outdir> <apk>` (copy APKs to `/data/local/tmp` first; the guest sees it at `/host_tmp` and `/sdcard` at `/host_sdcard`), `/data/local/tmp/re-tools/bin/apktool d <apk> -o <dir>`, `/data/local/tmp/re-tools/bin/python3 ...`, `/data/local/tmp/re-tools/bin/gh ...`, and `/data/local/tmp/re-tools/bin/re-guest '<guest command>'` for guest commands such as `apk add --no-cache <pkg>` or `pip3 install <pkg>`.
 Efficiency: installation is one-time and idempotent (exits immediately if already installed; `RE_FORCE=1` reinstalls). For long decompiles, run detached via the bridge (`setsid <cmd> > /data/local/tmp/<tool>.log 2>&1 < /dev/null &`) and poll the log instead of blocking a tool call, and page large outputs with `sed -n '<a>,<b>p'` rather than dumping whole files.
+## Desktop-like Shell Ergonomics
+- `ENV` (`~/.shinit`), `PAGER=cat`, `GIT_TERMINAL_PROMPT=0`, and `PATH` (`~/.local/bin:/data/local/tmp/re-tools/bin:...`) are preconfigured so tools never hang on interactive pagers or prompts.
+- Use `shizuku "<cmd>"` (or `/system/bin/sh ${shizukuScript.absolutePath} "<cmd>"`) for uid-2000 commands, and `~/sdcard` for shared storage.
+
 Known limit: `apktool b` (rebuild) needs an ARM64 `aapt2`, which upstream apktool does not bundle for Linux ARM64; on-device decode with JADX/apktool works fully, rebuild in CI/desktop.
 """.trimIndent()
 
@@ -266,11 +289,17 @@ Known limit: `apktool b` (rebuild) needs an ARM64 `aapt2`, which upstream apktoo
         pb.directory(workFile)
         pb.redirectErrorStream(true)
         val env = pb.environment()
+        val localBinDir = File(homeDir, ".local/bin").apply { mkdirs() }
+        val shinitFile = File(homeDir, ".shinit")
         env["HOME"] = homeDir.absolutePath
         env["XDG_CONFIG_HOME"] = configDir.absolutePath
         env["XDG_DATA_HOME"] = dataDir.absolutePath
         env["TMPDIR"] = tmpDir.absolutePath
-        env["PATH"] = "${applicationInfo.nativeLibraryDir}:/system/bin:/system/xbin"
+        env["ENV"] = shinitFile.absolutePath
+        env["PAGER"] = "cat"
+        env["GIT_PAGER"] = "cat"
+        env["GIT_TERMINAL_PROMPT"] = "0"
+        env["PATH"] = "${localBinDir.absolutePath}:/data/local/tmp/re-tools/bin:${applicationInfo.nativeLibraryDir}:/system/bin:/system/xbin"
         env["TERM"] = "xterm-256color"
         if (!serverPassword.isNullOrBlank()) {
           env["OPENCODE_SERVER_USERNAME"] = "opencode"
