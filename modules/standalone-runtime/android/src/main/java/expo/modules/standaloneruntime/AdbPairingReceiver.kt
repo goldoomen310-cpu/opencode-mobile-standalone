@@ -29,7 +29,7 @@ object AdbPairingNotification {
         "Wireless Debugging Pairing",
         NotificationManager.IMPORTANCE_HIGH
       ).apply {
-        description = "Enter Wireless Debugging pairing code (Shizuku-style)"
+        description = "Enter Wireless Debugging pairing code (Wireless ADB)"
       }
       mgr.createNotificationChannel(channel)
     }
@@ -132,7 +132,7 @@ object AdbPairingNotification {
 
     builder
       .setSmallIcon(if (success) android.R.drawable.stat_sys_download_done else android.R.drawable.stat_notify_error)
-      .setContentTitle(if (success) "Shizuku-style Shell Connected" else "ADB Pairing Failed")
+      .setContentTitle(if (success) "Wireless ADB Shell Connected" else "ADB Pairing Failed")
       .setContentText(message)
       .setAutoCancel(true)
       .setOngoing(false)
@@ -162,6 +162,7 @@ class AdbPairingReceiver : BroadcastReceiver() {
         val raw = bundle.getCharSequence(AdbPairingNotification.KEY_PAIR_CODE)?.toString()?.trim() ?: return
         if (raw.isEmpty()) return
 
+        AdbShellManager.ensureCertLoaded(context)
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
           try {

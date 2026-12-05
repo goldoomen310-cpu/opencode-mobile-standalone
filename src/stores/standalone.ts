@@ -7,6 +7,8 @@ import StandaloneRuntime, {
   type AdbStatus,
   type LocalServerStatus,
   type RuntimeInfo,
+  type McpConfigItem,
+  type SkillItem,
 } from "../../modules/standalone-runtime"
 import { DEFAULT_PROXY_LIST_URL, fetchProxyCandidates } from "../lib/infinite"
 import { useConnections } from "./connections"
@@ -47,6 +49,8 @@ interface StandaloneState extends StandalonePrefs {
   infiniteActiveProxy: string | null
   infiniteRotationsCount: number
   infiniteLastEvent: string | null
+  mcps: McpConfigItem[]
+  skills: SkillItem[]
   busy: boolean
   error: string | null
 
@@ -66,6 +70,11 @@ interface StandaloneState extends StandalonePrefs {
   connectAdb: (host: string, port: number) => Promise<AdbStatus>
   disconnectAdb: () => Promise<void>
   execShell: (command: string, useAdb: boolean) => Promise<{ exitCode: number; stdout: string; stderr: string }>
+  loadExtensions: () => Promise<void>
+  saveMcp: (name: string, type: "remote" | "local", target: string, enabled: boolean) => Promise<void>
+  deleteMcp: (name: string) => Promise<void>
+  saveSkill: (name: string, content: string) => Promise<void>
+  deleteSkill: (name: string) => Promise<void>
 }
 
 async function waitForHealth(port: number, timeoutMs = 15000): Promise<boolean> {
@@ -104,6 +113,8 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
   infiniteActiveProxy: null,
   infiniteRotationsCount: 0,
   infiniteLastEvent: null,
+  mcps: [],
+  skills: [],
   busy: false,
   error: null,
 
@@ -323,6 +334,40 @@ export const useStandalone = create<StandaloneState>((set, get) => ({
     if (!StandaloneRuntime) return
     await StandaloneRuntime.disconnectAdb()
     await get().refreshStatus()
+  },
+
+  loadExtensions: async () => {
+    if (!StandaloneRuntime) return
+    try {
+      const res = await StandaloneRuntime.getMcpsAndSkills()
+      set({ mcps: res.mcps, skills: res.skills })
+    } catch (e) {
+      set({ error: e instanceof Error ? e.message : String(e) })
+    }
+  },
+
+  saveMcp: async (name, type, target, enabled) => {
+    if (!StandaloneRuntime) return
+    await StandaloneRuntime.saveMcpConfig(name, type, target, enabled)
+    await get().loadExtensions()
+  },
+
+  deleteMcp: async (name) => {
+    if (!StandaloneRuntime) return
+    await StandaloneRuntime.deleteMcpConfig(name)
+    await get().loadExtensions()
+  },
+
+  saveSkill: async (name, content) => {
+    if (!StandaloneRuntime) return
+    await StandaloneRuntime.saveSkill(name, content)
+    await get().loadExtensions()
+  },
+
+  deleteSkill: async (name) => {
+    if (!StandaloneRuntime) return
+    await StandaloneRuntime.deleteSkill(name)
+    await get().loadExtensions()
   },
 
   execShell: async (command, useAdb) => {

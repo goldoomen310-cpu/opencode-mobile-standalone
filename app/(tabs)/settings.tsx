@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next"
 import { router } from "expo-router"
 import { useAuth } from "../../src/stores/auth"
 import { useSettings } from "../../src/stores/settings"
+import { useStandalone } from "../../src/stores/standalone"
 import {
   categories,
   categoryMeta,
@@ -92,6 +93,7 @@ export default function SettingsScreen() {
   const { t } = useTranslation()
 
   const { settings, hasBiometrics, updateSettings, lock } = useAuth()
+  const { adbStatus, startShizukuNotificationSetup } = useStandalone()
   const { notifications, setNotification, locale, setLocale, themePreset, setThemePreset } = useSettings()
   const [osGranted, setOsGranted] = useState<boolean | null>(null)
   const [telemetryUpdating, setTelemetryUpdating] = useState(false)
@@ -177,14 +179,26 @@ export default function SettingsScreen() {
 
   return (
     <ScrollView style={[styles.container, ]} contentContainerStyle={styles.content}>
-      <SettingSection title="Standalone & Shizuku" isDark={isDark}>
+      <SettingSection title="Standalone & Device Shell" isDark={isDark}>
         <SettingRow
           icon="terminal-outline"
-          label="On-Device Server, Shizuku & Infinite"
-          description="Manage local opencode, Wireless ADB (uid 2000), and proxy rotation"
+          label="On-Device Server, MCPs, Skills & ADB"
+          description="Manage local engine, workspace, MCPs, skills, and Wireless ADB"
           isDark={isDark}
           onPress={() => router.push("/standalone")}
           right={<Ionicons name="chevron-forward" size={20} color={theme.textWeak} />}
+        />
+        <SettingRow
+          icon="notifications-outline"
+          label={adbStatus.connected ? "Reconnect Wireless Debugging" : "Pair Wireless Debugging (Notification)"}
+          description={
+            adbStatus.connected
+              ? `Connected (${adbStatus.uid ?? "uid=2000"}) — tap to re-pair via notification`
+              : "Opens Developer Settings & posts the inline PIN notification"
+          }
+          isDark={isDark}
+          onPress={() => void startShizukuNotificationSetup()}
+          right={<Ionicons name="open-outline" size={20} color={theme.textWeak} />}
         />
       </SettingSection>
 

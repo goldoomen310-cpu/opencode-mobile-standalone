@@ -4,6 +4,7 @@ import type {
   AdbDiscoveryState,
   AdbStatus,
   ShellExecResult,
+  McpsAndSkillsResult,
 } from "./StandaloneRuntimeModule"
 
 const unavailable = async (): Promise<never> => {
@@ -61,4 +62,13 @@ export default {
   }),
   pushFileAdb: unavailable as unknown as (localPath: string, remotePath: string) => Promise<boolean>,
   pullFileAdb: unavailable as unknown as (remotePath: string, localPath: string) => Promise<boolean>,
+  getMcpsAndSkills: async (): Promise<McpsAndSkillsResult> => ({ mcps: [], skills: [] }),
+  saveMcpConfig: async () => false,
+  deleteMcpConfig: async () => false,
+  saveSkill: async () => false,
+  deleteSkill: async () => false,
+  startTerminalSession: async () => "",
+  sendTerminalInput: async () => false,
+  stopTerminalSession: async () => false,
+  addListener: () => ({ remove: () => {} }),
 }

@@ -1,5 +1,7 @@
 package expo.modules.standaloneruntime
 
+import android.util.Base64
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.ByteArrayOutputStream
@@ -78,7 +80,7 @@ object AdbShellBridgeServer {
         }
       }
 
-      val bodyBytes = if (contentLength > 0 && contentLength <= 1_048_576) {
+      val bodyStr = if (contentLength > 0 && contentLength <= 2_097_152) {
         val buf = ByteArray(contentLength)
         var read = 0
         while (read < contentLength) {
@@ -101,35 +103,25 @@ object AdbShellBridgeServer {
           obj.put("lastError", st["lastError"] ?: JSONObject.NULL)
           200 to obj.toString()
         }
+        method == "POST" && path == "/mcp" -> {
+          handleMcpRequest(bodyStr)
+        }
         method == "POST" && (path == "/exec" || path == "/exec-raw") -> {
           val isRaw = path == "/exec-raw"
           if (isRaw) contentType = "text/plain; charset=utf-8"
-          val cmd = parseCommand(bodyBytes)
+          val cmd = parseCommand(bodyStr)
           if (cmd.isBlank()) {
             val err = if (isRaw) "Missing command\n" else JSONObject().put("error", "Missing command").toString()
             400 to err
           } else if (!AdbShellManager.ensureConnected()) {
-            val msg = "Shizuku/ADB shell is not connected. Pair Wireless Debugging in Settings -> Standalone & Shizuku."
+            val msg = "Device Shell (Wireless ADB) is not connected. Pair it in Settings -> Standalone & Device Shell."
             val err = if (isRaw) "$msg\n" else JSONObject().put("error", msg).toString()
             503 to err
           } else {
             try {
               val res = AdbShellManager.execShell(cmd)
               if (isRaw) {
-                val out = res["stdout"]?.toString().orEmpty()
-                val err = res["stderr"]?.toString().orEmpty()
-                val code = (res["exitCode"] as? Number)?.toInt() ?: 0
-                val sb = StringBuilder()
-                if (out.isNotEmpty()) sb.append(out)
-                if (err.isNotEmpty()) {
-                  if (sb.isNotEmpty() && !sb.endsWith("\n")) sb.append("\n")
-                  sb.append(err)
-                }
-                if (code != 0) {
-                  if (sb.isNotEmpty() && !sb.endsWith("\n")) sb.append("\n")
-                  sb.append("[exit:").append(code).append("]\n")
-                }
-                200 to sb.toString()
+                200 to formatRaw(res)
               } else {
                 val obj = JSONObject()
                 obj.put("exitCode", res["exitCode"] ?: -1)
@@ -150,6 +142,7 @@ object AdbShellBridgeServer {
       val respBytes = respStr.toByteArray(Charsets.UTF_8)
       val statusText = when (status) {
         200 -> "OK"
+        202 -> "Accepted"
         400 -> "Bad Request"
         404 -> "Not Found"
         503 -> "Service Unavailable"
@@ -164,6 +157,193 @@ object AdbShellBridgeServer {
       out.write(respBytes)
       out.flush()
     }
+  }
+
+  private fun formatRaw(res: Map<String, Any>): String {
+    val out = res["stdout"]?.toString().orEmpty()
+    val err = res["stderr"]?.toString().orEmpty()
+    val code = (res["exitCode"] as? Number)?.toInt() ?: 0
+    val sb = StringBuilder()
+    if (out.isNotEmpty()) sb.append(out)
+    if (err.isNotEmpty()) {
+      if (sb.isNotEmpty() && !sb.endsWith("\n")) sb.append("\n")
+      sb.append(err)
+    }
+    if (code != 0) {
+      if (sb.isNotEmpty() && !sb.endsWith("\n")) sb.append("\n")
+      sb.append("[exit:").append(code).append("]\n")
+    }
+    return sb.toString()
+  }
+
+  private fun handleMcpRequest(body: String): Pair<Int, String> {
+    val req = runCatching { JSONObject(body) }.getOrNull()
+      ?: return 400 to JSONObject().put("error", "Invalid JSON-RPC payload").toString()
+
+    val id = req.opt("id")
+    val method = req.optString("method", "")
+
+    if (method.startsWith("notifications/")) {
+      return 202 to ""
+    }
+
+    val result = when (method) {
+      "initialize" -> {
+        JSONObject()
+          .put("protocolVersion", "2024-11-05")
+          .put("capabilities", JSONObject().put("tools", JSONObject()))
+          .put("serverInfo", JSONObject().put("name", "android-device").put("version", "1.0.0"))
+      }
+      "ping" -> JSONObject()
+      "tools/list" -> {
+        JSONObject().put("tools", buildMcpToolsArray())
+      }
+      "tools/call" -> {
+        val params = req.optJSONObject("params") ?: JSONObject()
+        val toolName = params.optString("name", "")
+        val args = params.optJSONObject("arguments") ?: JSONObject()
+        executeMcpTool(toolName, args)
+      }
+      else -> {
+        val errResp = JSONObject()
+          .put("jsonrpc", "2.0")
+          .put("id", id ?: JSONObject.NULL)
+          .put("error", JSONObject().put("code", -32601).put("message", "Method not found: $method"))
+        return 200 to errResp.toString()
+      }
+    }
+
+    val resp = JSONObject()
+      .put("jsonrpc", "2.0")
+      .put("id", id ?: JSONObject.NULL)
+      .put("result", result)
+    return 200 to resp.toString()
+  }
+
+  private fun mcpTextResult(text: String, isError: Boolean = false): JSONObject {
+    return JSONObject()
+      .put("content", JSONArray().put(JSONObject().put("type", "text").put("text", text)))
+      .put("isError", isError)
+  }
+
+  private fun shellQuote(s: String): String = "'" + s.replace("'", "'\"'\"'") + "'"
+
+  private fun executeMcpTool(name: String, args: JSONObject): JSONObject {
+    if (name == "device_status") {
+      val connected = AdbShellManager.ensureConnected()
+      val st = AdbShellManager.getStatus()
+      val obj = JSONObject()
+        .put("connected", connected)
+        .put("uid", st["uid"] ?: JSONObject.NULL)
+        .put("host", st["host"] ?: JSONObject.NULL)
+        .put("port", st["port"] ?: JSONObject.NULL)
+        .put("lastError", st["lastError"] ?: JSONObject.NULL)
+      return mcpTextResult(obj.toString(2))
+    }
+
+    if (!AdbShellManager.ensureConnected()) {
+      return mcpTextResult(
+        "Device Shell (Wireless ADB) is not connected. Ask the user to tap 'Pair Wireless Debugging (Notification)' in Settings.",
+        isError = true
+      )
+    }
+
+    return try {
+      when (name) {
+        "device_shell" -> {
+          val cmd = args.optString("command", "").trim()
+          if (cmd.isBlank()) return mcpTextResult("Missing 'command' argument", isError = true)
+          val res = AdbShellManager.execShell(cmd)
+          val text = formatRaw(res).ifEmpty { "(no output, exit 0)" }
+          val code = (res["exitCode"] as? Number)?.toInt() ?: 0
+          mcpTextResult(text, isError = code != 0)
+        }
+        "device_list_dir" -> {
+          val p = args.optString("path", "/sdcard").ifBlank { "/sdcard" }
+          val res = AdbShellManager.execShell("ls -la ${shellQuote(p)}")
+          val code = (res["exitCode"] as? Number)?.toInt() ?: 0
+          mcpTextResult(formatRaw(res).ifEmpty { "(empty)" }, isError = code != 0)
+        }
+        "device_read_file" -> {
+          val p = args.optString("path", "").trim()
+          if (p.isBlank()) return mcpTextResult("Missing 'path' argument", isError = true)
+          val maxLines = args.optInt("max_lines", 400).coerceIn(1, 2000)
+          val res = AdbShellManager.execShell("sed -n '1,${maxLines}p' ${shellQuote(p)}")
+          val code = (res["exitCode"] as? Number)?.toInt() ?: 0
+          mcpTextResult(formatRaw(res), isError = code != 0)
+        }
+        "device_write_file" -> {
+          val p = args.optString("path", "").trim()
+          val content = args.optString("content", "")
+          if (p.isBlank()) return mcpTextResult("Missing 'path' argument", isError = true)
+          val b64 = Base64.encodeToString(content.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+          val parent = p.substringBeforeLast('/', "")
+          val mkdirCmd = if (parent.isNotBlank()) "mkdir -p ${shellQuote(parent)} && " else ""
+          val cmd = "${mkdirCmd}printf '%s' ${shellQuote(b64)} | base64 -d > ${shellQuote(p)}"
+          val res = AdbShellManager.execShell(cmd)
+          val code = (res["exitCode"] as? Number)?.toInt() ?: 0
+          if (code == 0) mcpTextResult("Wrote ${content.length} chars to $p")
+          else mcpTextResult(formatRaw(res), isError = true)
+        }
+        else -> mcpTextResult("Unknown tool: $name", isError = true)
+      }
+    } catch (t: Throwable) {
+      mcpTextResult("Tool execution failed: ${t.message}", isError = true)
+    }
+  }
+
+  private fun buildMcpToolsArray(): JSONArray {
+    fun tool(name: String, desc: String, props: JSONObject, required: List<String>): JSONObject {
+      return JSONObject()
+        .put("name", name)
+        .put("description", desc)
+        .put(
+          "inputSchema",
+          JSONObject()
+            .put("type", "object")
+            .put("properties", props)
+            .put("required", JSONArray(required))
+        )
+    }
+
+    return JSONArray()
+      .put(tool("device_status", "Check whether the on-device Wireless ADB shell (uid 2000) is connected.", JSONObject(), emptyList()))
+      .put(
+        tool(
+          "device_shell",
+          "Execute a shell command on the Android device as uid=2000 (shell) with access to /sdcard, /sdcard/Android/data, pm, am, dumpsys, settings, and logcat.",
+          JSONObject().put("command", JSONObject().put("type", "string").put("description", "Shell command to run")),
+          listOf("command")
+        )
+      )
+      .put(
+        tool(
+          "device_list_dir",
+          "List files and permissions in an Android device directory as uid=2000.",
+          JSONObject().put("path", JSONObject().put("type", "string").put("description", "Directory path, e.g. /sdcard/Android/data")),
+          listOf("path")
+        )
+      )
+      .put(
+        tool(
+          "device_read_file",
+          "Read lines from a text file on the Android device as uid=2000.",
+          JSONObject()
+            .put("path", JSONObject().put("type", "string").put("description", "Absolute file path"))
+            .put("max_lines", JSONObject().put("type", "integer").put("description", "Maximum lines to read (default 400)")),
+          listOf("path")
+        )
+      )
+      .put(
+        tool(
+          "device_write_file",
+          "Write or overwrite a text file on the Android device as uid=2000 (safe for quotes and newlines).",
+          JSONObject()
+            .put("path", JSONObject().put("type", "string").put("description", "Absolute file path"))
+            .put("content", JSONObject().put("type", "string").put("description", "UTF-8 file content")),
+          listOf("path", "content")
+        )
+      )
   }
 
   private fun parseCommand(body: String): String {

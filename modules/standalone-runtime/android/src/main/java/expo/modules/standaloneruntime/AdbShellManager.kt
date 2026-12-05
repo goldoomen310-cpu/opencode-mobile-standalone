@@ -5,6 +5,8 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import com.flyfishxu.kadb.Kadb
+import com.flyfishxu.kadb.shell.AdbShellStream
+import com.flyfishxu.kadb.cert.KadbCert
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
@@ -32,8 +34,30 @@ object AdbShellManager {
 
   private val lock = Any()
 
+
+  fun ensureCertLoaded(context: Context) {
+    synchronized(lock) {
+      val dir = File(context.applicationContext.filesDir, "adb_keys").apply { mkdirs() }
+      val certFile = File(dir, "adb_cert.pem")
+      val keyFile = File(dir, "adb_key.pem")
+      if (certFile.exists() && keyFile.exists()) {
+        val loaded = runCatching {
+          KadbCert.set(certFile.readBytes(), keyFile.readBytes())
+          true
+        }.getOrDefault(false)
+        if (loaded) return
+      }
+      val (cert, key) = KadbCert.get()
+      runCatching {
+        certFile.writeBytes(cert)
+        keyFile.writeBytes(key)
+      }
+    }
+  }
+
   fun startDiscovery(context: Context, withNotification: Boolean = false): Boolean {
     appContext = context.applicationContext
+    ensureCertLoaded(context)
     if (withNotification) {
       notificationPairingActive = true
     }
@@ -129,6 +153,7 @@ object AdbShellManager {
   }
 
   suspend fun pair(host: String, port: Int, pairingCode: String): Boolean {
+    appContext?.let { ensureCertLoaded(it) }
     return try {
       lastError = null
       Kadb.pair(host.trim(), port, pairingCode.trim())
@@ -140,6 +165,7 @@ object AdbShellManager {
   }
 
   fun connect(host: String, port: Int): Map<String, Any?> {
+    appContext?.let { ensureCertLoaded(it) }
     synchronized(lock) {
       try {
         lastError = null
@@ -219,10 +245,18 @@ object AdbShellManager {
     )
   }
 
+  fun openShellStream(): AdbShellStream {
+    if (!ensureConnected()) {
+      throw IllegalStateException("Device Shell (Wireless ADB) is not connected")
+    }
+    val client = kadb ?: throw IllegalStateException("Device Shell (Wireless ADB) is not connected")
+    return client.openShell()
+  }
+
   fun execShell(command: String): Map<String, Any> {
-    val client = kadb ?: throw IllegalStateException("Shizuku/ADB shell is not connected")
+    val client = kadb ?: throw IllegalStateException("Device Shell (ADB) shell is not connected")
     if (!client.connectionCheck()) {
-      throw IllegalStateException("Shizuku/ADB connection dropped; reconnect first")
+      throw IllegalStateException("Device Shell (ADB) connection dropped; reconnect first")
     }
     val res = client.shell(command)
     return mapOf(
@@ -233,13 +267,13 @@ object AdbShellManager {
   }
 
   fun pushFile(localPath: String, remotePath: String): Boolean {
-    val client = kadb ?: throw IllegalStateException("Shizuku/ADB shell is not connected")
+    val client = kadb ?: throw IllegalStateException("Device Shell (ADB) shell is not connected")
     client.push(File(localPath), remotePath)
     return true
   }
 
   fun pullFile(remotePath: String, localPath: String): Boolean {
-    val client = kadb ?: throw IllegalStateException("Shizuku/ADB shell is not connected")
+    val client = kadb ?: throw IllegalStateException("Device Shell (ADB) shell is not connected")
     val outFile = File(localPath)
     outFile.parentFile?.mkdirs()
     client.pull(outFile, remotePath)

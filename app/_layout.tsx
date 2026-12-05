@@ -233,7 +233,7 @@ function RootLayout() {
               <Stack.Screen
                 name="standalone"
                 options={{
-                  title: "Standalone & Shizuku",
+                  title: "Standalone & Device Shell",
                   presentation: "card",
                 }}
               />

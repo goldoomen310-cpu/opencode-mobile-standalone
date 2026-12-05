@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import org.json.JSONObject
 import java.io.BufferedReader
 import java.io.File
 import java.io.InputStreamReader
@@ -161,7 +162,7 @@ class OpenCodeServerService : Service() {
 
   private fun writeAgentInstructions(homeDir: File, configDir: File, workFile: File) {
     val localBinDir = File(homeDir, ".local/bin").apply { mkdirs() }
-    val shizukuScript = File(homeDir, "shizuku.sh")
+    val adbScript = File(homeDir, "adb-shell.sh")
     val shinitFile = File(homeDir, ".shinit")
     val d = '$'
     shinitFile.writeText(
@@ -170,7 +171,7 @@ export PAGER=cat
 export GIT_PAGER=cat
 export GIT_TERMINAL_PROMPT=0
 alias ll='ls -la'
-shizuku() { /system/bin/sh "${shizukuScript.absolutePath}" "${d}*"; }
+adbsh() { /system/bin/sh "${adbScript.absolutePath}" "${d}*"; }
 """.trimIndent()
     )
     runCatching {
@@ -179,7 +180,7 @@ shizuku() { /system/bin/sh "${shizukuScript.absolutePath}" "${d}*"; }
         Runtime.getRuntime().exec(arrayOf("ln", "-s", "/sdcard", sdcardLink.absolutePath)).waitFor()
       }
     }
-    shizukuScript.writeText(
+    adbScript.writeText(
       """#!/system/bin/sh
 CMD="${d}*"
 if command -v curl >/dev/null 2>&1; then
@@ -191,35 +192,60 @@ fi
 """.trimIndent()
     )
 
+    val globalOpenCodeDir = File(configDir, "opencode").apply { mkdirs() }
+
+    // Register android_device MCP server in ~/.config/opencode/opencode.json
+    val configFile = File(globalOpenCodeDir, "opencode.json")
+    val rootJson = runCatching {
+      if (configFile.exists()) JSONObject(configFile.readText()) else JSONObject()
+    }.getOrDefault(JSONObject())
+    val mcpObj = rootJson.optJSONObject("mcp") ?: JSONObject()
+    if (!mcpObj.has("android_device")) {
+      mcpObj.put(
+        "android_device",
+        JSONObject()
+          .put("type", "remote")
+          .put("url", "http://127.0.0.1:4097/mcp")
+          .put("enabled", true)
+      )
+      rootJson.put("mcp", mcpObj)
+      configFile.writeText(rootJson.toString(2))
+    }
+
+    // Seed built-in Skill for Android Device Shell & Workspace workflows
+    val skillDir = File(globalOpenCodeDir, "skills/android-device-shell").apply { mkdirs() }
+    val skillFile = File(skillDir, "SKILL.md")
+    if (!skillFile.exists()) {
+      skillFile.writeText(
+        """---
+name: android-device-shell
+description: Access Android /sdcard, /sdcard/Android/data, package manager, and device-wide files via the built-in Device Shell MCP tools (uid 2000).
+---
+# Android Device Shell (uid 2000)
+- Prefer the `android_device` MCP tools (`device_status`, `device_shell`, `device_list_dir`, `device_read_file`, `device_write_file`) whenever available.
+- Fallback via bash: `adbsh "<command>"` or `/system/bin/sh ${adbScript.absolutePath} "<command>"`.
+- For normal project files and git repos, work directly inside `${workFile.absolutePath}` (`files/workspace`).
+""".trimIndent()
+      )
+    }
+
     val agentsMd = """# OpenCode Standalone Android Environment
 
 You are running directly on an Android device inside **OpenCode Standalone**.
 
-## Built-in Shizuku-style ADB Shell (uid 2000)
-This app includes a built-in privileged ADB shell bridge at `http://127.0.0.1:4097` (running as `uid=2000(shell)` when Wireless Debugging is paired).
-- **Check status:** `/system/bin/sh ${shizukuScript.absolutePath}` or `curl -s http://127.0.0.1:4097/status` (or `printf 'GET /status HTTP/1.1\r\nHost: 127.0.0.1:4097\r\nConnection: close\r\n\r\n' | toybox nc 127.0.0.1 4097`)
-- **Run privileged commands (uid 2000):**
-  `/system/bin/sh ${shizukuScript.absolutePath} "ls -la /sdcard/Android/data"`
-  or
-  `curl -s -X POST http://127.0.0.1:4097/exec -H "Content-Type: text/plain" --data-binary "ls -la /sdcard/Android/data"`
+## Built-in Device Shell (Wireless ADB · uid 2000)
+This app provides a built-in privileged **Device Shell** via the `android_device` MCP server (`http://127.0.0.1:4097/mcp`) and `/exec-raw` bridge:
+- **MCP tools (preferred):** `device_status`, `device_shell`, `device_list_dir`, `device_read_file`, `device_write_file`.
+- **Shell fallback:** `adbsh "<cmd>"` or `/system/bin/sh ${adbScript.absolutePath} "<cmd>"` (or `curl -s http://127.0.0.1:4097/status`).
 
-Efficiency: `/system/bin/sh ${shizukuScript.absolutePath}` returns clean raw stdout/stderr directly from `/exec-raw` with auto-reconnect. Batch related checks into a single shell command (e.g. `id; ls -la /sdcard/Android/data`) instead of multiple round-trips.
+Always check `device_status` or `127.0.0.1:4097/status` before saying you lack access to `/sdcard`, `/sdcard/Android/data`, `/storage/emulated/0/Android/data`, `/data/local/tmp`, `pm`, `am`, `dumpsys`, `settings`, or `logcat`.
 
-Use this bridge whenever you need to access `/sdcard`, `/sdcard/Android/data`, `/storage/emulated/0/Android/data`, `/data/local/tmp`, or run `pm`, `am`, `dumpsys`, `settings`, or `logcat`. Always check `/status` or run the bridge before saying you lack access.
-
-## Built-in Reverse-Engineering Tools (JADX / apktool / Python / gh)
-This APK bundles `assets/re-tools.tar.gz`: a lean Alpine ARM64 PRoot guest (OpenJDK 17 headless, JADX, apktool, Python 3, git, GitHub CLI, curl, ripgrep, jq) built by GitHub Actions. Android allows executing tools from `/data/local/tmp` (via the uid=2000 bridge), not from app data or `/sdcard`, so install once with:
-- `/system/bin/sh ${shizukuScript.absolutePath} "unzip -p ${d}(pm path cc.agentlabs.opencode | head -n 1 | sed 's/^package://') assets/re-tools-install.sh > /data/local/tmp/install-re-tools.sh && chmod +x /data/local/tmp/install-re-tools.sh && /data/local/tmp/install-re-tools.sh"`
-Then run tools as uid 2000: `/data/local/tmp/re-tools/bin/jadx -d <outdir> <apk>` (copy APKs to `/data/local/tmp` first; the guest sees it at `/host_tmp` and `/sdcard` at `/host_sdcard`), `/data/local/tmp/re-tools/bin/apktool d <apk> -o <dir>`, `/data/local/tmp/re-tools/bin/python3 ...`, `/data/local/tmp/re-tools/bin/gh ...`, and `/data/local/tmp/re-tools/bin/re-guest '<guest command>'` for guest commands such as `apk add --no-cache <pkg>` or `pip3 install <pkg>`.
-Efficiency: installation is one-time and idempotent (exits immediately if already installed; `RE_FORCE=1` reinstalls). For long decompiles, run detached via the bridge (`setsid <cmd> > /data/local/tmp/<tool>.log 2>&1 < /dev/null &`) and poll the log instead of blocking a tool call, and page large outputs with `sed -n '<a>,<b>p'` rather than dumping whole files.
-## Desktop-like Shell Ergonomics
-- `ENV` (`~/.shinit`), `PAGER=cat`, `GIT_TERMINAL_PROMPT=0`, and `PATH` (`~/.local/bin:/data/local/tmp/re-tools/bin:...`) are preconfigured so tools never hang on interactive pagers or prompts.
-- Use `shizuku "<cmd>"` (or `/system/bin/sh ${shizukuScript.absolutePath} "<cmd>"`) for uid-2000 commands, and `~/sdcard` for shared storage.
-
-Known limit: `apktool b` (rebuild) needs an ARM64 `aapt2`, which upstream apktool does not bundle for Linux ARM64; on-device decode with JADX/apktool works fully, rebuild in CI/desktop.
+## Desktop-like Workspace & Shell Ergonomics
+- Project workspace: `${workFile.absolutePath}` (full read/write/edit/git access).
+- `ENV` (`~/.shinit`), `PAGER=cat`, `GIT_PAGER=cat`, `GIT_TERMINAL_PROMPT=0`, and `PATH` (`~/.local/bin:/data/local/tmp/re-tools/bin:...`) are preconfigured so tools never hang on interactive pagers or prompts.
+- Batch related checks into one shell command instead of multiple round-trips.
 """.trimIndent()
 
-    val globalOpenCodeDir = File(configDir, "opencode").apply { mkdirs() }
     File(globalOpenCodeDir, "AGENTS.md").writeText(agentsMd)
     File(workFile, "AGENTS.md").writeText(agentsMd)
   }

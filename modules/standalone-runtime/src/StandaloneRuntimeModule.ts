@@ -47,6 +47,23 @@ export interface ShellExecResult {
   stderr: string
 }
 
+export interface McpConfigItem {
+  name: string
+  type: "remote" | "local"
+  target: string
+  enabled: boolean
+}
+
+export interface SkillItem {
+  name: string
+  content: string
+}
+
+export interface McpsAndSkillsResult {
+  mcps: McpConfigItem[]
+  skills: SkillItem[]
+}
+
 interface StandaloneRuntimeNative {
   getRuntimeInfo(): Promise<RuntimeInfo>
   startLocalServer(
@@ -72,6 +89,15 @@ interface StandaloneRuntimeNative {
   getAdbStatus(): Promise<AdbStatus>
   pushFileAdb(localPath: string, remotePath: string): Promise<boolean>
   pullFileAdb(remotePath: string, localPath: string): Promise<boolean>
+  getMcpsAndSkills(): Promise<McpsAndSkillsResult>
+  saveMcpConfig(name: string, type: "remote" | "local", target: string, enabled: boolean): Promise<boolean>
+  deleteMcpConfig(name: string): Promise<boolean>
+  saveSkill(name: string, content: string): Promise<boolean>
+  deleteSkill(name: string): Promise<boolean>
+  startTerminalSession(useAdb: boolean, workDir: string): Promise<string>
+  sendTerminalInput(sessionId: string, data: string): Promise<boolean>
+  stopTerminalSession(sessionId: string): Promise<boolean>
+  addListener?: (eventName: string, listener: (event: any) => void) => { remove: () => void }
 }
 
 const native = requireOptionalNativeModule<StandaloneRuntimeNative>("StandaloneRuntime")

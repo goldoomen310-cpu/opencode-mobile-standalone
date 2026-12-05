@@ -1,12 +1,9 @@
-import type { Theme } from "../src/lib/theme"
-import { useTheme } from "../src/stores/theme"
-import { useMemo, useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
-  useColorScheme,
   ActivityIndicator,
   AppState,
   ScrollView,
@@ -14,11 +11,12 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context"
 import { Ionicons } from "@expo/vector-icons"
 import { useStandalone } from "../src/stores/standalone"
+import { useTheme } from "../src/stores/theme"
+import type { Theme } from "../src/lib/theme"
 
 export default function SetupScreen() {
   const theme = useTheme()
   const styles = useMemo(() => createStyles(theme), [theme])
-  const isDark = useColorScheme() === "dark"
   const {
     booting,
     serverStatus,
@@ -46,7 +44,7 @@ export default function SetupScreen() {
     return () => sub.remove()
   }, [refreshStatus])
 
-  const handleEnableShizuku = async () => {
+  const handleEnableAdb = async () => {
     setPairingStarted(true)
     await startShizukuNotificationSetup()
   }
@@ -59,23 +57,23 @@ export default function SetupScreen() {
   }
 
   return (
-    <SafeAreaView style={[styles.container, ]}>
+    <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.hero}>
-          <View style={[styles.iconCircle, ]}>
-            <Ionicons name="terminal" size={34} color={theme.interactive} />
+          <View style={styles.iconCircle}>
+            <Ionicons name="terminal" size={32} color={theme.interactive} />
           </View>
-          <Text style={[styles.title, ]}>OpenCode Standalone</Text>
-          <Text style={[styles.subtitle, ]}>
-            Your built-in AI coding engine runs directly on this phone—no PC or external Termux required.
+          <Text style={styles.title}>OpenCode Standalone</Text>
+          <Text style={styles.subtitle}>
+            Your built-in AI coding engine runs directly on this device—no PC or external terminal app required.
           </Text>
         </View>
 
-        <View style={[styles.card, ]}>
+        <View style={styles.card}>
           <View style={styles.rowBetween}>
-            <Text style={[styles.cardTitle, ]}>1. Built-in OpenCode Engine</Text>
+            <Text style={styles.cardTitle}>1. Built-in OpenCode Engine</Text>
             {booting ? (
-              <ActivityIndicator size="small" color="#1456F7" />
+              <ActivityIndicator size="small" color={theme.interactive} />
             ) : serverStatus?.running ? (
               <View style={styles.badgeOk}>
                 <Text style={styles.badgeOkText}>Ready</Text>
@@ -86,39 +84,39 @@ export default function SetupScreen() {
               </View>
             )}
           </View>
-          <Text style={[styles.cardBody, ]}>
+          <Text style={styles.cardBody}>
             {serverStatus?.running
-              ? `Running locally on 127.0.0.1:${serverStatus.port} with automatic credentials.`
+              ? `Running locally on 127.0.0.1:${serverStatus.port} with android_device MCP tools enabled.`
               : "Starting the embedded Bionic ARM64 OpenCode server..."}
           </Text>
           {error ? <Text style={styles.errorText}>{error}</Text> : null}
         </View>
 
-        <View style={[styles.card, ]}>
+        <View style={styles.card}>
           <View style={styles.rowBetween}>
-            <Text style={[styles.cardTitle, ]}>2. Shizuku-style ADB Shell (Optional)</Text>
+            <Text style={styles.cardTitle}>2. Device Shell · Wireless ADB (Optional)</Text>
             {adbStatus.connected ? (
               <View style={styles.badgeOk}>
                 <Text style={styles.badgeOkText}>uid 2000</Text>
               </View>
             ) : null}
           </View>
-          <Text style={[styles.cardBody, ]}>
-            Want elevated shell & full device file access (like Shizuku) without root? Tap below to open Developer
-            Options—we'll keep a notification in your shade so you can enter your 6-digit Wireless Debugging pairing
-            code right from there.
+          <Text style={styles.cardBody}>
+            Grant elevated shell and device-wide storage access (such as /sdcard and Android/data) without root.
+            We'll post a pairing notification so you can enter the 6-digit Wireless Debugging PIN right from
+            Developer Options.
           </Text>
 
           {adbStatus.connected ? (
             <View style={styles.connectedBox}>
-              <Ionicons name="checkmark-circle" size={18} color="#089B00" />
+              <Ionicons name="checkmark-circle" size={18} color={theme.success} />
               <Text style={styles.connectedText}>
                 Connected ({adbStatus.uid ?? "uid=2000"}) at {adbStatus.host}:{adbStatus.port}
               </Text>
             </View>
           ) : (
-            <TouchableOpacity style={styles.primaryBtn} onPress={handleEnableShizuku}>
-              <Ionicons name="notifications-outline" size={18} color="#ffffff" />
+            <TouchableOpacity style={styles.primaryBtn} onPress={handleEnableAdb}>
+              <Ionicons name="notifications-outline" size={18} color={theme.buttonPrimaryText} />
               <Text style={styles.primaryBtnText}>
                 {pairingStarted ? "Re-open Developer Settings" : "Set Up via Wireless Debugging"}
               </Text>
@@ -126,18 +124,15 @@ export default function SetupScreen() {
           )}
 
           {pairingStarted && !adbStatus.connected ? (
-            <Text style={[styles.hintText, ]}>
+            <Text style={styles.hintText}>
               In Developer Options: enable Wireless Debugging → tap "Pair device with pairing code" → pull down your
-              notification shade and tap "Enter Pairing Code" on the OpenCode notification.
+              notification shade and tap "Enter Pairing Code".
             </Text>
           ) : null}
         </View>
 
-        <TouchableOpacity
-          style={[styles.continueBtn, ]}
-          onPress={handleFinish}
-        >
-          <Text style={[styles.continueBtnText, ]}>
+        <TouchableOpacity style={styles.continueBtn} onPress={handleFinish}>
+          <Text style={styles.continueBtnText}>
             {adbStatus.connected ? "Continue to Sessions" : "Skip & Continue to Sessions"}
           </Text>
         </TouchableOpacity>
@@ -146,63 +141,69 @@ export default function SetupScreen() {
   )
 }
 
-const createStyles = (t: Theme) => StyleSheet.create({
-container: { flex: 1, backgroundColor: t.background },
-content: { padding: 20, gap: 16, flexGrow: 1, justifyContent: "center" },
-hero: { alignItems: "center", marginBottom: 8 },
-iconCircle: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    backgroundColor: t.surfaceInteractiveWeak,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 14,
-  },
-title: { fontSize: 24, fontWeight: "700", color: t.textStrong },
-subtitle: { fontSize: 14, color: t.textBase, textAlign: "center", marginTop: 6, lineHeight: 20 },
-card: {
-    backgroundColor: t.surfaceRaised,
-    borderRadius: 14,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: t.borderWeak,
-    gap: 10,
-  },
-rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-cardTitle: { fontSize: 16, fontWeight: "600", color: t.textStrong, flex: 1 },
-cardBody: { fontSize: 13, color: t.textBase, lineHeight: 19 },
-badgeOk: { backgroundColor: t.surfaceSuccess, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-badgeOkText: { color: t.success, fontSize: 12, fontWeight: "600" },
-badgeWarn: { backgroundColor: t.markdownCodeBg, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-badgeWarnText: { color: t.warning, fontSize: 12, fontWeight: "600" },
-errorText: { color: t.error, fontSize: 12 },
-primaryBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    backgroundColor: t.interactive,
-    paddingVertical: 12,
-    borderRadius: 10,
-  },
-primaryBtnText: { color: t.buttonPrimaryText, fontSize: 14, fontWeight: "600" },
-hintText: { fontSize: 12, color: t.textBase, lineHeight: 18 },
-connectedBox: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    backgroundColor: t.surfaceSuccess,
-    padding: 10,
-    borderRadius: 8,
-  },
-connectedText: { color: t.success, fontSize: 13, fontWeight: "600", flex: 1 },
-continueBtn: {
-    backgroundColor: t.buttonPrimary,
-    paddingVertical: 14,
-    borderRadius: 12,
-    alignItems: "center",
-    marginTop: 4,
-  },
-continueBtnText: { color: t.buttonPrimaryText, fontSize: 15, fontWeight: "600" },
-})
+function createStyles(theme: Theme) {
+  return StyleSheet.create({
+    container: { flex: 1, backgroundColor: theme.background },
+    content: { padding: 20, gap: 16, flexGrow: 1, justifyContent: "center" },
+    hero: { alignItems: "center", marginBottom: 8 },
+    iconCircle: {
+      width: 68,
+      height: 68,
+      borderRadius: 34,
+      backgroundColor: theme.surfaceRaised,
+      borderWidth: 1,
+      borderColor: theme.borderWeak,
+      alignItems: "center",
+      justifyContent: "center",
+      marginBottom: 14,
+    },
+    title: { fontSize: 24, fontWeight: "700", color: theme.textStrong },
+    subtitle: { fontSize: 14, color: theme.textWeak, textAlign: "center", marginTop: 6, lineHeight: 20 },
+    card: {
+      backgroundColor: theme.surface,
+      borderRadius: 14,
+      padding: 16,
+      borderWidth: 1,
+      borderColor: theme.borderWeak,
+      gap: 10,
+    },
+    rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+    cardTitle: { fontSize: 16, fontWeight: "600", color: theme.textStrong, flex: 1 },
+    cardBody: { fontSize: 13, color: theme.textWeak, lineHeight: 19 },
+    badgeOk: { backgroundColor: theme.surfaceSuccess, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+    badgeOkText: { color: theme.success, fontSize: 12, fontWeight: "600" },
+    badgeWarn: { backgroundColor: theme.surfaceRaised, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+    badgeWarnText: { color: theme.warning, fontSize: 12, fontWeight: "600" },
+    errorText: { color: theme.error, fontSize: 12 },
+    primaryBtn: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 8,
+      backgroundColor: theme.buttonPrimary,
+      paddingVertical: 12,
+      borderRadius: 10,
+    },
+    primaryBtnText: { color: theme.buttonPrimaryText, fontSize: 14, fontWeight: "600" },
+    hintText: { fontSize: 12, color: theme.textWeak, lineHeight: 18 },
+    connectedBox: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      backgroundColor: theme.surfaceSuccess,
+      padding: 10,
+      borderRadius: 8,
+    },
+    connectedText: { color: theme.success, fontSize: 13, fontWeight: "600", flex: 1 },
+    continueBtn: {
+      backgroundColor: theme.surfaceRaised,
+      borderWidth: 1,
+      borderColor: theme.borderWeak,
+      paddingVertical: 14,
+      borderRadius: 12,
+      alignItems: "center",
+      marginTop: 4,
+    },
+    continueBtnText: { color: theme.textStrong, fontSize: 15, fontWeight: "600" },
+  })
+}

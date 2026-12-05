@@ -173,6 +173,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Run Rust unit tests (standaloneCore-rs)
+        run: cargo test --manifest-path rust/standaloneCore-rs/Cargo.toml
+
       - name: Download Bionic ARM64 opencode binary
         run: |
           mkdir -p android/app/src/main/jniLibs/arm64-v8a

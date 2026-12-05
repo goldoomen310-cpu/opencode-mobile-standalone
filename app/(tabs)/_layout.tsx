@@ -33,6 +33,13 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="terminal"
+        options={{
+          title: "Terminal",
+          tabBarIcon: ({ color, size }) => <Ionicons name="terminal-outline" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="connections"
         options={{
           title: t("nav.connectionsTab"),
