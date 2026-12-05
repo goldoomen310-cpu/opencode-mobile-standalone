@@ -42,6 +42,14 @@ Rebuild/publish the bundle with the **Live Dump Assets** workflow
 tag) or locally: `bash scripts/live-dump/build-assets.sh <staging-dir> <version>`.
 Frida is pinned by version + SHA-256 in `build-assets.sh`; bump deliberately.
 
+## Rust core
+
+The pure logic (fingerprinting, maps selection, caps, path guards,
+SHA256SUMS parsing, manifest schema) lives in `rust/liveDump-rs` — the
+canonical, host-tested implementation following this repo's Rust ports.
+The Kotlin files are Android-framework glue mirroring it (shadow pair)
+until a JNI bridge to the Rust cdylib replaces them.
+
 ## Agent control plane
 
 The agent controls the sandbox through the bridge HTTP API on

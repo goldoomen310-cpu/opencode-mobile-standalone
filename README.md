@@ -74,7 +74,9 @@ are **not embedded** in the APK: they are an optional, SHA-256-verified
 download from this repo's `live-dump-assets` GitHub release (published by
 `.github/workflows/live-dump-assets.yml`), installed to
 `live-dump-assets/` for Gadget-repack and debuggable-target workflows.
-See `scripts/live-dump/README.md` for the flow and phase-1 limits.
+See `scripts/live-dump/README.md` for the flow and phase-1 limits. The pure
+dump logic is authored in Rust (`rust/liveDump-rs`, host-tested); Kotlin
+remains only the Android-framework glue pending a JNI bridge.
 
 ## Credits
 * Upstream client: [dzianisv/opencode-mobile](https://github.com/dzianisv/opencode-mobile)

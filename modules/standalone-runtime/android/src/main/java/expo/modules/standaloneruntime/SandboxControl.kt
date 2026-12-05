@@ -28,7 +28,9 @@ import java.util.concurrent.TimeUnit
  * and has no window of its own yet, so a "VM screenshot" is the device
  * screen with the real target brought to the foreground via [launchApp].
  * Directory naming (`<sanitized-pkg>-<stamp>`) must stay in sync with
- * modules/virtual-runtime LiveDumpEngine.
+ * modules/virtual-runtime LiveDumpEngine. Pure logic (caps, path guards,
+ * package validation) is canonical in `rust/liveDump-rs/src/port.rs`;
+ * this file is the Android glue (ProcessBuilder, Kadb shell, Base64).
  */
 object SandboxControl {
   private const val MAX_LIST_ENTRIES = 2_000

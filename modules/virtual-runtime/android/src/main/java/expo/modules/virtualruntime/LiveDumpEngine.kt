@@ -37,6 +37,11 @@ import java.util.zip.ZipFile
  * fill the disk. Stage failures are soft: they land in `errors` and the dump
  * still produces a `manifest.json`.
  *
+ * Pure logic (fingerprinting, maps range selection, caps, manifest schema)
+ * is canonical in `rust/liveDump-rs/src/port.rs`; this file is the Android
+ * framework glue (DexClassLoader, PackageManager, /proc reads) mirroring it,
+ * pending a JNI bridge to the Rust cdylib.
+ *
  * Known phase-1 limits (documented in scripts/live-dump/README.md):
  *  - Activities are not virtualized yet (no stub-activity engine), so games
  *    that only initialize in an Activity yield static APK contents + whatever
