@@ -244,3 +244,22 @@ For pushes/gh CLI on this repo: `source ~/.env.d/github-dzianisv.env`
 
 - Upstream: `anomalyco/opencode#10288`
 - Branch on upstream fork: `feat/android-backbone-10288` on `dzianisv/opencode`
+
+## Standalone Fork Architecture (`opencode-mobile-standalone`)
+
+This fork turns OpenCode Mobile into a standalone on-device Android app with a bundled OpenCode server, built-in Shizuku-style Wireless Debugging (`uid=2000`), and proxy-rotation recovery:
+
+- **Native Expo Module (`modules/standalone-runtime/`)**:
+  - `OpenCodeServerService.kt`: Android Foreground Service (`dataSync`) that runs the Bionic ARM64 `libopencode.so` binary (`serve --hostname 127.0.0.1 --port 4096`) with per-install `OPENCODE_SERVER_USERNAME=opencode` and `OPENCODE_SERVER_PASSWORD`. Writes `~/.config/opencode/AGENTS.md`, `<workDir>/AGENTS.md`, and `shizuku.sh` before launch so the on-device agent knows how to use the Shizuku bridge.
+  - `AdbShellManager.kt`: Uses `com.flyfishxu:kadb:1.2.1` (pinned to `1.2.1` because `2.1.x` targets Kotlin 2.4 metadata, incompatible with Expo 54's Kotlin 2.1 compiler) and Android's native `NsdManager` (`_adb-tls-pairing._tcp.` / `_adb-tls-connect._tcp.`) for Wireless Debugging pairing and `uid=2000(shell)` execution.
+  - `AdbPairingReceiver.kt` (`AdbPairingNotification`): Posts a high-priority notification with `RemoteInput` (`FLAG_MUTABLE` on API 31+) accepting `123456` or `123456:port` while the user is in Android Developer Options, then pairs and auto-connects.
+  - `AdbShellBridgeServer.kt`: Localhost-only HTTP bridge (`127.0.0.1:4097`) exposing `GET /status` and `POST /exec` so the sandboxed `opencode` process can execute `uid=2000` commands.
+- **JS/TS Stores & Screens**:
+  - `src/stores/standalone.ts` + `src/stores/connections.ts` (`connectBuiltInLocal`): Auto-starts the local server on launch and connects via virtual `__builtin_local__` without adding an item to the **Connections** tab.
+  - `app/setup.tsx` + `app/_layout.tsx`: Renders `SetupScreen` **inline** inside `RootLayout` while `standaloneLoaded && !setupCompleted` (never `router.replace("/setup")` before `<Stack>` mounts).
+  - `app/standalone.tsx`: Settings screen for server logs, manual ADB pairing/shell, and `opencode-infinite` proxy rotation (`src/lib/infinite.ts`, `src/stores/infinite.ts`).
+- **Android Build Invariants (`android/gradle.properties` & `.github/workflows/build-standalone.yml`)**:
+  - `expo.useLegacyPackaging=true` and `android:extractNativeLibs="true"` ensure `jniLibs/arm64-v8a/libopencode.so` is extracted as executable.
+  - `android.packagingOptions.doNotStrip=**/libopencode.so` prevents AGP from stripping the Bun single-file payload.
+  - `android.packagingOptions.pickFirsts=META-INF/versions/9/OSGI-INF/MANIFEST.MF` resolves BouncyCastle/jspecify resource collisions from `kadb`.
+  - CI workflow `.github/workflows/build-standalone.yml` downloads `bd-loser/opencode-bionic`, verifies SHA-256, generates a debug keystore if absent, and builds `assembleRelease -PreactNativeArchitectures=arm64-v8a`.
