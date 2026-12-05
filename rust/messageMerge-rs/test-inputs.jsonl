@@ -1,0 +1,5 @@
+{"fn":"applyPartDelta","args":[[{"id":"p99","messageID":"m99","type":"text","text":"text-99"}],"p99","text"," + delta"]}
+{"fn":"applyPartDelta","args":[[{"id":"p1","type":"text","text":"Hel"},{"id":"p2","type":"text","text":"x"}],"p1","text","lo"]}
+{"fn":"applyPartDelta","args":[[{"id":"p1","type":"reasoning"}],"p1","text","a"]}
+{"fn":"applyPartDelta","args":[[{"id":"p1","type":"tool","state":{"status":"running"}}],"nope","text","a"]}
+{"fn":"applyPartDelta","args":[[{"id":"p1","type":"tool","state":{"status":"running"}}],"p1","state","a"]}

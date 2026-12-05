@@ -1,0 +1,92 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "message-merge.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "message-merge-rs",
+  "exports": [
+    {
+      "name": "applyPartDelta",
+      "file": "message-merge.ts",
+      "line": 43,
+      "params": [
+        {
+          "name": "parts",
+          "ts_type": "({ id: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "partID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "field",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "delta",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "({ id: string })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "mergeIncomingMessage",
+      "file": "message-merge.ts",
+      "line": 18,
+      "reason": "uses `Message`, which mentions `User`, a class or library type"
+    },
+    {
+      "name": "isTempMessage",
+      "file": "message-merge.ts",
+      "line": 141,
+      "reason": "uses `Message`, which mentions `User`, a class or library type"
+    },
+    {
+      "name": "compareMessages",
+      "file": "message-merge.ts",
+      "line": 146,
+      "reason": "uses `Message`, which mentions `User`, a class or library type"
+    },
+    {
+      "name": "realMessages",
+      "file": "message-merge.ts",
+      "line": 151,
+      "reason": "uses `Message`, which mentions `User`, a class or library type"
+    },
+    {
+      "name": "oldestRealId",
+      "file": "message-merge.ts",
+      "line": 155,
+      "reason": "uses `Message`, which mentions `User`, a class or library type"
+    },
+    {
+      "name": "planRefresh",
+      "file": "message-merge.ts",
+      "line": 232,
+      "reason": "uses `MessageWindowState`, which mentions `User`, a class or library type"
+    },
+    {
+      "name": "planOlder",
+      "file": "message-merge.ts",
+      "line": 353,
+      "reason": "uses `MessageWindowState`, which mentions `User`, a class or library type"
+    }
+  ],
+  "end_state": "replace"
+}
