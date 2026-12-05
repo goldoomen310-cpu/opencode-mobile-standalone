@@ -187,6 +187,13 @@ This app includes a built-in privileged ADB shell bridge at `http://127.0.0.1:40
   `curl -s -X POST http://127.0.0.1:4097/exec -H "Content-Type: text/plain" --data-binary "ls -la /sdcard/Android/data"`
 
 Use this bridge whenever you need to access `/sdcard`, `/sdcard/Android/data`, `/storage/emulated/0/Android/data`, `/data/local/tmp`, or run `pm`, `am`, `dumpsys`, `settings`, or `logcat`. Always check `/status` or run the bridge before saying you lack access.
+
+## Built-in Reverse-Engineering Tools (JADX / apktool / Python / gh)
+This APK bundles `assets/re-tools.tar.gz`: a lean Alpine ARM64 PRoot guest (OpenJDK 17 headless, JADX, apktool, Python 3, git, GitHub CLI, curl, ripgrep, jq) built by GitHub Actions. Android allows executing tools from `/data/local/tmp` (via the uid=2000 bridge), not from app data or `/sdcard`, so install once with:
+- `/system/bin/sh ${shizukuScript.absolutePath} "unzip -p ${d}(pm path cc.agentlabs.opencode | head -n 1 | sed 's/^package://') assets/re-tools-install.sh > /data/local/tmp/install-re-tools.sh && chmod +x /data/local/tmp/install-re-tools.sh && /data/local/tmp/install-re-tools.sh"`
+Then run tools as uid 2000: `/data/local/tmp/re-tools/bin/jadx -d <outdir> <apk>` (copy APKs to `/data/local/tmp` first; the guest sees it at `/host_tmp` and `/sdcard` at `/host_sdcard`), `/data/local/tmp/re-tools/bin/apktool d <apk> -o <dir>`, `/data/local/tmp/re-tools/bin/python3 ...`, `/data/local/tmp/re-tools/bin/gh ...`, and `/data/local/tmp/re-tools/bin/re-guest '<guest command>'` for guest commands such as `apk add --no-cache <pkg>` or `pip3 install <pkg>`.
+Efficiency: installation is one-time and idempotent (exits immediately if already installed; `RE_FORCE=1` reinstalls). For long decompiles, run detached via the bridge (`setsid <cmd> > /data/local/tmp/<tool>.log 2>&1 < /dev/null &`) and poll the log instead of blocking a tool call, and page large outputs with `sed -n '<a>,<b>p'` rather than dumping whole files.
+Known limit: `apktool b` (rebuild) needs an ARM64 `aapt2`, which upstream apktool does not bundle for Linux ARM64; on-device decode with JADX/apktool works fully, rebuild in CI/desktop.
 """.trimIndent()
 
     val globalOpenCodeDir = File(configDir, "opencode").apply { mkdirs() }

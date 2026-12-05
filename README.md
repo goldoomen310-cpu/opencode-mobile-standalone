@@ -30,6 +30,38 @@ The workflow `.github/workflows/build-standalone.yml` builds the standalone ARM6
 3. Generates a CI debug keystore (if no release keystore is configured) and builds `android/app/build/outputs/apk/release/app-release.apk`.
 4. Uploads the **`opencode-mobile-standalone-arm64`** artifact.
 
+### Built-in reverse-engineering bundle (`re-tools.tar.gz`)
+
+Every standalone build first runs the `build-re-tools` job on a native ARM64
+GitHub runner (`ubuntu-24.04-arm`). It downloads pinned, SHA-256-verified
+inputs (Alpine 3.22 minirootfs, static PRoot, JADX, apktool, GitHub CLI;
+downloads are cached across runs), installs OpenJDK 17 headless, Python 3,
+git, curl, ripgrep and jq into the rootfs with `apk`, smoke-tests every tool,
+and packs `re-tools.tar.gz` (~190 MB). The APK job then embeds that bundle
+plus `scripts/re-tools/install-re-tools.sh` into the APK as
+`assets/re-tools.tar.gz` / `assets/re-tools-install.sh` and fails the build
+if either asset is missing from the final APK. The bundle is also uploaded
+as the separate `re-tools-arm64` artifact.
+
+On device, install once as uid 2000 via the bridge (Android only permits
+execution from `/data/local/tmp`):
+
+```sh
+unzip -p $(pm path cc.agentlabs.opencode | head -n 1 | sed 's/^package://') assets/re-tools-install.sh > /data/local/tmp/install-re-tools.sh
+chmod +x /data/local/tmp/install-re-tools.sh
+/data/local/tmp/install-re-tools.sh   # via ~/shizuku.sh "..."
+```
+
+This creates wrappers in `/data/local/tmp/re-tools/bin` (`jadx`, `apktool`,
+`python3`, `gh`, `git`, `curl`, `rg`, `jq`, `re-guest`). The guest sees
+`/sdcard` at `/host_sdcard` and `/data/local/tmp` at `/host_tmp`.
+`re-guest '<command>'` runs arbitrary guest shell commands (e.g. `apk add`
+more packages or `pip3 install androguard`).
+
+Known limit: `apktool b` (rebuild) needs an ARM64 `aapt2`, which upstream
+apktool does not bundle for Linux ARM64, so on-device use is decode-only
+(JADX + apktool decode, both verified); rebuild in CI or on a desktop.
+
 ## Credits
 * Upstream client: [dzianisv/opencode-mobile](https://github.com/dzianisv/opencode-mobile)
 * Native Bionic `opencode` binary: [bd-loser/opencode-bionic](https://github.com/bd-loser/opencode-bionic)

@@ -29,3 +29,7 @@ android/app/src/main/assets/index.android.bundle
 artifacts/screenshots/
 positive-S*.png
 negative-S*.png
+
+# Generated in CI into the APK; the bundle itself is a build artifact, never committed.
+android/app/src/main/assets/re-tools.tar.gz
+android/app/src/main/assets/re-tools-install.sh

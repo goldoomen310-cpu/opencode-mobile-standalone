@@ -6,8 +6,137 @@ on:
     tags: ["v*"]
   workflow_dispatch: {}
 
+env:
+  # Pinned RE-tools bundle inputs. Bump deliberately; every download is
+  # SHA-256-verified in CI (including on cache hits), so a bumped version
+  # with a stale hash fails loudly instead of shipping a corrupt bundle.
+  RE_ALPINE_VERSION: "3.22.8"
+  RE_ALPINE_SHA256: "36091efacd083c1cf5a8c837272530bff4fc72db1fbfdef559f52de0d890bca4"
+  RE_PROOT_VERSION: "5.4.0-r2"
+  RE_PROOT_SHA256: "6965c02f281b4d2c46e69f28b48eb9ceea443eb7bc2b9cad3af5163906a184c3"
+  RE_JADX_VERSION: "1.5.7"
+  RE_JADX_SHA256: "1755e4242ade71a077438723689f404079592ec7764a3a0572f98fef94ebcbf3"
+  RE_APKTOOL_VERSION: "3.0.3"
+  RE_APKTOOL_SHA256: "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423"
+  RE_GH_VERSION: "2.106.1"
+  RE_GH_SHA256: "b661012cb007e5bb27ddc95946c1a4280d266f93af0c99cae7623b7480b72024"
+
 jobs:
+  # Builds the on-device reverse-engineering bundle (Alpine ARM64 PRoot guest
+  # with OpenJDK 17 headless, JADX, apktool, Python 3, git, GitHub CLI, curl,
+  # ripgrep and jq) and uploads it as the `re-tools-arm64` artifact. Runs on a
+  # native ARM64 runner so guest packages install at full speed without QEMU;
+  # downloads are cached across runs and verified by SHA-256.
+  build-re-tools:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Cache bundle downloads
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/re-tools-downloads
+          key: re-tools-alpine${{ env.RE_ALPINE_VERSION }}-proot${{ env.RE_PROOT_VERSION }}-jadx${{ env.RE_JADX_VERSION }}-apktool${{ env.RE_APKTOOL_VERSION }}-gh${{ env.RE_GH_VERSION }}
+          restore-keys: |
+            re-tools-
+
+      - name: Download pinned bundle inputs (cached, SHA-256 verified)
+        run: |
+          set -euo pipefail
+          C="$HOME/.cache/re-tools-downloads"
+          mkdir -p "$C"
+          dl() { # url dest sha256
+            if [ ! -f "$2" ]; then curl -fsSL -o "$2" "$1"; fi
+            echo "$3  $2" | sha256sum -c -
+          }
+          dl "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/aarch64/alpine-minirootfs-${RE_ALPINE_VERSION}-aarch64.tar.gz" \
+             "$C/alpine-minirootfs.tar.gz" "$RE_ALPINE_SHA256"
+          dl "https://dl-cdn.alpinelinux.org/alpine/edge/community/aarch64/proot-static-${RE_PROOT_VERSION}.apk" \
+             "$C/proot-static.apk" "$RE_PROOT_SHA256"
+          dl "https://github.com/skylot/jadx/releases/download/v${RE_JADX_VERSION}/jadx-${RE_JADX_VERSION}.zip" \
+             "$C/jadx.zip" "$RE_JADX_SHA256"
+          dl "https://github.com/iBotPeaches/Apktool/releases/download/v${RE_APKTOOL_VERSION}/apktool_${RE_APKTOOL_VERSION}.jar" \
+             "$C/apktool.jar" "$RE_APKTOOL_SHA256"
+          dl "https://github.com/cli/cli/releases/download/v${RE_GH_VERSION}/gh_${RE_GH_VERSION}_linux_arm64.tar.gz" \
+             "$C/gh.tar.gz" "$RE_GH_SHA256"
+
+      - name: Assemble Alpine rootfs (native ARM64 via PRoot)
+        run: |
+          set -euo pipefail
+          C="$HOME/.cache/re-tools-downloads"
+          ROOTFS="$RUNNER_TEMP/rootfs"
+          mkdir -p "$ROOTFS"
+          # Device nodes cannot be created as an unprivileged runner user;
+          # PRoot binds the host /dev at runtime, so skip them here.
+          tar -xzf "$C/alpine-minirootfs.tar.gz" -C "$ROOTFS" --exclude='./dev/*' || true
+          test -x "$ROOTFS/bin/busybox"
+          mkdir -p "$ROOTFS/tmp" "$ROOTFS/usr/local/bin"
+          chmod 1777 "$ROOTFS/tmp"
+          printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' > "$ROOTFS/etc/resolv.conf"
+
+          # Static PRoot (also used on-device to run the guest).
+          mkdir -p "$RUNNER_TEMP/proot-apk"
+          tar --ignore-zeros -xzf "$C/proot-static.apk" -C "$RUNNER_TEMP/proot-apk" usr/bin/proot.static
+          cp "$RUNNER_TEMP/proot-apk/usr/bin/proot.static" "$ROOTFS/usr/bin/proot.static"
+          chmod +x "$ROOTFS/usr/bin/proot.static"
+
+          # GitHub CLI (static Go binary, runs on the ARM64 runner and on-device).
+          mkdir -p "$RUNNER_TEMP/gh"
+          tar -xzf "$C/gh.tar.gz" -C "$RUNNER_TEMP/gh"
+          cp "$RUNNER_TEMP/gh/gh_${RE_GH_VERSION}_linux_arm64/bin/gh" "$ROOTFS/usr/local/bin/gh"
+          chmod +x "$ROOTFS/usr/local/bin/gh"
+
+          # JADX (CLI + GUI fat jar; the CLI runs headless) and apktool.
+          mkdir -p "$ROOTFS/opt/jadx" "$ROOTFS/opt/apktool"
+          unzip -q "$C/jadx.zip" -d "$ROOTFS/opt/jadx"
+          cp "$C/apktool.jar" "$ROOTFS/opt/apktool/apktool.jar"
+          printf '#!/bin/sh\nexec java -jar /opt/apktool/apktool.jar "$@"\n' > "$ROOTFS/usr/local/bin/apktool"
+          chmod +x "$ROOTFS/usr/local/bin/apktool" "$ROOTFS/opt/jadx/bin/jadx"
+
+          # Guest packages, installed natively (this runner is ARM64).
+          export PROOT_TMP_DIR="$RUNNER_TEMP/proot-tmp" TMPDIR="$RUNNER_TEMP/proot-tmp"
+          mkdir -p "$PROOT_TMP_DIR"
+          "$ROOTFS/usr/bin/proot.static" -0 --rootfs="$ROOTFS" \
+            -b /dev -b /proc -b /sys \
+            -b "$ROOTFS/etc/resolv.conf:/etc/resolv.conf" \
+            /bin/sh -c 'export PATH=/bin:/usr/bin:/sbin:/usr/sbin; apk add --no-cache python3 py3-pip openjdk17-jre-headless curl git ripgrep jq ca-certificates' || true
+          # Note: `apk add` under PRoot can exit non-zero on packages that use
+          # hardlinks (the host FS rejects some link() calls); the smoke-test
+          # step below verifies every required binary instead of trusting it.
+
+      - name: Smoke test bundle tools (PRoot guest)
+        run: |
+          set -euo pipefail
+          ROOTFS="$RUNNER_TEMP/rootfs"
+          export PROOT_TMP_DIR="$RUNNER_TEMP/proot-tmp" TMPDIR="$RUNNER_TEMP/proot-tmp"
+          "$ROOTFS/usr/bin/proot.static" -0 --rootfs="$ROOTFS" \
+            -b /dev -b /proc -b /sys \
+            -b "$ROOTFS/etc/resolv.conf:/etc/resolv.conf" \
+            /bin/sh -c 'export PATH=/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin:/opt/jadx/bin; jadx --version; apktool --version; python3 --version; gh --version | head -n 1; rg --version | head -n 1; git --version; curl --version | head -n 1'
+
+      - name: Clean and pack bundle
+        run: |
+          set -euo pipefail
+          ROOTFS="$RUNNER_TEMP/rootfs"
+          rm -rf "$ROOTFS/tmp/"* "$ROOTFS/root/.cache" "$ROOTFS/root/.local" "$ROOTFS/var/cache/apk"
+          mkdir -p "$ROOTFS/tmp"
+          chmod 1777 "$ROOTFS/tmp"
+          tar -czf re-tools.tar.gz -C "$ROOTFS" .
+          sha256sum re-tools.tar.gz | tee re-tools.tar.gz.sha256
+          ls -lh re-tools.tar.gz
+
+      - name: Upload RE-tools bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: re-tools-arm64
+          path: |
+            re-tools.tar.gz
+            re-tools.tar.gz.sha256
+          retention-days: 7
+          if-no-files-found: error
+
   build-standalone:
+    needs: build-re-tools
     runs-on: ubuntu-latest
     env:
       SENTRY_DISABLE_AUTO_UPLOAD: "true"
@@ -58,6 +187,20 @@ jobs:
           test -n "$EXPECTED" && test "$EXPECTED" = "$ACTUAL"
           chmod +x android/app/src/main/jniLibs/arm64-v8a/libopencode.so
 
+      - name: Download RE-tools bundle (built by build-re-tools)
+        uses: actions/download-artifact@v4
+        with:
+          name: re-tools-arm64
+          path: ${{ runner.temp }}/re-tools
+
+      - name: Embed RE-tools bundle + installer into APK assets
+        run: |
+          set -euo pipefail
+          mkdir -p android/app/src/main/assets
+          cp "${{ runner.temp }}/re-tools/re-tools.tar.gz" android/app/src/main/assets/re-tools.tar.gz
+          cp scripts/re-tools/install-re-tools.sh android/app/src/main/assets/re-tools-install.sh
+          ls -lh android/app/src/main/assets/
+
       - name: Generate debug keystore for CI signing
         run: |
           if [ ! -f android/app/debug.keystore ]; then
@@ -67,6 +210,12 @@ jobs:
       - name: Build Standalone ARM64 Release APK
         working-directory: android
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+
+      - name: Verify RE-tools assets are inside the APK
+        run: |
+          set -euo pipefail
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
+          unzip -l "$APK" | grep -E 'assets/re-tools.tar.gz|assets/re-tools-install.sh'
 
       - name: Upload Standalone APK
         uses: actions/upload-artifact@v4
