@@ -1,0 +1,56 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\scripts",
+  "unit": "product-intelligence.mjs",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "product-intelligence-rs",
+  "exports": [
+    {
+      "name": "workflowFailures",
+      "file": "product-intelligence.mjs",
+      "line": 18,
+      "params": [
+        {
+          "name": "runs",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "now",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "branch",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "collectGithub",
+      "file": "product-intelligence.mjs",
+      "line": 107,
+      "reason": "async GitHub fetch stays in JS"
+    },
+    {
+      "name": "collectSentry",
+      "file": "product-intelligence.mjs",
+      "line": 159,
+      "reason": "async Sentry fetch stays in JS"
+    }
+  ],
+  "end_state": "replace"
+}
