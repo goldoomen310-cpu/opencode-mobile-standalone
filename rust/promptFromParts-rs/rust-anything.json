@@ -1,0 +1,38 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "prompt-from-parts.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "prompt-from-parts-rs",
+  "exports": [
+    {
+      "name": "extractPromptFromPartsValue",
+      "file": "prompt-from-parts.ts",
+      "line": 17,
+      "params": [
+        {
+          "name": "parts",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ text: string; files: unknown[] }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "extractPromptFromParts",
+      "file": "prompt-from-parts.ts",
+      "line": 12,
+      "reason": "uses `Part`, which mentions `Text`, a class or library type"
+    }
+  ],
+  "end_state": "replace"
+}

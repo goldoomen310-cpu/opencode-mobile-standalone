@@ -1,0 +1,27 @@
+{
+  "unit": "prompt-from-parts.ts",
+  "files": 1,
+  "fingerprint": "9192723e9a8f7436",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 17,
+  "cases_hash": "17e5c39c51ef78bc",
+  "coverage": {
+    "lines": 22,
+    "reached": 20,
+    "files": [
+      {
+        "file": "prompt-from-parts.ts",
+        "lines": 22,
+        "reached": 20,
+        "missed": "13-14"
+      }
+    ]
+  },
+  "generated": 17,
+  "dropped": 0,
+  "inapplicable": 0
+}

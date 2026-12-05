@@ -1,0 +1,5 @@
+{"fn":"extractPromptFromPartsValue","args":[[{"id":"p1","messageID":"m1","type":"text","text":"hello"},{"id":"p2","messageID":"m1","type":"text","text":"world"}]]}
+{"fn":"extractPromptFromPartsValue","args":[[{"id":"p1","messageID":"m1","type":"text","text":"check this"},{"id":"p2","messageID":"m1","type":"file","mime":"image/jpeg","url":"data:..."}]]}
+{"fn":"extractPromptFromPartsValue","args":[[{"id":"p1","messageID":"m1","type":"reasoning","text":"thinking..."},{"id":"p2","messageID":"m1","type":"tool","tool":"bash"},{"id":"p3","messageID":"m1","type":"text","text":"final answer"}]]}
+{"fn":"extractPromptFromPartsValue","args":[{"$undefined":true}]}
+{"fn":"extractPromptFromPartsValue","args":[[]]}

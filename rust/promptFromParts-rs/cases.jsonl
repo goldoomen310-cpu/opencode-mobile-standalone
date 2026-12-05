@@ -1,0 +1,17 @@
+{"fn":"extractPromptFromPartsValue","args":[[{"type":"text","text":"hello"}]],"ok":{"text":"hello","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[{"type":"text","text":"a"},{"type":"file","path":"/tmp/x"},{"type":"text","text":"b"}]],"ok":{"text":"a\nb","files":[{"type":"file","path":"/tmp/x"}]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[{"type":"text","text":""},{"type":"text","text":"kept"}]],"ok":{"text":"kept","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[{"type":"text","text":42}]],"ok":{"text":"42","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[null]],"error":"Cannot read properties of null (reading 'type')","error_type":"TypeError","post":true}
+{"fn":"extractPromptFromPartsValue","args":[null],"ok":{"text":"","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[{"$undefined":true}],"ok":{"text":"","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[42],"error":"list.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"extractPromptFromPartsValue","args":["abc"],"error":"list.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"extractPromptFromPartsValue","args":[[{"type":"file"},{"type":"file","id":"f1"}]],"ok":{"text":"","files":[{"type":"file"},{"type":"file","id":"f1"}]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[{"type":42,"text":"no"},{"text":"no-type"}]],"ok":{"text":"","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[]],"ok":{"text":"","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[{"id":"p1","messageID":"m1","type":"text","text":"hello"},{"id":"p2","messageID":"m1","type":"text","text":"world"}]],"ok":{"text":"hello\nworld","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[{"id":"p1","messageID":"m1","type":"text","text":"check this"},{"id":"p2","messageID":"m1","type":"file","mime":"image/jpeg","url":"data:..."}]],"ok":{"text":"check this","files":[{"id":"p2","messageID":"m1","type":"file","mime":"image/jpeg","url":"data:..."}]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[{"id":"p1","messageID":"m1","type":"reasoning","text":"thinking..."},{"id":"p2","messageID":"m1","type":"tool","tool":"bash"},{"id":"p3","messageID":"m1","type":"text","text":"final answer"}]],"ok":{"text":"final answer","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[{"$undefined":true}],"ok":{"text":"","files":[]},"post":true}
+{"fn":"extractPromptFromPartsValue","args":[[]],"ok":{"text":"","files":[]},"post":true}

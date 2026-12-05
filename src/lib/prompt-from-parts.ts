@@ -10,7 +10,12 @@ export interface PromptFromParts {
 }
 
 export function extractPromptFromParts(parts: Part[] | undefined): PromptFromParts {
-  const list = parts || []
+  return extractPromptFromPartsValue(parts) as PromptFromParts
+}
+
+/** Untyped core of extractPromptFromParts, split out for the Rust port. */
+export function extractPromptFromPartsValue(parts: unknown): { text: string; files: unknown[] } {
+  const list = (parts || []) as readonly { type?: unknown; text?: unknown }[]
   const text = list
     .filter((p) => p.type === "text" && p.text)
     .map((p) => p.text)
