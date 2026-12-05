@@ -1,0 +1,39 @@
+{"fn":"classifyOpenCodeError","args":["context_length_exceeded: max tokens"],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":["Maximum context length is 128k"],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":["invalid_api_key provided"],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":["model_not_found: gpt-x"],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":["You exceeded your current quota, please check your plan"],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":["usage limit reached"],"ok":"rotate","post":true}
+{"fn":"classifyOpenCodeError","args":["free-tier limit hit"],"ok":"rotate","post":true}
+{"fn":"classifyOpenCodeError","args":["free tier exhausted"],"ok":"rotate","post":true}
+{"fn":"classifyOpenCodeError","args":["insufficient_quota"],"ok":"rotate","post":true}
+{"fn":"classifyOpenCodeError","args":["billing issue on account"],"ok":"rotate","post":true}
+{"fn":"classifyOpenCodeError","args":["daily limit reset at midnight"],"ok":"rotate","post":true}
+{"fn":"classifyOpenCodeError","args":["monthly limit reached"],"ok":"rotate","post":true}
+{"fn":"classifyOpenCodeError","args":["credit balance too low"],"ok":"rotate","post":true}
+{"fn":"classifyOpenCodeError","args":["rate limit exceeded"],"ok":"ask","post":true}
+{"fn":"classifyOpenCodeError","args":["rate_limit_exceeded"],"ok":"ask","post":true}
+{"fn":"classifyOpenCodeError","args":["too many requests"],"ok":"ask","post":true}
+{"fn":"classifyOpenCodeError","args":["HTTP 429 Too Many Requests"],"ok":"ask","post":true}
+{"fn":"classifyOpenCodeError","args":["statusCode: 429"],"ok":"ask","post":true}
+{"fn":"classifyOpenCodeError","args":["status=429"],"ok":"ask","post":true}
+{"fn":"classifyOpenCodeError","args":["429"],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":["something broke"],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":[""],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":["CONTEXT WINDOW exceeded"],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":["authentication_error: bad key"],"ok":"noop","post":true}
+{"fn":"classifyOpenCodeError","args":["quota exceeded and rate limit"],"ok":"rotate","post":true}
+{"fn":"parseProxyList","args":["1.2.3.4:8080\n5.6.7.8:3128"],"ok":["http://1.2.3.4:8080","http://5.6.7.8:3128"],"post":true}
+{"fn":"parseProxyList","args":["# comment\n1.2.3.4:80"],"ok":["http://1.2.3.4:80"],"post":true}
+{"fn":"parseProxyList","args":["http://1.2.3.4:8080"],"ok":["http://1.2.3.4:8080"],"post":true}
+{"fn":"parseProxyList","args":["https://1.2.3.4:8080"],"ok":["http://1.2.3.4:8080"],"post":true}
+{"fn":"parseProxyList","args":["garbage line\n\n  10.0.0.1:99999  \n"],"ok":["http://10.0.0.1:99999"],"post":true}
+{"fn":"parseProxyList","args":["1.2.3.4:8"],"ok":[],"post":true}
+{"fn":"parseProxyList","args":["1.2.3.4:808080"],"ok":["http://1.2.3.4:80808"],"post":true}
+{"fn":"parseProxyList","args":["1.2.3.4:80\nhttp://1.2.3.4:80\n1.2.3.4:80"],"ok":["http://1.2.3.4:80"],"post":true}
+{"fn":"parseProxyList","args":["proxy 9.9.9.9:8080 extra"],"ok":["http://9.9.9.9:8080"],"post":true}
+{"fn":"parseProxyList","args":["999.1.1.1:80"],"ok":["http://999.1.1.1:80"],"post":true}
+{"fn":"parseProxyList","args":["1.1.1.1:80\r\n2.2.2.2:9090\r\n"],"ok":["http://1.1.1.1:80","http://2.2.2.2:9090"],"post":true}
+{"fn":"parseProxyList","args":["1.1.1.1:8080,2.2.2.2:9090"],"ok":["http://1.1.1.1:8080"],"post":true}
+{"fn":"parseProxyList","args":["1234.1.1.1:80"],"ok":["http://234.1.1.1:80"],"post":true}
+{"fn":"parseProxyList","args":[""],"ok":[],"post":true}

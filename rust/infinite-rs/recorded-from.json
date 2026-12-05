@@ -1,0 +1,27 @@
+{
+  "unit": "infinite.ts",
+  "files": 1,
+  "fingerprint": "c7b2929fed312f27",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 39,
+  "cases_hash": "c6c1ef910905cb8f",
+  "coverage": {
+    "lines": 92,
+    "reached": 40,
+    "files": [
+      {
+        "file": "infinite.ts",
+        "lines": 92,
+        "reached": 40,
+        "missed": "49-55, 57-72, 75-103"
+      }
+    ]
+  },
+  "generated": 39,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "infinite.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "infinite-rs",
+  "exports": [
+    {
+      "name": "classifyOpenCodeError",
+      "file": "infinite.ts",
+      "line": 21,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(\"rotate\" | \"ask\" | \"noop\")",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseProxyList",
+      "file": "infinite.ts",
+      "line": 31,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "fetchProxyCandidates",
+      "file": "infinite.ts",
+      "line": 48,
+      "reason": "async fetch with AbortController stays in JS"
+    },
+    {
+      "name": "probeFastestProxy",
+      "file": "infinite.ts",
+      "line": 74,
+      "reason": "async fetch probing stays in JS"
+    }
+  ],
+  "end_state": "replace"
+}
