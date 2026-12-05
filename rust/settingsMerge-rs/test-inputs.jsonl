@@ -1,0 +1,12 @@
+{"fn":"clampPageSize","args":[25]}
+{"fn":"clampPageSize","args":[10]}
+{"fn":"clampPageSize","args":[200]}
+{"fn":"clampPageSize","args":[0]}
+{"fn":"clampPageSize","args":[-5]}
+{"fn":"clampPageSize","args":[9]}
+{"fn":"clampPageSize","args":[201]}
+{"fn":"clampPageSize","args":[99999]}
+{"fn":"mergeStoredSettings","args":[{"pageSize":25,"notifications":{"idle":true,"error":true,"permission":false}},{}]}
+{"fn":"mergeStoredSettings","args":[{"pageSize":25,"notifications":{"idle":true,"error":true,"permission":false}},{"pageSize":50}]}
+{"fn":"mergeStoredSettings","args":[{"pageSize":25,"notifications":{"idle":true,"error":true,"permission":false}},{"notifications":{"idle":false,"error":true}}]}
+{"fn":"mergeStoredSettings","args":[{"pageSize":25,"notifications":{"a":true}},{"notifications":{"a":false}}]}

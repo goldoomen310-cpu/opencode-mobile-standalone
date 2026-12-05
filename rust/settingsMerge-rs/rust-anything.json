@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "settings-merge.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "settings-merge-rs",
+  "exports": [
+    {
+      "name": "clampPageSize",
+      "file": "settings-merge.ts",
+      "line": 6,
+      "params": [
+        {
+          "name": "size",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mergeStoredSettings",
+      "file": "settings-merge.ts",
+      "line": 16,
+      "params": [
+        {
+          "name": "defaults",
+          "ts_type": "({ notifications: Record<string, boolean> })",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "parsed",
+          "ts_type": "Partial<({ notifications: Record<string, boolean> })>",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "({ notifications: Record<string, boolean> })",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

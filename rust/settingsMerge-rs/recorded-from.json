@@ -1,0 +1,27 @@
+{
+  "unit": "settings-merge.ts",
+  "files": 1,
+  "fingerprint": "c76ca607c0a4acb9",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 249,
+  "cases_hash": "b838cd5d58fa1a9b",
+  "coverage": {
+    "lines": 23,
+    "reached": 23,
+    "files": [
+      {
+        "file": "settings-merge.ts",
+        "lines": 23,
+        "reached": 23,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 249,
+  "dropped": 0,
+  "inapplicable": 0
+}
