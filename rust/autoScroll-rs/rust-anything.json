@@ -1,0 +1,92 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "auto-scroll.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "auto-scroll-rs",
+  "exports": [
+    {
+      "name": "isAtBottom",
+      "file": "auto-scroll.ts",
+      "line": 36,
+      "params": [
+        {
+          "name": "offsetY",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "threshold",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "shouldShowScrollButton",
+      "file": "auto-scroll.ts",
+      "line": 41,
+      "params": [
+        {
+          "name": "offsetY",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "threshold",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "transcriptSignature",
+      "file": "auto-scroll.ts",
+      "line": 76,
+      "params": [
+        {
+          "name": "messageCount",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "newestMessageLength",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "shouldAutoScroll",
+      "file": "auto-scroll.ts",
+      "line": 53,
+      "reason": "uses `True`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    }
+  ],
+  "end_state": "replace"
+}
