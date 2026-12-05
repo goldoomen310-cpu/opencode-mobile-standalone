@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "diagnostics.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "diagnostics-rs",
+  "exports": [
+    {
+      "name": "formatReportTextValue",
+      "file": "diagnostics.ts",
+      "line": 134,
+      "params": [
+        {
+          "name": "reportValue",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "logsText",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "probeConnection",
+      "file": "diagnostics.ts",
+      "line": 75,
+      "reason": "async fetch probing stays in JS"
+    },
+    {
+      "name": "formatReport",
+      "file": "diagnostics.ts",
+      "line": 128,
+      "reason": "reads the live log buffer, stays in JS"
+    },
+    {
+      "name": "buildCrashReport",
+      "file": "diagnostics.ts",
+      "line": 164,
+      "reason": "Platform/Device/clock bound, stays in JS"
+    },
+    {
+      "name": "formatReportForSupport",
+      "file": "diagnostics.ts",
+      "line": 195,
+      "reason": "seenHosts module state stays in JS"
+    },
+    {
+      "name": "shareReport",
+      "file": "diagnostics.ts",
+      "line": 224,
+      "reason": "clipboard/share native calls stay in JS"
+    }
+  ],
+  "end_state": "replace"
+}

@@ -126,6 +126,13 @@ export async function probeConnection(url: string, auth?: { username: string; pa
 }
 
 export function formatReport(report: DiagnosticReport): string {
+  return formatReportTextValue(report, formatLogLines())
+}
+
+/** Untyped core of formatReport with the recent-logs text injected, split
+ *  out for the Rust port (the live log buffer stays in JS). */
+export function formatReportTextValue(reportValue: unknown, logsText: unknown): string {
+  const report = reportValue as DiagnosticReport
   const lines: string[] = []
   lines.push("=== OpenCode Mobile — Connection Diagnostic ===")
   lines.push(`Time:        ${report.timestamp}`)
@@ -146,7 +153,7 @@ export function formatReport(report: DiagnosticReport): string {
   lines.push(`  ${report.device.platform} ${report.device.osVersion} | ${report.device.model} | app ${report.device.appVersion}`)
   lines.push("")
   lines.push("Recent logs:")
-  lines.push(formatLogLines())
+  lines.push(String(logsText))
   return lines.join("\n")
 }
 
