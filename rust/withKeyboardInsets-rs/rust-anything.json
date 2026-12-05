@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\plugins",
+  "unit": "withKeyboardInsets.js",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "withkeyboardinsets-rs",
+  "exports": [
+    {
+      "name": "addKeyboardInsets",
+      "file": "withKeyboardInsets.js",
+      "line": 21,
+      "params": [
+        {
+          "name": "contents",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
