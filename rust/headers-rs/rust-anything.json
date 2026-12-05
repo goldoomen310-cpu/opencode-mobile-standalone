@@ -1,0 +1,49 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "headers.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "headers-rs",
+  "exports": [
+    {
+      "name": "toBase64Utf8",
+      "file": "headers.ts",
+      "line": 22,
+      "params": [
+        {
+          "name": "str",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildRequestHeaders",
+      "file": "headers.ts",
+      "line": 26,
+      "params": [
+        {
+          "name": "config",
+          "ts_type": "HeaderConfig",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<string, string>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

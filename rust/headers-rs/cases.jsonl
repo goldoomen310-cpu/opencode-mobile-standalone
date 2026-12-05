@@ -1,0 +1,29 @@
+{"fn":"toBase64Utf8","args":["hello"],"ok":"aGVsbG8=","post":true}
+{"fn":"toBase64Utf8","args":[""],"ok":"","post":true}
+{"fn":"toBase64Utf8","args":["user:pass"],"ok":"dXNlcjpwYXNz","post":true}
+{"fn":"toBase64Utf8","args":["ünïcödé:📁"],"ok":"w7xuw69jw7Zkw6k68J+TgQ==","post":true}
+{"fn":"toBase64Utf8","args":["\u0001\u0002binary"],"ok":"AQJiaW5hcnk=","post":true}
+{"fn":"buildRequestHeaders","args":[{}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":"/home/user/project"}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","x-opencode-directory":"/home/user/project"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":"/home/ünïcode/📁"}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","x-opencode-directory":"%2Fhome%2F%C3%BCn%C3%AFcode%2F%F0%9F%93%81"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"auth":{"username":"opencode","password":"secret"}}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","Authorization":"Basic b3BlbmNvZGU6c2VjcmV0"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":"/a b/c?d=e&f","auth":{"username":"üser","password":"päss📁"}}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","x-opencode-directory":"/a b/c?d=e&f","Authorization":"Basic w7xzZXI6cMOkc3Pwn5OB"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":"","auth":null}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":42}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","x-opencode-directory":42},"post":true}
+{"fn":"buildRequestHeaders","args":[{"auth":"rawstring"}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","Authorization":"Basic dW5kZWZpbmVkOnVuZGVmaW5lZA=="},"post":true}
+{"fn":"buildRequestHeaders","args":[{"auth":{"username":7,"password":true}}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","Authorization":"Basic Nzp0cnVl"},"post":true}
+{"fn":"buildRequestHeaders","args":[null],"error":"Cannot read properties of null (reading 'directory')","error_type":"TypeError","post":true}
+{"fn":"buildRequestHeaders","args":["configstring"],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true"},"post":true}
+{"fn":"buildRequestHeaders","args":[{}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":"/home/user/projects/app"}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","x-opencode-directory":"/home/user/projects/app"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":"/home/usér/projç"}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","x-opencode-directory":"%2Fhome%2Fus%C3%A9r%2Fproj%C3%A7"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":"/projects/プロジェクト"}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","x-opencode-directory":"%2Fprojects%2F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"auth":{"username":"alice","password":"s3cret"}}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","Authorization":"Basic YWxpY2U6czNjcmV0"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":"/srv/app","auth":{"username":"u","password":"p"}}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","x-opencode-directory":"/srv/app","Authorization":"Basic dTpw"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"directory":""}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"auth":{"username":"usér","password":"s3cret"}}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","Authorization":"Basic dXPDqXI6czNjcmV0"},"post":true}
+{"fn":"buildRequestHeaders","args":[{"auth":{"username":"admin","password":"pässwörd123"}}],"ok":{"Content-Type":"application/json","Bypass-Tunnel-Reminder":"true","ngrok-skip-browser-warning":"true","Authorization":"Basic YWRtaW46cMOkc3N3w7ZyZDEyMw=="},"post":true}
+{"fn":"toBase64Utf8","args":["alice:s3cret"],"ok":"YWxpY2U6czNjcmV0","post":true}
+{"fn":"toBase64Utf8","args":["u:p"],"ok":"dTpw","post":true}
+{"fn":"toBase64Utf8","args":["usér:s3cret"],"ok":"dXPDqXI6czNjcmV0","post":true}
+{"fn":"toBase64Utf8","args":["admin:pässwörd123"],"ok":"YWRtaW46cMOkc3N3w7ZyZDEyMw==","post":true}

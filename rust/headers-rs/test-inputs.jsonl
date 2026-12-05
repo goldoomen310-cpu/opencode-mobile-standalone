@@ -1,0 +1,13 @@
+{"fn":"buildRequestHeaders","args":[{}]}
+{"fn":"buildRequestHeaders","args":[{"directory":"/home/user/projects/app"}]}
+{"fn":"buildRequestHeaders","args":[{"directory":"/home/usér/projç"}]}
+{"fn":"buildRequestHeaders","args":[{"directory":"/projects/プロジェクト"}]}
+{"fn":"buildRequestHeaders","args":[{"auth":{"username":"alice","password":"s3cret"}}]}
+{"fn":"buildRequestHeaders","args":[{"directory":"/srv/app","auth":{"username":"u","password":"p"}}]}
+{"fn":"buildRequestHeaders","args":[{"directory":""}]}
+{"fn":"buildRequestHeaders","args":[{"auth":{"username":"usér","password":"s3cret"}}]}
+{"fn":"buildRequestHeaders","args":[{"auth":{"username":"admin","password":"pässwörd123"}}]}
+{"fn":"toBase64Utf8","args":["alice:s3cret"]}
+{"fn":"toBase64Utf8","args":["u:p"]}
+{"fn":"toBase64Utf8","args":["usér:s3cret"]}
+{"fn":"toBase64Utf8","args":["admin:pässwörd123"]}
