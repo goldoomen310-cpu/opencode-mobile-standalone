@@ -1,0 +1,67 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "diagnostics-classify.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "diagnostics-classify-rs",
+  "exports": [
+    {
+      "name": "parseUrl",
+      "file": "diagnostics-classify.ts",
+      "line": 36,
+      "params": [
+        {
+          "name": "url",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "ParsedUrl",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "classify",
+      "file": "diagnostics-classify.ts",
+      "line": 46,
+      "params": [
+        {
+          "name": "parsed",
+          "ts_type": "ParsedUrl",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "health",
+          "ts_type": "ProbeAttempt",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "internet",
+          "ts_type": "ProbeAttempt",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "root",
+          "ts_type": "ProbeAttempt",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ classification: (| \"ok\"\r\n  | \"malformed-url\"\r\n  | \"no-internet\"\r\n  | \"server-unreachable\"\r\n  | \"auth-failed\"\r\n  | \"health-failed\"\r\n  | \"tls-error\"\r\n  | \"timeout\"\r\n  | \"unknown\"); summary: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
