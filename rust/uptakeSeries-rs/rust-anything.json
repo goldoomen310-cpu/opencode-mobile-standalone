@@ -1,0 +1,139 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\scripts",
+  "unit": "uptake-series.mjs",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "uptake-series-rs",
+  "exports": [
+    {
+      "name": "emptyStore",
+      "file": "uptake-series.mjs",
+      "line": 61,
+      "params": [],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mergeDaily",
+      "file": "uptake-series.mjs",
+      "line": 74,
+      "params": [
+        {
+          "name": "store",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "report",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg2",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "recordSnapshot",
+      "file": "uptake-series.mjs",
+      "line": 99,
+      "params": [
+        {
+          "name": "store",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "report",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "arg2",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sortedDays",
+      "file": "uptake-series.mjs",
+      "line": 122,
+      "params": [
+        {
+          "name": "store",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "serialize",
+      "file": "uptake-series.mjs",
+      "line": 196,
+      "params": [
+        {
+          "name": "store",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "trend",
+      "file": "uptake-series.mjs",
+      "line": 136,
+      "reason": "verdict formatting consumed by renderMarkdown in JS"
+    },
+    {
+      "name": "renderMarkdown",
+      "file": "uptake-series.mjs",
+      "line": 158,
+      "reason": "presentation formatting stays with the UI layer"
+    },
+    {
+      "name": "loadStore",
+      "file": "uptake-series.mjs",
+      "line": 206,
+      "reason": "reads the real filesystem, environment-bound"
+    }
+  ],
+  "end_state": "replace"
+}
