@@ -1,0 +1,146 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "update-check-policy.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "update-check-policy-rs",
+  "exports": [
+    {
+      "name": "parseVersion",
+      "file": "update-check-policy.ts",
+      "line": 71,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string | null | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number[] | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "compareVersions",
+      "file": "update-check-policy.ts",
+      "line": 89,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "b",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isNewer",
+      "file": "update-check-policy.ts",
+      "line": 103,
+      "params": [
+        {
+          "name": "latest",
+          "ts_type": "string | null | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "current",
+          "ts_type": "string | null | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "shouldCheck",
+      "file": "update-check-policy.ts",
+      "line": 109,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "{\r\n  lastCheckedAt: number | null\r\n  now: number\r\n  intervalMs?: number\r\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "routeUpdateUrl",
+      "file": "update-check-policy.ts",
+      "line": 149,
+      "params": [
+        {
+          "name": "installerPackageName",
+          "ts_type": "(string | null | undefined)",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "githubUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "shouldPrompt",
+      "file": "update-check-policy.ts",
+      "line": 246,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "{\r\n  currentVersion: string | null | undefined\r\n  latestVersion: string | null | undefined\r\n  dismissedVersion: string | null | undefined\r\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "resolveUpdate",
+      "file": "update-check-policy.ts",
+      "line": 172,
+      "reason": "takes or returns a function"
+    }
+  ],
+  "end_state": "replace"
+}

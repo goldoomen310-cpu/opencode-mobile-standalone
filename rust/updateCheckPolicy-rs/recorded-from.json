@@ -1,0 +1,27 @@
+{
+  "unit": "update-check-policy.ts",
+  "files": 1,
+  "fingerprint": "534c0ff2f9b9ba4b",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 122,
+  "cases_hash": "3f34002d94ffe49a",
+  "coverage": {
+    "lines": 240,
+    "reached": 173,
+    "files": [
+      {
+        "file": "update-check-policy.ts",
+        "lines": 240,
+        "reached": 173,
+        "missed": "173-197, 199-200, 202-212, 214-231, 233-243"
+      }
+    ]
+  },
+  "generated": 122,
+  "dropped": 0,
+  "inapplicable": 0
+}
