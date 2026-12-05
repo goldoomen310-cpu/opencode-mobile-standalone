@@ -21,7 +21,7 @@ const read = (p) => (existsSync(p) ? readFileSync(p, "utf8") : "")
 
 test("gradle invariants: all present passes, each removal fails", () => {
   const good = {
-    gradleProperties: "expo.useLegacyPackaging=true\nandroid.packagingOptions.doNotStrip=**/libopencode.so\nandroid.packagingOptions.pickFirsts=META-INF/versions/9/OSGI-INF/MANIFEST.MF\n",
+    gradleProperties: "org.gradle.caching=true\nexpo.useLegacyPackaging=true\nandroid.packagingOptions.doNotStrip=**/libopencode.so\nandroid.packagingOptions.pickFirsts=META-INF/versions/9/OSGI-INF/MANIFEST.MF\n",
     standaloneBuildGradle: 'implementation "com.flyfishxu:kadb:1.2.1"\n',
     manifest: '<application android:extractNativeLibs="true">',
   }

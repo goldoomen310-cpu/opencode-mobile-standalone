@@ -19,6 +19,7 @@ export function isAgentMd(file) {
 export function checkGradleInvariants({ gradleProperties, standaloneBuildGradle, manifest }) {
   const problems = []
   const need = (text, re, label) => { if (!re.test(text)) problems.push(`missing ${label}`) }
+  need(gradleProperties, /^org\.gradle\.caching=true$/m, "org.gradle.caching=true (build cache; without it every local build recompiles all native modules)")
   need(gradleProperties, /^expo\.useLegacyPackaging=true$/m, "expo.useLegacyPackaging=true")
   need(gradleProperties, /doNotStrip=\*\*\/libopencode\.so/, "packaging doNotStrip libopencode.so")
   need(gradleProperties, /pickFirsts=META-INF\/versions\/9\/OSGI-INF\/MANIFEST\.MF/, "packaging pickFirsts META-INF")
