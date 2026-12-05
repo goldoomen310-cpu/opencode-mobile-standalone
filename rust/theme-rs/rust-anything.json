@@ -1,0 +1,73 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "theme.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "theme-rs",
+  "exports": [
+    {
+      "name": "isPresetId",
+      "file": "theme.ts",
+      "line": 57,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "value is (\"porcelain\" | \"linen\" | \"signal\" | \"hotline\" | \"phosphor\")",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "getTheme",
+      "file": "theme.ts",
+      "line": 61,
+      "params": [
+        {
+          "name": "isDark",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "presetId",
+          "ts_type": "(\"porcelain\" | \"linen\" | \"signal\" | \"hotline\" | \"phosphor\")",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "Theme",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "avatarColorFor",
+      "file": "theme.ts",
+      "line": 78,
+      "params": [
+        {
+          "name": "seed",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

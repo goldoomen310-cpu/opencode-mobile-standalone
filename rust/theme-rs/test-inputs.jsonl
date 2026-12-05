@@ -1,0 +1,17 @@
+{"fn":"avatarColorFor","args":["/home/user/project-a"]}
+{"fn":"avatarColorFor","args":["/home/user/project-b"]}
+{"fn":"avatarColorFor","args":["opencode-mobile"]}
+{"fn":"avatarColorFor","args":["api-server"]}
+{"fn":"avatarColorFor","args":[""]}
+{"fn":"getTheme","args":[false,"porcelain"]}
+{"fn":"getTheme","args":[true,"porcelain"]}
+{"fn":"getTheme","args":[false,"linen"]}
+{"fn":"getTheme","args":[true,"linen"]}
+{"fn":"getTheme","args":[false,"signal"]}
+{"fn":"getTheme","args":[true,"signal"]}
+{"fn":"getTheme","args":[false,"hotline"]}
+{"fn":"getTheme","args":[true,"hotline"]}
+{"fn":"getTheme","args":[false,"phosphor"]}
+{"fn":"getTheme","args":[true,"phosphor"]}
+{"fn":"getTheme","args":[false]}
+{"fn":"getTheme","args":[true,"bogus"]}

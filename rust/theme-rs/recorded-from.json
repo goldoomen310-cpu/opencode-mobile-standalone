@@ -1,0 +1,33 @@
+{
+  "unit": "theme.ts",
+  "files": 2,
+  "fingerprint": "0f54536483b1be37",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 40,
+  "cases_hash": "935820bd47172605",
+  "coverage": {
+    "lines": 551,
+    "reached": 551,
+    "files": [
+      {
+        "file": "theme-presets.ts",
+        "lines": 475,
+        "reached": 475,
+        "missed": ""
+      },
+      {
+        "file": "theme.ts",
+        "lines": 76,
+        "reached": 76,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 40,
+  "dropped": 0,
+  "inapplicable": 0
+}
