@@ -1,0 +1,55 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib\\i18n",
+  "unit": "locale-resolve.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "locale-resolve-rs",
+  "exports": [
+    {
+      "name": "matchSupportedLocale",
+      "file": "locale-resolve.ts",
+      "line": 20,
+      "params": [
+        {
+          "name": "tag",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(\"en\" | \"zh-Hans\" | \"ru\" | \"ja\") | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveLocale",
+      "file": "locale-resolve.ts",
+      "line": 38,
+      "params": [
+        {
+          "name": "preference",
+          "ts_type": "(\"system\" | (\"en\" | \"zh-Hans\" | \"ru\" | \"ja\"))",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "deviceTags",
+          "ts_type": "readonly string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "(\"en\" | \"zh-Hans\" | \"ru\" | \"ja\")",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

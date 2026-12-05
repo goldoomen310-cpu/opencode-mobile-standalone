@@ -3,7 +3,9 @@
 // settings-merge.ts / store-review-policy.ts).
 
 export const SUPPORTED_LOCALES = ["en", "zh-Hans", "ru", "ja"] as const
-export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]
+// Explicit union (not indexed access) so the rust-anything bridge can see
+// through the type; keep in sync with SUPPORTED_LOCALES above.
+export type SupportedLocale = "en" | "zh-Hans" | "ru" | "ja"
 
 export const FALLBACK_LOCALE: SupportedLocale = "en"
 
