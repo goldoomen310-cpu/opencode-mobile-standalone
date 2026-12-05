@@ -8,6 +8,8 @@ import expo.modules.kotlin.modules.ModuleDefinition
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import java.io.File
+import java.io.InputStream
+import java.util.concurrent.TimeUnit
 
 class StandaloneRuntimeModule : Module() {
   override fun definition() = ModuleDefinition {
@@ -82,13 +84,44 @@ class StandaloneRuntimeModule : Module() {
         env["HOME"] = File(context.filesDir, "home").apply { mkdirs() }.absolutePath
         env["PATH"] = "${context.applicationInfo.nativeLibraryDir}:/system/bin:/system/xbin"
         val proc = pb.start()
-        val stdout = proc.inputStream.bufferedReader().readText()
-        val stderr = proc.errorStream.bufferedReader().readText()
-        val exitCode = proc.waitFor()
+        // Optimized local exec: drain both pipes concurrently (the previous
+        // sequential readText() could deadlock once a pipe buffer filled),
+        // cap retained output, and enforce a hard timeout instead of
+        // hanging forever on a stuck command.
+        val outBuilder = StringBuilder()
+        val errBuilder = StringBuilder()
+        fun drain(input: InputStream, builder: StringBuilder): Thread {
+          val thread = Thread {
+            try {
+              input.bufferedReader().forEachLine { line ->
+                synchronized(builder) {
+                  if (builder.length < 512 * 1024) builder.append(line, 0, minOf(512 * 1024 - builder.length, line.length)).append('\n')
+                }
+              }
+            } catch (_: Throwable) {
+              // Stream closed when the process exits/is killed.
+            }
+          }
+          thread.isDaemon = true
+          thread.start()
+          return thread
+        }
+        val outThread = drain(proc.inputStream, outBuilder)
+        val errThread = drain(proc.errorStream, errBuilder)
+        val finished = proc.waitFor(120, TimeUnit.SECONDS)
+        if (!finished) {
+          proc.destroyForcibly()
+          proc.waitFor(2, TimeUnit.SECONDS)
+        }
+        outThread.join(2_000)
+        errThread.join(2_000)
+        if (!finished) {
+          synchronized(errBuilder) { errBuilder.append("[timed out after 120s; process killed]\n") }
+        }
         mapOf(
-          "exitCode" to exitCode,
-          "stdout" to stdout,
-          "stderr" to stderr
+          "exitCode" to if (finished) proc.exitValue() else -1,
+          "stdout" to synchronized(outBuilder) { outBuilder.toString() },
+          "stderr" to synchronized(errBuilder) { errBuilder.toString() }
         )
       }
     }
@@ -167,6 +200,66 @@ class StandaloneRuntimeModule : Module() {
     AsyncFunction("pullFileAdb") { remotePath: String, localPath: String ->
       runBlocking(Dispatchers.IO) {
         AdbShellManager.pullFile(remotePath, localPath)
+      }
+    }
+
+    AsyncFunction("getSandboxStatus") { packageName: String ->
+      val context = appContext.reactContext
+        ?: throw IllegalStateException("React context unavailable")
+      runBlocking(Dispatchers.IO) {
+        SandboxControl.status(context, packageName.trim())
+      }
+    }
+
+    AsyncFunction("listSandboxFiles") { packageName: String, subpath: String, limit: Int ->
+      val context = appContext.reactContext
+        ?: throw IllegalStateException("React context unavailable")
+      runBlocking(Dispatchers.IO) {
+        SandboxControl.listFiles(context, packageName.trim(), subpath, limit)
+      }
+    }
+
+    AsyncFunction("readSandboxFile") { packageName: String, subpath: String, maxBytes: Int ->
+      val context = appContext.reactContext
+        ?: throw IllegalStateException("React context unavailable")
+      runBlocking(Dispatchers.IO) {
+        SandboxControl.readFile(context, packageName.trim(), subpath, maxBytes)
+      }
+    }
+
+    AsyncFunction("execSandboxCommand") { packageName: String, command: String, timeoutSec: Int ->
+      val context = appContext.reactContext
+        ?: throw IllegalStateException("React context unavailable")
+      runBlocking(Dispatchers.IO) {
+        SandboxControl.exec(context, packageName.trim(), command, timeoutSec)
+      }
+    }
+
+    AsyncFunction("launchSandboxApp") { packageName: String ->
+      runBlocking(Dispatchers.IO) {
+        SandboxControl.launchApp(packageName.trim())
+      }
+    }
+
+    AsyncFunction("stopSandboxApp") { packageName: String ->
+      runBlocking(Dispatchers.IO) {
+        SandboxControl.stopApp(packageName.trim())
+      }
+    }
+
+    AsyncFunction("captureSandboxScreenshot") { packageName: String ->
+      val context = appContext.reactContext
+        ?: throw IllegalStateException("React context unavailable")
+      runBlocking(Dispatchers.IO) {
+        SandboxControl.screenshot(context, packageName.trim())
+      }
+    }
+
+    AsyncFunction("clearSandboxData") { packageName: String ->
+      val context = appContext.reactContext
+        ?: throw IllegalStateException("React context unavailable")
+      runBlocking(Dispatchers.IO) {
+        SandboxControl.clearWorkDir(context, packageName.trim())
       }
     }
   }

@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- Needed only for the optional GitHub asset download; no components are
+       declared in phase 1 (the sandbox loader runs in-process). -->
+  <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

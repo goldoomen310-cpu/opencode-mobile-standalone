@@ -47,6 +47,71 @@ export interface ShellExecResult {
   stderr: string
 }
 
+export interface SandboxStatus {
+  package: string
+  dumpDir: string | null
+  hasManifest: boolean
+  workDir: string
+  adb: AdbStatus
+}
+
+export interface SandboxFileEntry {
+  path: string
+  size: number
+  modified: number
+  isDir: boolean
+}
+
+export interface SandboxFileList {
+  package: string
+  dumpDir: string
+  root: string
+  files: SandboxFileEntry[]
+  truncated: boolean
+}
+
+export interface SandboxFileContent {
+  package: string
+  path: string
+  size: number
+  truncated: boolean
+  encoding: "text" | "base64"
+  content: string | null
+  contentBase64: string | null
+}
+
+export interface SandboxExecResult {
+  package: string
+  workDir: string
+  exitCode: number
+  timedOut: boolean
+  stdout: string
+  stderr: string
+  stdoutTruncated: boolean
+  stderrTruncated: boolean
+}
+
+export interface SandboxAppResult {
+  package: string
+  exitCode: number
+  stdout: string
+  stderr: string
+}
+
+export interface SandboxScreenshot {
+  package: string
+  path: string
+  bytes: number
+  width: number | null
+  height: number | null
+}
+
+export interface SandboxClearResult {
+  package: string
+  workDir: string
+  freedBytes: number
+}
+
 interface StandaloneRuntimeNative {
   getRuntimeInfo(): Promise<RuntimeInfo>
   startLocalServer(
@@ -72,6 +137,14 @@ interface StandaloneRuntimeNative {
   getAdbStatus(): Promise<AdbStatus>
   pushFileAdb(localPath: string, remotePath: string): Promise<boolean>
   pullFileAdb(remotePath: string, localPath: string): Promise<boolean>
+  getSandboxStatus(packageName: string): Promise<SandboxStatus>
+  listSandboxFiles(packageName: string, subpath: string, limit: number): Promise<SandboxFileList>
+  readSandboxFile(packageName: string, subpath: string, maxBytes: number): Promise<SandboxFileContent>
+  execSandboxCommand(packageName: string, command: string, timeoutSec: number): Promise<SandboxExecResult>
+  launchSandboxApp(packageName: string): Promise<SandboxAppResult>
+  stopSandboxApp(packageName: string): Promise<SandboxAppResult>
+  captureSandboxScreenshot(packageName: string): Promise<SandboxScreenshot>
+  clearSandboxData(packageName: string): Promise<SandboxClearResult>
 }
 
 const native = requireOptionalNativeModule<StandaloneRuntimeNative>("StandaloneRuntime")

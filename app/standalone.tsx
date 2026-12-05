@@ -16,6 +16,8 @@ import {
 import { Ionicons } from "@expo/vector-icons"
 import { router } from "expo-router"
 import { useStandalone } from "../src/stores/standalone"
+import VirtualRuntime from "../modules/virtual-runtime"
+import StandaloneRuntime from "../modules/standalone-runtime"
 
 export default function StandaloneScreen() {
   const theme = useTheme()
@@ -65,6 +67,132 @@ export default function StandaloneScreen() {
   const [shellOutput, setShellOutput] = useState("")
   const [proxyUrlInput, setProxyUrlInput] = useState(infiniteProxyListUrl)
   const [customProxiesInput, setCustomProxiesInput] = useState(infiniteCustomProxies)
+  const [dumpPkg, setDumpPkg] = useState("com.robtopx.geometryjump")
+  const [dumpOut, setDumpOut] = useState("")
+  const [dumpBusy, setDumpBusy] = useState(false)
+  const [assetInfo, setAssetInfo] = useState("")
+  const [assetToken, setAssetToken] = useState("")
+
+  const refreshAssetInfo = async () => {
+    try {
+      const s = await VirtualRuntime?.getDecompileAssetsStatus()
+      setAssetInfo(
+        s?.installed
+          ? `Decompile assets installed (version ${s.version ?? "unknown"}) — gadget: ${s.hasGadget ? "yes" : "no"}, frida-server: ${s.hasFridaServer ? "yes" : "no"}`
+          : "Decompile assets not downloaded yet (optional; sandbox dump works without them).",
+      )
+    } catch (e) {
+      setAssetInfo(`Asset status failed: ${e instanceof Error ? e.message : String(e)}`)
+    }
+  }
+
+  useEffect(() => {
+    void refreshAssetInfo()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const handleDetect = async () => {
+    const pkg = dumpPkg.trim()
+    if (!pkg) return
+    setDumpBusy(true)
+    try {
+      const info = await VirtualRuntime?.detectTarget(pkg)
+      setDumpOut(info ? JSON.stringify(info, null, 2) : "VirtualRuntime module not available in this build")
+    } catch (e) {
+      setDumpOut(`Detect failed: ${e instanceof Error ? e.message : String(e)}`)
+    } finally {
+      setDumpBusy(false)
+    }
+  }
+
+  const handleLiveDump = async () => {
+    const pkg = dumpPkg.trim()
+    if (!pkg) return
+    setDumpBusy(true)
+    try {
+      const res = await VirtualRuntime?.startLiveDump(pkg, true, true, 1500)
+      setDumpOut(
+        res
+          ? [
+              res.success ? "Live dump complete." : "Live dump finished with errors (partial bundle kept).",
+              `Dump: ${res.dumpDir}`,
+              `DEX: ${res.dexCount}  libs: ${res.libCount}  native bytes: ${res.nativeBytes}  (${res.durationMs} ms)`,
+              res.errors.length > 0 ? `Errors:\n${res.errors.join("\n")}` : "Errors: none",
+              "Decompile dex/runtime first (decrypted), then static dex/.",
+            ].join("\n")
+          : "VirtualRuntime module not available in this build",
+      )
+    } catch (e) {
+      setDumpOut(`Live dump failed: ${e instanceof Error ? e.message : String(e)}`)
+    } finally {
+      setDumpBusy(false)
+    }
+  }
+
+  const handleDownloadAssets = async () => {
+    setDumpBusy(true)
+    try {
+      const res = await VirtualRuntime?.downloadDecompileAssets(assetToken.trim() || null, false)
+      setAssetToken("")
+      setDumpOut(
+        res
+          ? `Decompile assets installed (version ${res.version ?? "unknown"}, ${(res.bytesDownloaded / 1024 / 1024).toFixed(1)} MB downloaded).\n${res.assetsDir}`
+          : "VirtualRuntime module not available in this build",
+      )
+    } catch (e) {
+      setDumpOut(
+        `Asset download failed: ${e instanceof Error ? e.message : String(e)}\nThis repo is private — paste a GitHub token above, or make the live-dump-assets release public.`,
+      )
+    } finally {
+      setDumpBusy(false)
+      void refreshAssetInfo()
+    }
+  }
+
+  const handleVmLaunch = async () => {
+    const pkg = dumpPkg.trim()
+    if (!pkg) return
+    setDumpBusy(true)
+    try {
+      const res = await StandaloneRuntime?.launchSandboxApp(pkg)
+      setDumpOut(res ? `Launched ${res.package} (exit ${res.exitCode}). Tap Screenshot once it is in the foreground.` : "StandaloneRuntime module not available in this build")
+    } catch (e) {
+      setDumpOut(`Launch failed: ${e instanceof Error ? e.message : String(e)}\nRequires the Shizuku/ADB bridge (connect above) — the app alone cannot launch other apps.`)
+    } finally {
+      setDumpBusy(false)
+    }
+  }
+
+  const handleVmScreenshot = async () => {
+    const pkg = dumpPkg.trim()
+    if (!pkg) return
+    setDumpBusy(true)
+    try {
+      const res = await StandaloneRuntime?.captureSandboxScreenshot(pkg)
+      setDumpOut(
+        res
+          ? `Screenshot saved (${res.width ?? "?"}x${res.height ?? "?"}, ${res.bytes} bytes):\n${res.path}\nThe agent can inspect this image file directly.`
+          : "StandaloneRuntime module not available in this build",
+      )
+    } catch (e) {
+      setDumpOut(`Screenshot failed: ${e instanceof Error ? e.message : String(e)}\nRequires the Shizuku/ADB bridge (connect above).`)
+    } finally {
+      setDumpBusy(false)
+    }
+  }
+
+  const handleRemoveAssets = async () => {
+    setDumpBusy(true)
+    try {
+      await VirtualRuntime?.removeDecompileAssets()
+      setDumpOut("Decompile assets removed.")
+    } catch (e) {
+      setDumpOut(`Remove failed: ${e instanceof Error ? e.message : String(e)}`)
+    } finally {
+      setDumpBusy(false)
+      void refreshAssetInfo()
+    }
+  }
 
   useEffect(() => {
     void load()
@@ -396,7 +524,81 @@ export default function StandaloneScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Section 4: Server Logs */}
+      {/* Section 4: Live Dump (Virtual Sandbox) */}
+      <View style={[styles.card, ]}>
+        <View style={styles.cardHeader}>
+          <Ionicons name="bug-outline" size={20} color={theme.textStrong} />
+          <Text style={[styles.cardTitle, ]}>Live Dump (Virtual Sandbox)</Text>
+        </View>
+
+        <Text style={[styles.meta, ]}>
+          Loads a target app in-process, runs its Application, and dumps DEX/libs/native while it initializes. Frida decompile assets are an optional download from GitHub — never embedded in the APK.
+        </Text>
+
+        <Text style={[styles.label, ]}>Target Package</Text>
+        <TextInput
+          style={[styles.input, ]}
+          value={dumpPkg}
+          onChangeText={setDumpPkg}
+          placeholder="com.example.game"
+          placeholderTextColor="#8F8F8F"
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+
+        <View style={styles.buttonRow}>
+          <TouchableOpacity style={styles.secondaryBtn} onPress={() => void handleDetect()} disabled={dumpBusy}>
+            <Text style={styles.secondaryBtnText}>Detect Target</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.primaryBtn} onPress={() => void handleLiveDump()} disabled={dumpBusy}>
+            {dumpBusy ? (
+              <ActivityIndicator color="#fff" size="small" />
+            ) : (
+              <Text style={styles.primaryBtnText}>Run Live Dump</Text>
+            )}
+          </TouchableOpacity>
+        </View>
+
+        {assetInfo ? <Text style={[styles.meta, ]}>{assetInfo}</Text> : null}
+
+        <Text style={[styles.label, ]}>GitHub Token (optional, private repo — session only)</Text>
+        <TextInput
+          style={[styles.input, ]}
+          value={assetToken}
+          onChangeText={setAssetToken}
+          placeholder="ghp_... (only if asset download fails with 404)"
+          placeholderTextColor="#8F8F8F"
+          secureTextEntry
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+
+        <View style={styles.buttonRow}>
+          <TouchableOpacity style={styles.secondaryBtn} onPress={() => void handleVmLaunch()} disabled={dumpBusy}>
+            <Text style={styles.secondaryBtnText}>Launch Target</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.secondaryBtn} onPress={() => void handleVmScreenshot()} disabled={dumpBusy}>
+            <Text style={styles.secondaryBtnText}>Screenshot</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.buttonRow}>
+          <TouchableOpacity style={styles.secondaryBtn} onPress={() => void handleDownloadAssets()} disabled={dumpBusy}>
+            <Text style={styles.secondaryBtnText}>Download Decompile Assets</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.secondaryBtn} onPress={() => void handleRemoveAssets()} disabled={dumpBusy}>
+            <Text style={styles.secondaryBtnText}>Remove Assets</Text>
+          </TouchableOpacity>
+        </View>
+
+        {dumpOut ? (
+          <View style={[styles.logBox, ]}>
+            <Text style={styles.logText}>{dumpOut}</Text>
+          </View>
+        ) : null}
+      </View>
+
+      {/* Section 5: Server Logs */}
       <View style={[styles.card, ]}>
         <View style={styles.cardHeader}>
           <Ionicons name="document-text-outline" size={20} color={theme.textStrong} />

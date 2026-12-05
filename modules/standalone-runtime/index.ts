@@ -6,4 +6,12 @@ export type {
   AdbEndpoint,
   AdbStatus,
   ShellExecResult,
+  SandboxStatus,
+  SandboxFileEntry,
+  SandboxFileList,
+  SandboxFileContent,
+  SandboxExecResult,
+  SandboxAppResult,
+  SandboxScreenshot,
+  SandboxClearResult,
 } from "./src/StandaloneRuntimeModule"

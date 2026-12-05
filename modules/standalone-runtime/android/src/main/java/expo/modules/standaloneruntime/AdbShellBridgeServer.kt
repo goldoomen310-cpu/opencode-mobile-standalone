@@ -1,11 +1,13 @@
 package expo.modules.standaloneruntime
 
+import android.content.Context
 import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.ByteArrayOutputStream
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
+import java.net.URLDecoder
 import java.util.concurrent.Executors
 
 object AdbShellBridgeServer {
@@ -13,9 +15,11 @@ object AdbShellBridgeServer {
 
   @Volatile private var serverSocket: ServerSocket? = null
   @Volatile private var running = false
+  @Volatile private var appContext: Context? = null
   private val pool = Executors.newCachedThreadPool()
 
-  fun start() {
+  fun start(context: Context? = null) {
+    if (context != null) appContext = context.applicationContext
     if (running) return
     running = true
     pool.execute {
@@ -69,6 +73,15 @@ object AdbShellBridgeServer {
       val parts = requestLine.split(" ")
       val method = parts.getOrNull(0)?.uppercase() ?: "GET"
       val path = parts.getOrNull(1)?.substringBefore("?") ?: "/"
+      val query = mutableMapOf<String, String>()
+      parts.getOrNull(1)?.substringAfter("?", "")?.split("&")?.forEach { kv ->
+        val eq = kv.indexOf('=')
+        if (eq > 0) {
+          val key = URLDecoder.decode(kv.substring(0, eq), "UTF-8")
+          val value = URLDecoder.decode(kv.substring(eq + 1), "UTF-8")
+          query[key] = value
+        }
+      }
 
       var contentLength = 0
       for (line in lines.drop(1)) {
@@ -100,6 +113,50 @@ object AdbShellBridgeServer {
           obj.put("uid", st["uid"] ?: JSONObject.NULL)
           obj.put("lastError", st["lastError"] ?: JSONObject.NULL)
           200 to obj.toString()
+        }
+        method == "GET" && path == "/vm/status" -> vmJson {
+          SandboxControl.status(vmContext(), query["package"].orEmpty())
+        }
+        method == "GET" && path == "/vm/files" -> vmJson {
+          SandboxControl.listFiles(
+            vmContext(),
+            query["package"].orEmpty(),
+            query["path"].orEmpty(),
+            query["limit"]?.toIntOrNull() ?: 200,
+          )
+        }
+        method == "GET" && path == "/vm/file" -> vmJson {
+          SandboxControl.readFile(
+            vmContext(),
+            query["package"].orEmpty(),
+            query["path"].orEmpty(),
+            query["maxBytes"]?.toIntOrNull() ?: 262_144,
+          )
+        }
+        method == "POST" && path == "/vm/exec" -> vmJson {
+          val req = bodyJson(bodyBytes)
+          SandboxControl.exec(
+            vmContext(),
+            req.optString("package", query["package"].orEmpty()),
+            req.optString("command", req.optString("cmd", "")),
+            req.optInt("timeoutSec", 20).coerceIn(1, 25),
+          )
+        }
+        method == "POST" && path == "/vm/launch" -> vmJson {
+          val req = bodyJson(bodyBytes)
+          SandboxControl.launchApp(req.optString("package", query["package"].orEmpty()))
+        }
+        method == "POST" && path == "/vm/stop" -> vmJson {
+          val req = bodyJson(bodyBytes)
+          SandboxControl.stopApp(req.optString("package", query["package"].orEmpty()))
+        }
+        method == "POST" && path == "/vm/screenshot" -> vmJson {
+          val req = bodyJson(bodyBytes)
+          SandboxControl.screenshot(vmContext(), req.optString("package", query["package"].orEmpty()))
+        }
+        method == "POST" && path == "/vm/clear" -> vmJson {
+          val req = bodyJson(bodyBytes)
+          SandboxControl.clearWorkDir(vmContext(), req.optString("package", query["package"].orEmpty()))
         }
         method == "POST" && (path == "/exec" || path == "/exec-raw") -> {
           val isRaw = path == "/exec-raw"
@@ -165,6 +222,20 @@ object AdbShellBridgeServer {
       out.flush()
     }
   }
+
+  private fun vmContext(): Context =
+    appContext ?: throw IllegalStateException("Bridge context unavailable (start the local server once)")
+
+  private fun vmJson(block: () -> Map<String, Any?>): Pair<Int, String> = try {
+    200 to JSONObject(block()).toString()
+  } catch (t: IllegalArgumentException) {
+    400 to JSONObject().put("error", t.message ?: "Bad VM request").toString()
+  } catch (t: Throwable) {
+    500 to JSONObject().put("error", t.message ?: "VM request failed").toString()
+  }
+
+  private fun bodyJson(body: String): JSONObject =
+    runCatching { JSONObject(body.trim()) }.getOrElse { JSONObject() }
 
   private fun parseCommand(body: String): String {
     val trimmed = body.trim()
