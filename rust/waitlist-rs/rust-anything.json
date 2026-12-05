@@ -1,0 +1,134 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "waitlist.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "waitlist-rs",
+  "exports": [
+    {
+      "name": "normalizeWaitlistEmail",
+      "file": "waitlist.ts",
+      "line": 24,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildWaitlistPayload",
+      "file": "waitlist.ts",
+      "line": 30,
+      "params": [
+        {
+          "name": "email",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ email: string; source: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildWaitlistMailtoUrl",
+      "file": "waitlist.ts",
+      "line": 47,
+      "params": [
+        {
+          "name": "email",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "appVersion",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isRetryableFailure",
+      "file": "waitlist.ts",
+      "line": 71,
+      "params": [
+        {
+          "name": "outcome",
+          "ts_type": "{ kind: \"network-error\" } | { kind: \"http\"; status: number }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "submitWaitlistSignup",
+      "file": "waitlist.ts",
+      "line": 93,
+      "reason": "uses `WaitlistDeps`, which has function members"
+    },
+    {
+      "name": "loadQueue",
+      "file": "waitlist.ts",
+      "line": 202,
+      "reason": "uses `QueueStorage`, which has function members"
+    },
+    {
+      "name": "pruneQueue",
+      "file": "waitlist.ts",
+      "line": 235,
+      "reason": "uses `QueuedSignup`, which mentions `Already`, a class or library type"
+    },
+    {
+      "name": "enqueueSignup",
+      "file": "waitlist.ts",
+      "line": 247,
+      "reason": "uses `QueueStorage`, which has function members"
+    },
+    {
+      "name": "removeFromQueue",
+      "file": "waitlist.ts",
+      "line": 274,
+      "reason": "uses `QueueStorage`, which has function members"
+    },
+    {
+      "name": "flushQueue",
+      "file": "waitlist.ts",
+      "line": 306,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "needsManualEscapeHatch",
+      "file": "waitlist.ts",
+      "line": 347,
+      "reason": "uses `QueuedSignup`, which mentions `Already`, a class or library type"
+    }
+  ],
+  "end_state": "replace"
+}

@@ -1,0 +1,20 @@
+{"fn":"buildWaitlistMailtoUrl","args":["dev@example.com"]}
+{"fn":"buildWaitlistMailtoUrl","args":[""]}
+{"fn":"buildWaitlistMailtoUrl","args":["dev@example.com","0.4.13"]}
+{"fn":"buildWaitlistPayload","args":["dev@example.com"]}
+{"fn":"isRetryableFailure","args":[{"kind":"network-error"}]}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":500}]}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":502}]}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":503}]}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":400}]}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":429}]}
+{"fn":"normalizeWaitlistEmail","args":["  Dev@Example.COM "]}
+{"fn":"normalizeWaitlistEmail","args":[""]}
+{"fn":"normalizeWaitlistEmail","args":["   "]}
+{"fn":"normalizeWaitlistEmail","args":["not-an-email"]}
+{"fn":"normalizeWaitlistEmail","args":["a b@example.com"]}
+{"fn":"normalizeWaitlistEmail","args":["no-tld@host"]}
+{"fn":"normalizeWaitlistEmail","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx@a.com"]}
+{"fn":"normalizeWaitlistEmail","args":[" Dev@Example.com "]}
+{"fn":"normalizeWaitlistEmail","args":["nope"]}
+{"fn":"normalizeWaitlistEmail","args":["dev@example.com"]}

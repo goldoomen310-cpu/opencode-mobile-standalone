@@ -1,0 +1,54 @@
+{"fn":"normalizeWaitlistEmail","args":["User@Example.COM "],"ok":"user@example.com","post":true}
+{"fn":"normalizeWaitlistEmail","args":["  padded@example.com\t"],"ok":"padded@example.com","post":true}
+{"fn":"normalizeWaitlistEmail","args":["notanemail"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["missing@domain"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["a@b.c"],"ok":"a@b.c","post":true}
+{"fn":"normalizeWaitlistEmail","args":["a@b"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["@example.com"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["a@.com"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["a b@c.d"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["a@@b.c"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":[""],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["   "],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["UPPER@CASE.IO"],"ok":"upper@case.io","post":true}
+{"fn":"normalizeWaitlistEmail","args":["a@b.c d"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["üser@examplé.com"],"ok":"üser@examplé.com","post":true}
+{"fn":"normalizeWaitlistEmail","args":["a@b.c."],"ok":"a@b.c.","post":true}
+{"fn":"buildWaitlistPayload","args":["a@b.c"],"ok":{"email":"a@b.c","source":"opencode-connect-waitlist"},"post":true}
+{"fn":"buildWaitlistPayload","args":[""],"ok":{"email":"","source":"opencode-connect-waitlist"},"post":true}
+{"fn":"buildWaitlistMailtoUrl","args":["a@b.c"],"ok":"mailto:support@agentlabs.cc?subject=OpenCode%20Connect%20Waitlist&body=Sign%20me%20up!%0A%0AEmail%3A%20a%40b.c","post":true}
+{"fn":"buildWaitlistMailtoUrl","args":["a@b.c","0.4.15"],"ok":"mailto:support@agentlabs.cc?subject=OpenCode%20Connect%20Waitlist&body=Sign%20me%20up!%0A%0AEmail%3A%20a%40b.c%0A%0AApp%3A%20OpenCode%20Mobile%20v0.4.15","post":true}
+{"fn":"buildWaitlistMailtoUrl","args":[""],"ok":"mailto:support@agentlabs.cc?subject=OpenCode%20Connect%20Waitlist&body=Sign%20me%20up!","post":true}
+{"fn":"buildWaitlistMailtoUrl","args":["","1.0"],"ok":"mailto:support@agentlabs.cc?subject=OpenCode%20Connect%20Waitlist&body=Sign%20me%20up!%0A%0AApp%3A%20OpenCode%20Mobile%20v1.0","post":true}
+{"fn":"buildWaitlistMailtoUrl","args":["a@b.c",""],"ok":"mailto:support@agentlabs.cc?subject=OpenCode%20Connect%20Waitlist&body=Sign%20me%20up!%0A%0AEmail%3A%20a%40b.c","post":true}
+{"fn":"buildWaitlistMailtoUrl","args":["x@y.zw","0.4.15-beta.1"],"ok":"mailto:support@agentlabs.cc?subject=OpenCode%20Connect%20Waitlist&body=Sign%20me%20up!%0A%0AEmail%3A%20x%40y.zw%0A%0AApp%3A%20OpenCode%20Mobile%20v0.4.15-beta.1","post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"network-error"}],"ok":true,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":500}],"ok":true,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":503}],"ok":true,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":404}],"ok":false,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":499}],"ok":false,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http"}],"ok":false,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"other","status":500}],"ok":true,"post":true}
+{"fn":"isRetryableFailure","args":[null],"error":"Cannot read properties of null (reading 'kind')","error_type":"TypeError","post":true}
+{"fn":"normalizeWaitlistEmail","args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.co"],"ok":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.co","post":true}
+{"fn":"normalizeWaitlistEmail","args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.co"],"ok":null,"post":true}
+{"fn":"buildWaitlistMailtoUrl","args":["dev@example.com"],"ok":"mailto:support@agentlabs.cc?subject=OpenCode%20Connect%20Waitlist&body=Sign%20me%20up!%0A%0AEmail%3A%20dev%40example.com","post":true}
+{"fn":"buildWaitlistMailtoUrl","args":[""],"ok":"mailto:support@agentlabs.cc?subject=OpenCode%20Connect%20Waitlist&body=Sign%20me%20up!","post":true}
+{"fn":"buildWaitlistMailtoUrl","args":["dev@example.com","0.4.13"],"ok":"mailto:support@agentlabs.cc?subject=OpenCode%20Connect%20Waitlist&body=Sign%20me%20up!%0A%0AEmail%3A%20dev%40example.com%0A%0AApp%3A%20OpenCode%20Mobile%20v0.4.13","post":true}
+{"fn":"buildWaitlistPayload","args":["dev@example.com"],"ok":{"email":"dev@example.com","source":"opencode-connect-waitlist"},"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"network-error"}],"ok":true,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":500}],"ok":true,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":502}],"ok":true,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":503}],"ok":true,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":400}],"ok":false,"post":true}
+{"fn":"isRetryableFailure","args":[{"kind":"http","status":429}],"ok":false,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["  Dev@Example.COM "],"ok":"dev@example.com","post":true}
+{"fn":"normalizeWaitlistEmail","args":[""],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["   "],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["not-an-email"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["a b@example.com"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["no-tld@host"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx@a.com"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":[" Dev@Example.com "],"ok":"dev@example.com","post":true}
+{"fn":"normalizeWaitlistEmail","args":["nope"],"ok":null,"post":true}
+{"fn":"normalizeWaitlistEmail","args":["dev@example.com"],"ok":"dev@example.com","post":true}

@@ -1,0 +1,27 @@
+{
+  "unit": "waitlist.ts",
+  "files": 1,
+  "fingerprint": "fce4ca0c94085f76",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 54,
+  "cases_hash": "6b66fdfc1cf12d3e",
+  "coverage": {
+    "lines": 315,
+    "reached": 162,
+    "files": [
+      {
+        "file": "waitlist.ts",
+        "lines": 315,
+        "reached": 162,
+        "missed": "86-91, 94-97, 99-100, 102-132, 188-199, 203-220, 222-232, 236-237, 248-254, 256-272, 275-283, 307-311, 313-316, 318-333, 335-341, 348-349"
+      }
+    ]
+  },
+  "generated": 54,
+  "dropped": 0,
+  "inapplicable": 0
+}
