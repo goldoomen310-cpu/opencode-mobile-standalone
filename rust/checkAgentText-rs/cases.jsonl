@@ -1,0 +1,208 @@
+{"fn":"isAgentMd","args":[null],"error":"Cannot read properties of null (reading 'startsWith')","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":["x"],"ok":false,"post":true}
+{"fn":"isAgentMd","args":[true],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[{}],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[{"a":{"b":"c"}}],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[[]],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[{"a":"b"}],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[["a",1]],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[0],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[[3,1,2]],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"checkGradleInvariants","args":[[]],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":["x"],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[true],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[null],"error":"Cannot destructure property 'gradleProperties' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkGradleInvariants","args":[{}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[0],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[{"a":"b"}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[["a",1]],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[{"a":{"b":"c"}}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[[3,1,2]],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkCrossPorts","args":[null],"error":"Cannot destructure property 'kotlinServer' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":["x"],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[{"a":"b"}],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[0],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[["a",1]],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[[]],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[true],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[{}],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[{"a":{"b":"c"}}],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[[3,1,2]],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkPackageParity","args":[{"a":{"b":"c"}}],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[[]],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":["x"],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[0],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[null],"error":"Cannot destructure property 'appJsonPackage' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkPackageParity","args":[{}],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[["a",1]],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[true],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[{"a":"b"}],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[[3,1,2]],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkSetupNotRouted","args":[{}],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":["x"],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[true],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[0],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[[]],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[["a",1]],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[null],"error":"Cannot destructure property 'layout' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkSetupNotRouted","args":[{"a":"b"}],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[[3,1,2]],"ok":[],"post":true}
+{"fn":"checkCuaScript","args":[0],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[{"a":{"b":"c"}}],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[["a",1]],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":["x"],"ok":["showcase sessions_reload phase not found","showcase typescript phase not found"],"post":true}
+{"fn":"checkCuaScript","args":[{}],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[[]],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[null],"error":"Cannot read properties of null (reading 'toLowerCase')","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[true],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[{"a":"b"}],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[[3,1,2]],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkFastlaneLimits","args":[true],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[[]],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[{}],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[{"a":"b"}],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":["x"],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[["a",1]],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[0],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[null],"error":"Cannot destructure property 'title' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkFastlaneLimits","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[[3,1,2]],"ok":[],"post":true}
+{"fn":"countAny","args":[true],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[null],"error":"Cannot read properties of null (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[{"a":"b"}],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":["x"],"ok":0,"post":true}
+{"fn":"countAny","args":[[]],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[{"a":{"b":"c"}}],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[0],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[{}],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[["a",1]],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[[3,1,2]],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[{"a":"b"}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[["a",1]],"error":"f.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[0],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[{"a":{"b":"c"}}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[{}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[true],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[[]],"ok":[],"post":true}
+{"fn":"checkTrackedFiles","args":[null],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":["x"],"ok":[],"post":true}
+{"fn":"checkTrackedFiles","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[[3,1,2]],"error":"f.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"checkAgentBudgets","args":[["a",1]],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[[]],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[true],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[0],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[{"a":{"b":"c"}}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[{}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":["x"],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[null],"error":"Cannot destructure property 'agentsMdBytes' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkAgentBudgets","args":[{"a":"b"}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[[3,1,2]],"ok":[],"post":true}
+{"fn":"isAgentMd","args":["AGENTS.md"],"ok":true,"post":true}
+{"fn":"isAgentMd","args":[".agents/skills/x/SKILL.md"],"ok":true,"post":true}
+{"fn":"isAgentMd","args":["docs/x.md"],"ok":false,"post":true}
+{"fn":"isAgentMd","args":[null],"error":"Cannot read properties of null (reading 'startsWith')","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[42],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"isAgentMd","args":[["AGENTS.md"]],"error":"file.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"checkGradleInvariants","args":[{"gradleProperties":"org.gradle.caching=true\nexpo.useLegacyPackaging=true\nandroid.packagingOptions.doNotStrip=**/libopencode.so\nandroid.packagingOptions.pickFirsts=META-INF/versions/9/OSGI-INF/MANIFEST.MF\n","standaloneBuildGradle":"implementation \"com.flyfishxu:kadb:1.2.1\"\n","manifest":"<application android:extractNativeLibs=\"true\">"}],"ok":[],"post":true}
+{"fn":"checkGradleInvariants","args":[{}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[null],"error":"Cannot destructure property 'gradleProperties' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkGradleInvariants","args":["str"],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[{"gradleProperties":42,"standaloneBuildGradle":null,"manifest":[]}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkGradleInvariants","args":[{"gradleProperties":"","standaloneBuildGradle":"com.flyfishxu:kadb:2.1.0","manifest":""}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)","kadb version drift from 1.2.1"],"post":true}
+{"fn":"checkCrossPorts","args":[{"kotlinServer":"currentPort = 4096\ncurl http://127.0.0.1:4097/exec\n","kotlinBridge":"const val BRIDGE_PORT = 4097","tsStandalone":"export const STANDALONE_CONNECTION_URL = \"http://127.0.0.1:4096\""}],"ok":[],"post":true}
+{"fn":"checkCrossPorts","args":[{}],"error":"Cannot read properties of undefined (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[{"kotlinServer":42,"kotlinBridge":"","tsStandalone":""}],"error":"kotlinServer.match is not a function","error_type":"TypeError","post":true}
+{"fn":"checkCrossPorts","args":[null],"error":"Cannot destructure property 'kotlinServer' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkPackageParity","args":[{"appJsonPackage":"cc.agentlabs.opencode","gradleNamespace":"cc.agentlabs.opencode","gradleApplicationId":"cc.agentlabs.opencode"}],"ok":[],"post":true}
+{"fn":"checkPackageParity","args":[{"appJsonPackage":"ai.opencode.mobile","gradleNamespace":"cc.agentlabs.opencode","gradleApplicationId":"cc.agentlabs.opencode"}],"ok":["package mismatch: {\"appJsonPackage\":\"ai.opencode.mobile\",\"gradleNamespace\":\"cc.agentlabs.opencode\",\"gradleApplicationId\":\"cc.agentlabs.opencode\"}"],"post":true}
+{"fn":"checkPackageParity","args":[{}],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkPackageParity","args":[{"appJsonPackage":42,"gradleNamespace":42,"gradleApplicationId":42}],"ok":[],"post":true}
+{"fn":"checkPackageParity","args":[null],"error":"Cannot destructure property 'appJsonPackage' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkSetupNotRouted","args":[{"layout":"router.replace(\"/setup\")"}],"ok":["app/_layout.tsx must not router.replace('/setup') before Stack mounts — render SetupScreen inline"],"post":true}
+{"fn":"checkSetupNotRouted","args":[{"layout":42}],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[{}],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[null],"error":"Cannot destructure property 'layout' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":["_run(\"sessions_reload\")\n_run(\"typescript\")\n"],"ok":[],"post":true}
+{"fn":"checkCuaScript","args":["report done (even if empty)"],"ok":["CUA goal contains vacuous phrase \"even if empty\" — an empty-result pass condition hides the bug it guards","showcase sessions_reload phase not found","showcase typescript phase not found"],"post":true}
+{"fn":"checkCuaScript","args":[""],"ok":["showcase sessions_reload phase not found","showcase typescript phase not found"],"post":true}
+{"fn":"checkCuaScript","args":[null],"error":"Cannot read properties of null (reading 'toLowerCase')","error_type":"TypeError","post":true}
+{"fn":"checkCuaScript","args":[42],"error":"text.toLowerCase is not a function","error_type":"TypeError","post":true}
+{"fn":"checkFastlaneLimits","args":[{"title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","short":"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy","full":"z"}],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[{"title":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀","short":"","full":""}],"ok":["fastlane title 31 > 30 chars (Play limit)"],"post":true}
+{"fn":"checkFastlaneLimits","args":[{}],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[{"title":42,"short":null,"full":[]}],"error":"(s || \"\").trim is not a function or its return value is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkFastlaneLimits","args":[null],"error":"Cannot destructure property 'title' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"countAny","args":["const x: any = 1; y as any; z: string"],"ok":2,"post":true}
+{"fn":"countAny","args":[""],"ok":0,"post":true}
+{"fn":"countAny","args":[null],"error":"Cannot read properties of null (reading 'match')","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[42],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"countAny","args":[[]],"error":"text.match is not a function","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[[".env","src/x.ts",".supervisor/ses_1.json"]],"ok":["tracked env file .env — secrets belong in the vault/CI secrets, never git","tracked supervisor log .supervisor/ses_1.json — ephemeral agent state must not be committed"],"post":true}
+{"fn":"checkTrackedFiles","args":["abc"],"ok":[],"post":true}
+{"fn":"checkTrackedFiles","args":[null],"error":"files is not iterable","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[[null]],"error":"Cannot read properties of null (reading 'startsWith')","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[[42]],"error":"f.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"checkTrackedFiles","args":[[[".env"]]],"error":"f.startsWith is not a function","error_type":"TypeError","post":true}
+{"fn":"checkAgentBudgets","args":[{"agentsMdBytes":3000}],"ok":["AGENTS.md 3000B exceeds budget 2500B — move enforceable claims into this script/tests"],"post":true}
+{"fn":"checkAgentBudgets","args":[{"agentsMdBytes":"3000"}],"ok":["AGENTS.md 3000B exceeds budget 2500B — move enforceable claims into this script/tests"],"post":true}
+{"fn":"checkAgentBudgets","args":[{"agentsMdBytes":"abc"}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[{}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[null],"error":"Cannot destructure property 'agentsMdBytes' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"checkAgentBudgets","args":[{"agentsMdBytes":true}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[{"agentsMdBytes":2500,"agentMdTotalBytes":999999}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[{"agentsMdBytes":2000}],"ok":[],"post":true}
+{"fn":"checkAgentBudgets","args":[{"agentsMdBytes":20000}],"ok":["AGENTS.md 20000B exceeds budget 2500B — move enforceable claims into this script/tests"],"post":true}
+{"fn":"checkAgentBudgets","args":[{"agentsMdBytes":0}],"ok":[],"post":true}
+{"fn":"checkCrossPorts","args":[{"kotlinServer":"private var currentPort = 4096\ncurl http://127.0.0.1:4097/exec\n","kotlinBridge":"const val BRIDGE_PORT = 4097","tsStandalone":"export const STANDALONE_CONNECTION_URL = \"http://127.0.0.1:4096\""}],"ok":[],"post":true}
+{"fn":"checkCrossPorts","args":[{"kotlinServer":"private var currentPort = 4096\ncurl http://127.0.0.1:4097/exec\n","kotlinBridge":"const val BRIDGE_PORT = 4097","tsStandalone":"export const STANDALONE_CONNECTION_URL = \"http://127.0.0.1:4099\""}],"ok":["server port mismatch TS 4099 vs Kotlin 4096"],"post":true}
+{"fn":"checkCrossPorts","args":[{"kotlinServer":"currentPort = 4096","kotlinBridge":"const val BRIDGE_PORT = 4097","tsStandalone":"export const STANDALONE_CONNECTION_URL = \"http://127.0.0.1:4096\""}],"ok":["on-device shizuku script does not reference bridge port 4097"],"post":true}
+{"fn":"checkCrossPorts","args":[{"kotlinServer":"","kotlinBridge":"","tsStandalone":""}],"ok":["TS STANDALONE_CONNECTION_URL port not found","Kotlin currentPort not found","Kotlin BRIDGE_PORT not found"],"post":true}
+{"fn":"checkCuaScript","args":["_run(\"sessions_reload\", goal=\"x\")\n_run(\"typescript\", goal=\"y\")\n"],"ok":[],"post":true}
+{"fn":"checkCuaScript","args":["_run(\"sessions_reload\", goal=\"x\")\n_run(\"typescript\", goal=\"y\")\n\"Report done when you can see the list (even if empty)\""],"ok":["CUA goal contains vacuous phrase \"even if empty\" — an empty-result pass condition hides the bug it guards"],"post":true}
+{"fn":"checkCuaScript","args":["_run(\"typescript\", goal=\"y\")\n_run(\"sessions_reload\", goal=\"x\")\n"],"ok":["sessions_reload must run before the model-dependent typescript phase"],"post":true}
+{"fn":"checkCuaScript","args":[""],"ok":["showcase sessions_reload phase not found","showcase typescript phase not found"],"post":true}
+{"fn":"checkFastlaneLimits","args":[{"title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","short":"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy","full":"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"}],"ok":[],"post":true}
+{"fn":"checkFastlaneLimits","args":[{"title":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","short":"","full":""}],"ok":["fastlane title 31 > 30 chars (Play limit)"],"post":true}
+{"fn":"checkFastlaneLimits","args":[{"title":"","short":"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy","full":""}],"ok":["fastlane short_description 81 > 80 chars (Play limit)"],"post":true}
+{"fn":"checkFastlaneLimits","args":[{"title":"","short":"","full":""}],"ok":[],"post":true}
+{"fn":"checkGradleInvariants","args":[{"gradleProperties":"org.gradle.caching=true\nexpo.useLegacyPackaging=true\nandroid.packagingOptions.doNotStrip=**/libopencode.so\nandroid.packagingOptions.pickFirsts=META-INF/versions/9/OSGI-INF/MANIFEST.MF\n","standaloneBuildGradle":"implementation \"com.flyfishxu:kadb:1.2.1\"\n","manifest":"<application android:extractNativeLibs=\"true\">"}],"ok":[],"post":true}
+{"fn":"checkGradleInvariants","args":[{"gradleProperties":"","standaloneBuildGradle":"implementation \"com.flyfishxu:kadb:1.2.1\"\n","manifest":"<application android:extractNativeLibs=\"true\">"}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF"],"post":true}
+{"fn":"checkGradleInvariants","args":[{"gradleProperties":"org.gradle.caching=true\nexpo.useLegacyPackaging=true\nandroid.packagingOptions.doNotStrip=**/libopencode.so\nandroid.packagingOptions.pickFirsts=META-INF/versions/9/OSGI-INF/MANIFEST.MF\n","standaloneBuildGradle":"implementation \"com.flyfishxu:kadb:2.1.0\"","manifest":"<application android:extractNativeLibs=\"true\">"}],"ok":["kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)","kadb version drift from 1.2.1"],"post":true}
+{"fn":"checkGradleInvariants","args":[{"gradleProperties":"org.gradle.caching=true\nexpo.useLegacyPackaging=true\nandroid.packagingOptions.doNotStrip=**/libopencode.so\nandroid.packagingOptions.pickFirsts=META-INF/versions/9/OSGI-INF/MANIFEST.MF\n","standaloneBuildGradle":"implementation \"com.flyfishxu:kadb:1.2.1\"\n","manifest":"<application>"}],"ok":["missing manifest extractNativeLibs=\"true\""],"post":true}
+{"fn":"checkGradleInvariants","args":[{"gradleProperties":"","standaloneBuildGradle":"","manifest":""}],"ok":["missing org.gradle.caching=true (build cache; without it every local build recompiles all native modules)","missing expo.useLegacyPackaging=true","missing packaging doNotStrip libopencode.so","missing packaging pickFirsts META-INF","missing manifest extractNativeLibs=\"true\"","kadb must stay pinned to 1.2.1 (2.x needs Kotlin 2.4 metadata, Expo 54 ships 2.1)"],"post":true}
+{"fn":"checkPackageParity","args":[{"appJsonPackage":"cc.agentlabs.opencode","gradleNamespace":"cc.agentlabs.opencode","gradleApplicationId":"cc.agentlabs.opencode"}],"ok":[],"post":true}
+{"fn":"checkPackageParity","args":[{"appJsonPackage":"ai.opencode.mobile","gradleNamespace":"cc.agentlabs.opencode","gradleApplicationId":"cc.agentlabs.opencode"}],"ok":["package mismatch: {\"appJsonPackage\":\"ai.opencode.mobile\",\"gradleNamespace\":\"cc.agentlabs.opencode\",\"gradleApplicationId\":\"cc.agentlabs.opencode\"}"],"post":true}
+{"fn":"checkPackageParity","args":[{"appJsonPackage":{"$undefined":true},"gradleNamespace":{"$undefined":true},"gradleApplicationId":{"$undefined":true}}],"ok":["appJsonPackage missing","gradleNamespace missing","gradleApplicationId missing"],"post":true}
+{"fn":"checkSetupNotRouted","args":[{"layout":"<Stack/> <SetupScreen/>"}],"ok":[],"post":true}
+{"fn":"checkSetupNotRouted","args":[{"layout":"router.replace(\"/setup\")"}],"ok":["app/_layout.tsx must not router.replace('/setup') before Stack mounts — render SetupScreen inline"],"post":true}
+{"fn":"checkSetupNotRouted","args":[{"layout":""}],"ok":[],"post":true}
+{"fn":"checkTrackedFiles","args":[["src/lib/sdk.ts","AGENTS.md"]],"ok":[],"post":true}
+{"fn":"checkTrackedFiles","args":[[".env"]],"ok":["tracked env file .env — secrets belong in the vault/CI secrets, never git"],"post":true}
+{"fn":"checkTrackedFiles","args":[[".supervisor/ses_1.json"]],"ok":["tracked supervisor log .supervisor/ses_1.json — ephemeral agent state must not be committed"],"post":true}
+{"fn":"checkTrackedFiles","args":[["agent-text-eval/addendum-t3.json","agent-text-eval/preregistration.json","agent-text-eval/results.json","android-cua-smoke.py","check-agent-text.mjs","check-agent-text.test.mjs","check-version-parity.mjs","deploy-docs.sh","funnel-report.mjs","noise-gate-report.mjs","noise-gate-report.test.mjs","play-rollout.mjs","play-rollout.test.mjs","play-version-share.mjs","product-intelligence.mjs","product-intelligence.test.mjs","re-tools/install-re-tools.sh","release-uptake.mjs","release-uptake.test.mjs","run-e2e-flows.sh","sentry-volume-report.mjs","sentry-volume-report.test.mjs","triage-reviews.py","uptake-series.mjs","uptake-series.test.mjs","verify-release-bundle.mjs","verify-release-bundle.test.mjs"]],"ok":[],"post":true}
+{"fn":"countAny","args":["const x: any = 1; y as any; z: string"],"ok":2,"post":true}
+{"fn":"countAny","args":["company: string; many: number"],"ok":0,"post":true}
+{"fn":"isAgentMd","args":["AGENTS.md"],"ok":true,"post":true}
+{"fn":"isAgentMd","args":[".agents/skills/x/SKILL.md"],"ok":true,"post":true}
+{"fn":"isAgentMd","args":["distribution/play-listing.md"],"ok":false,"post":true}

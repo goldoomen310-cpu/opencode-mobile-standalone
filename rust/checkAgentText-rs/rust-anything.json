@@ -1,0 +1,206 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\scripts",
+  "unit": "check-agent-text.mjs",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "check-agent-text-rs",
+  "exports": [
+    {
+      "name": "isAgentMd",
+      "file": "check-agent-text.mjs",
+      "line": 15,
+      "params": [
+        {
+          "name": "file",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkGradleInvariants",
+      "file": "check-agent-text.mjs",
+      "line": 19,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkCrossPorts",
+      "file": "check-agent-text.mjs",
+      "line": 32,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkPackageParity",
+      "file": "check-agent-text.mjs",
+      "line": 45,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkSetupNotRouted",
+      "file": "check-agent-text.mjs",
+      "line": 54,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkCuaScript",
+      "file": "check-agent-text.mjs",
+      "line": 62,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkFastlaneLimits",
+      "file": "check-agent-text.mjs",
+      "line": 78,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "countAny",
+      "file": "check-agent-text.mjs",
+      "line": 87,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkTrackedFiles",
+      "file": "check-agent-text.mjs",
+      "line": 91,
+      "params": [
+        {
+          "name": "files",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkAgentBudgets",
+      "file": "check-agent-text.mjs",
+      "line": 100,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "inventory",
+      "file": "check-agent-text.mjs",
+      "line": 114,
+      "reason": "reads the real filesystem (existsSync/readFileSync/git ls-files), environment-bound"
+    },
+    {
+      "name": "main",
+      "file": "check-agent-text.mjs",
+      "line": 128,
+      "reason": "prints (`console.error`): the recording only compares return values, not output"
+    }
+  ],
+  "end_state": "replace"
+}
