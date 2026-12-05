@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "store-review-policy.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "store-review-policy-rs",
+  "exports": [
+    {
+      "name": "shouldRequestReview",
+      "file": "store-review-policy.ts",
+      "line": 16,
+      "params": [
+        {
+          "name": "successCount",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "threshold",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
