@@ -13,6 +13,7 @@ import org.json.JSONObject
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.io.IOException
 import java.io.InputStream
 import java.io.RandomAccessFile
 import java.lang.reflect.InvocationTargetException
@@ -101,7 +102,7 @@ object LiveDumpEngine {
       "versionName" to pkgInfo?.versionName,
       "versionCode" to (pkgInfo?.longVersionCode ?: 0L),
       "targetSdk" to appInfo.targetSdkVersion,
-      "debuggable" to (appInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0,
+      "debuggable" to ((appInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0),
       "sourceDir" to appInfo.sourceDir,
       "splitSourceDirs" to (appInfo.splitSourceDirs?.toList() ?: emptyList<String>()),
       "fingerprint" to fingerprint.toMap(),
@@ -292,11 +293,9 @@ object LiveDumpEngine {
       nativeLibraryDir = nativeDir.absolutePath
       dataDir = virtualData.absolutePath
       deviceProtectedDataDir = virtualData.absolutePath
-      credentialProtectedDataDir = virtualData.absolutePath
       targetSdkVersion = appInfo.targetSdkVersion
       minSdkVersion = appInfo.minSdkVersion
       flags = appInfo.flags
-      versionCode = appInfo.versionCode
     }
     val virtualContext = VirtualContext(context, fakeInfo, virtualData, loader)
     val appInstance: Application = run {

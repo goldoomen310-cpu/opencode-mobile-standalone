@@ -96,8 +96,8 @@ object SandboxControl {
     val root = resolveInside(dump, subpath)
     val limit = limitRaw.coerceIn(1, MAX_LIST_ENTRIES)
     val files = mutableListOf<Map<String, Any?>>()
-    val base = root.takeIf { it.isFile }?.let { listOf(it) }
-      ?: root.walkTopDown().take(limit)
+    val base: List<File> = root.takeIf { it.isFile }?.let { listOf(it) }
+      ?: root.walkTopDown().asSequence().take(limit).toList()
     for (file in base) {
       if (files.size >= limit) break
       files.add(
@@ -114,7 +114,7 @@ object SandboxControl {
       "dumpDir" to dump.absolutePath,
       "root" to subpath.ifBlank { "." },
       "files" to files,
-      "truncated" to files.size >= limit,
+      "truncated" to (files.size >= limit),
     )
   }
 
