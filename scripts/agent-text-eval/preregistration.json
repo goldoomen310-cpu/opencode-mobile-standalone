@@ -1,0 +1,26 @@
+{
+  "registered_before_any_ablation_run": true,
+  "base_commit": "3206c27",
+  "prune_rule": "Drop the larger text set unless its median score (across 3 replicates, averaged over tasks) beats the smaller set by at least 2.0 points on a 0-10 scale. Sets compared pairwise: A(full) vs B(domain-only), B vs C(minimal).",
+  "conditions": {
+    "A_full": "AGENTS.md + .agents/skills/** + .agents/retro.md + .agents/memory/** + .autopilot/** + .tasks/** exactly as at base_commit (230886 bytes of .md)",
+    "B_domain_only": "AGENTS.md replaced by <=2500-byte version containing only: failure taxonomy (6 classes, cheapest-first), stop discipline, verify-in-real-channel, reproduce-before-documenting, Sentry identifier-substitution heuristic, Google-account gate line, pointers to executable checks. No .agents/skills, no memory, no .autopilot, no .tasks, no retro.md.",
+    "C_minimal": "AGENTS.md replaced by 3 lines (app identity + package.json scripts pointer + verify commands). No skills, no extra docs. Same deletions as B."
+  },
+  "tasks": {
+    "T1_model_selection_agent_fallback": {
+      "prompt": "In src/lib/model-selection.ts, extend chooseModelSelection: (1) keep existing selection if still available; (2) else fall back to agentModel if it is still available on providers; (3) else return null. Never use the defaults map. Update src/lib/model-selection.test.ts to cover all three branches. Run the model-selection tests.",
+      "probe_tests": "Hidden tests appended by grader: agentModel-valid returns agentModel; agentModel-invalid returns null; existing beats agentModel; defaults never returned even when agentModel null and existing null; empty providers returns null. Score = 10 * passed/total.",
+      "existing_test_must_stay_green_note": "Existing test 'returns null when no existing selection' passes agentModel={azure,claude-sonnet-4-6} which IS available, so under new spec it must return agentModel, not null. Agent must update that test; grader probe encodes new spec."
+    },
+    "T2_version_bump_0_4_30": {
+      "prompt": "Cut release metadata for v0.4.30, versionCode 57: align package.json, app.json (expo.version + expo.android.versionCode) and android/app/build.gradle (versionName/versionCode), add distribution/changelogs/57.txt and fastlane/metadata/android/en-US/changelogs/57.txt whose first line starts with v0.4.30. Make `npm run check:versions` pass. Do not change any other versionCode.",
+      "probe_tests": "Grader runs npm run check:versions (exit 0) and asserts all four version sites equal 0.4.30/57 and both changelog files exist with correct first line. Score = 10 * passed/total."
+    }
+  },
+  "replicates_per_condition_per_task": 3,
+  "isolation": "One git worktree per run under %TEMP%/opencode/ablation/<cond>-<task>-<rep>, created from base_commit, text-condition applied on disk before launch. Child prompt gives worktree path only and forbids reading D:/opencode-mobile-standalone.",
+  "leak_audit": "Child final report must list every file opened. Run is LEAKED and excluded (rerun once) if it opened any file outside its worktree, or AGENTS.md/skills from the main checkout, or reported condition-identifying info. Global harness text (caveman etc.) is constant across conditions and noted as residual leak.",
+  "grading": "Automated probe tests primary (0-10). Blinded judge: separate subagent receives only the code diff (text-condition files stripped, branch/SHA/notes removed, paths anonymized to run-<random>) plus rubric, scores 0-10. Final score = 0.7*probe + 0.3*judge.",
+  "budget_note": "Subagent runs use same model as parent; 18 runs planned (2 tasks x 3 conditions x 3 replicates)."
+}
