@@ -1,0 +1,27 @@
+{
+  "unit": "session-status-reconcile.ts",
+  "files": 1,
+  "fingerprint": "117557009c65f438",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 20,
+  "cases_hash": "c8693bd4474f65c7",
+  "coverage": {
+    "lines": 34,
+    "reached": 34,
+    "files": [
+      {
+        "file": "session-status-reconcile.ts",
+        "lines": 34,
+        "reached": 34,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 20,
+  "dropped": 0,
+  "inapplicable": 0
+}

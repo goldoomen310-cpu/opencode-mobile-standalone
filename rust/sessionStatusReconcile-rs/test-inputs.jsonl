@@ -1,0 +1,8 @@
+{"fn":"isSessionActuallyIdle","args":[{"$undefined":true}]}
+{"fn":"isSessionActuallyIdle","args":[null]}
+{"fn":"isSessionActuallyIdle","args":[[]]}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"u1","sessionID":"s1","role":"user","time":{"created":1}},{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1,"completed":5}}]]}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"u1","sessionID":"s1","role":"user","time":{"created":1}},{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1},"error":{"message":"boom"}}]]}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1,"completed":5}},{"id":"u2","sessionID":"s1","role":"user","time":{"created":1}}]]}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"u1","sessionID":"s1","role":"user","time":{"created":1}},{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1}}]]}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"u1","sessionID":"s1","role":"user","time":{"created":1}},{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1,"completed":5}},{"id":"u2","sessionID":"s1","role":"user","time":{"created":1}}]]}

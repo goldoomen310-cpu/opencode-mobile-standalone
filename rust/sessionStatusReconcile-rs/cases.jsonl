@@ -1,0 +1,20 @@
+{"fn":"isSessionActuallyIdle","args":[[{"role":"assistant","time":{"completed":123}}]],"ok":true,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"role":"assistant","error":{"message":"x"}}]],"ok":true,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"role":"assistant","time":{"completed":0}}]],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"role":"user","time":{"completed":1}}]],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[]],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[null],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[{"$undefined":true}],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"role":"assistant"}]],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"role":"assistant","time":null,"error":"x"}]],"ok":true,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"role":"user"},{"role":"assistant","time":{"completed":5}}]],"ok":true,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[null]],"error":"Cannot read properties of null (reading 'role')","error_type":"TypeError","post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"role":"assistant","time":{"completed":5},"error":null}]],"ok":true,"post":true}
+{"fn":"isSessionActuallyIdle","args":[{"$undefined":true}],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[null],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[]],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"u1","sessionID":"s1","role":"user","time":{"created":1}},{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1,"completed":5}}]],"ok":true,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"u1","sessionID":"s1","role":"user","time":{"created":1}},{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1},"error":{"message":"boom"}}]],"ok":true,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1,"completed":5}},{"id":"u2","sessionID":"s1","role":"user","time":{"created":1}}]],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"u1","sessionID":"s1","role":"user","time":{"created":1}},{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1}}]],"ok":false,"post":true}
+{"fn":"isSessionActuallyIdle","args":[[{"id":"u1","sessionID":"s1","role":"user","time":{"created":1}},{"id":"a1","sessionID":"s1","role":"assistant","time":{"created":1,"completed":5}},{"id":"u2","sessionID":"s1","role":"user","time":{"created":1}}]],"ok":false,"post":true}

@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "session-status-reconcile.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "session-status-reconcile-rs",
+  "exports": [
+    {
+      "name": "isSessionActuallyIdle",
+      "file": "session-status-reconcile.ts",
+      "line": 24,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "| readonly { role?: unknown; time?: { completed?: unknown } | null; error?: unknown }[]\r\n    | null\r\n    | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

@@ -1,5 +1,3 @@
-import type { Message } from "./sdk"
-
 /**
  * Decide whether a session the client believes is "busy" has actually
  * finished, based on the tail of its message history.
@@ -23,7 +21,12 @@ import type { Message } from "./sdk"
  * never forces a session busy that the server hasn't reported as such, so a
  * genuinely still-busy session is never clobbered.
  */
-export function isSessionActuallyIdle(messages: Message[] | null | undefined): boolean {
+export function isSessionActuallyIdle(
+  messages:
+    | readonly { role?: unknown; time?: { completed?: unknown } | null; error?: unknown }[]
+    | null
+    | undefined,
+): boolean {
   if (!messages || messages.length === 0) return false
   const last = messages[messages.length - 1]
   if (last.role !== "assistant") return false
