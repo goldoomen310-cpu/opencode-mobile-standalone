@@ -1,0 +1,20 @@
+{"fn":"setMinSdk","args":[["a",1]],"ok":["a",1,{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
+{"fn":"setMinSdk","args":[0],"error":"properties.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":["x"],"error":"properties.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":[{}],"error":"properties.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":[[]],"ok":[{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
+{"fn":"setMinSdk","args":[true],"error":"properties.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":[null],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":[{"a":"b"}],"error":"properties.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":[{"a":{"b":"c"}}],"error":"properties.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"properties.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"properties.filter is not a function","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":[[3,1,2]],"ok":[3,1,2,{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
+{"fn":"setMinSdk","args":[[{"type":"property","key":"android.minSdkVersion","value":"33"},{"type":"property","key":"android.minSdkVersion","value":"30"}]],"ok":[{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
+{"fn":"setMinSdk","args":[[{"type":"comment","key":"android.minSdkVersion","value":"x"}]],"ok":[{"type":"comment","key":"android.minSdkVersion","value":"x"},{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
+{"fn":"setMinSdk","args":[[{"type":"property","value":"true"}]],"ok":[{"type":"property","value":"true"},{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
+{"fn":"setMinSdk","args":[[{"type":"property","key":"other","value":"1","extra":[1,2]}]],"ok":[{"type":"property","key":"other","value":"1","extra":[1,2]},{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
+{"fn":"setMinSdk","args":[[]],"ok":[{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
+{"fn":"setMinSdk","args":[[{"type":"property","key":"android.minSdkVersion","value":33}]],"ok":[{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
+{"fn":"setMinSdk","args":[null],"error":"Cannot read properties of null (reading 'filter')","error_type":"TypeError","post":true}
+{"fn":"setMinSdk","args":[[{"type":"property","key":"android.minSdkVersion"},{"type":"property","key":"android.useAndroidX","value":"true"}]],"ok":[{"type":"property","key":"android.useAndroidX","value":"true"},{"type":"property","key":"android.minSdkVersion","value":"24"}],"post":true}
