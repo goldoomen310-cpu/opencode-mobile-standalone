@@ -1,0 +1,28 @@
+{"fn":"buildSentryDist","args":["0.4.24",151],"ok":"0.4.24.151","post":true}
+{"fn":"buildSentryDist","args":["0.4.24"],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",null],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24","151"],"ok":"0.4.24.151","post":true}
+{"fn":"buildSentryDist","args":["0.4.24"," 151 "],"ok":"0.4.24.151","post":true}
+{"fn":"buildSentryDist","args":["0.4.24","0151"],"ok":"0.4.24.151","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",-1],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",1.5],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24","12a"],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",""],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",true],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",{"$num":"NaN"}],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",{"$num":"-0"}],"ok":"0.4.24.0","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",1e+21],"ok":"0.4.24.1e+21","post":true}
+{"fn":"buildSentryDist","args":["0.4.24","999999999999999999999999999999"],"ok":"0.4.24.1e+30","post":true}
+{"fn":"buildSentryDist","args":["0.4.24","  "],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["v1",0],"ok":"v1.0","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",{"$num":"Infinity"}],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",51],"ok":"0.4.24.51","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",1000062],"ok":"0.4.24.1000062","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",162],"ok":"0.4.24.162","post":true}
+{"fn":"buildSentryDist","args":["0.4.24","51"],"ok":"0.4.24.51","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",{"$undefined":true}],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",null],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24"],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24","abc"],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",1.5],"ok":"0.4.24","post":true}
+{"fn":"buildSentryDist","args":["0.4.24",-1],"ok":"0.4.24","post":true}
