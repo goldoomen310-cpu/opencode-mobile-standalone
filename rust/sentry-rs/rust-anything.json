@@ -1,0 +1,74 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "sentry.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "sentry-rs",
+  "exports": [
+    {
+      "name": "scrubEventValue",
+      "file": "sentry.ts",
+      "line": 190,
+      "params": [
+        {
+          "name": "event",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "initSentry",
+      "file": "sentry.ts",
+      "line": 41,
+      "reason": "Sentry SDK init stays in JS"
+    },
+    {
+      "name": "disableSentry",
+      "file": "sentry.ts",
+      "line": 92,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "applyNoiseGate",
+      "file": "sentry.ts",
+      "line": 166,
+      "reason": "uses `Sentry`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "addBreadcrumb",
+      "file": "sentry.ts",
+      "line": 258,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "captureException",
+      "file": "sentry.ts",
+      "line": 269,
+      "reason": "uses `Sentry`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "captureDiagnostic",
+      "file": "sentry.ts",
+      "line": 284,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "sentryEnabled",
+      "file": "sentry.ts",
+      "line": 321,
+      "reason": "module enabled state stays in JS"
+    }
+  ],
+  "end_state": "replace"
+}

@@ -1,0 +1,10 @@
+{"fn":"scrubEventValue","args":[{"message":"see https://example.com/path end","request":{"url":"https://secret.example.com/x"},"exception":{"values":[{"value":"failed at https://a.b/c"}]},"breadcrumbs":[{"category":"console","message":"skip me"},{"category":"http","message":"GET https://api.example.com/leave","data":{"url":"https://x.io","token":"abc","nested":{"password":"pw","note":"see https://y.io/z"},"list":["https://z.io/",{"host":"h"}]}}]}]}
+{"fn":"scrubEventValue","args":[{}]}
+{"fn":"scrubEventValue","args":[{"message":""}]}
+{"fn":"scrubEventValue","args":[{"message":42}]}
+{"fn":"scrubEventValue","args":[{"request":{"url":""}}]}
+{"fn":"scrubEventValue","args":[{"exception":{"values":[{"value":42}]}}]}
+{"fn":"scrubEventValue","args":[{"breadcrumbs":"str"}]}
+{"fn":"scrubEventValue","args":[{"breadcrumbs":[{"category":"x","data":["https://a.b/c",{"apiKey":"k"},7]}]}]}
+{"fn":"scrubEventValue","args":[{"message":"go http://a.b)rest and https://c.d]tail"}]}
+{"fn":"scrubEventValue","args":[{"message":"no urls here","extra":{"deep":"https://keep.me/"}}]}

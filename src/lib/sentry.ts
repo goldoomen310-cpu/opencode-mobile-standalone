@@ -182,23 +182,30 @@ export function applyNoiseGate<T extends Sentry.Event>(event: T): T | null {
 export { scrubUrl } from "./scrub"
 
 function scrubEvent<T extends Sentry.Event>(event: T): T {
-  if (event.request?.url) event.request.url = "<redacted-url>"
-  if (event.message) event.message = redactString(event.message)
-  if (event.exception?.values) {
-    for (const ex of event.exception.values) {
+  return scrubEventValue(event) as T
+}
+
+/** Untyped core of scrubEvent, split out for the Rust port. Mutates and
+ *  returns the given event object, exactly like scrubEvent did. */
+export function scrubEventValue(event: unknown): unknown {
+  const e = event as Sentry.Event
+  if (e.request?.url) e.request.url = "<redacted-url>"
+  if (e.message) e.message = redactString(e.message)
+  if (e.exception?.values) {
+    for (const ex of e.exception.values) {
       if (ex.value) ex.value = redactString(ex.value)
     }
   }
-  if (event.breadcrumbs) {
-    event.breadcrumbs = event.breadcrumbs.filter((crumb) => crumb.category !== "console")
-    for (const crumb of event.breadcrumbs) {
+  if (e.breadcrumbs) {
+    e.breadcrumbs = e.breadcrumbs.filter((crumb) => crumb.category !== "console")
+    for (const crumb of e.breadcrumbs) {
       if (typeof crumb.message === "string") crumb.message = redactString(crumb.message)
       if (crumb.data && typeof crumb.data === "object") {
         crumb.data = redactObject(crumb.data as Record<string, unknown>)
       }
     }
   }
-  return event
+  return e
 }
 
 function redactString(value: string): string {

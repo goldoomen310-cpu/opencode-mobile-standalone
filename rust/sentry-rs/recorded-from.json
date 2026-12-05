@@ -1,0 +1,51 @@
+{
+  "unit": "sentry.ts",
+  "files": 6,
+  "fingerprint": "fe6744e294e62f18",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 10,
+  "cases_hash": "0d0ba2b835b2a51f",
+  "coverage": {
+    "lines": 647,
+    "reached": 330,
+    "files": [
+      {
+        "file": "logbuffer.ts",
+        "lines": 49,
+        "reached": 20,
+        "missed": "16-28, 30-34, 44-45, 48-54, 57-58"
+      },
+      {
+        "file": "scrub.ts",
+        "lines": 35,
+        "reached": 12,
+        "missed": "7-10, 13-16, 23-29, 32-39"
+      },
+      {
+        "file": "sentry-dist.ts",
+        "lines": 31,
+        "reached": 26,
+        "missed": "28-32"
+      },
+      {
+        "file": "sentry-noise.ts",
+        "lines": 235,
+        "reached": 148,
+        "missed": "113-121, 126-128, 131-133, 136-138, 147-162, 185-189, 191-192, 194-200, 202, 204, 206-215, 217-222, 226-228, 231-233, 236-241, 244-251, 261"
+      },
+      {
+        "file": "sentry.ts",
+        "lines": 297,
+        "reached": 124,
+        "missed": "42-90, 93-97, 106-108, 110-130, 132-150, 152-160, 167-178, 184-186, 259-267, 270-282, 285-314"
+      }
+    ]
+  },
+  "generated": 10,
+  "dropped": 0,
+  "inapplicable": 0
+}
