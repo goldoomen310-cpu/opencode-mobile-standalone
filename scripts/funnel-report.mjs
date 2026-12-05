@@ -19,24 +19,35 @@
 //
 // Read-only: issues HogQL SELECTs only. No data is written.
 
+import { pathToFileURL } from "node:url"
+
 const KEY = process.env.POSTHOG_PERSONAL_API_KEY
 const PROJECT = process.env.POSTHOG_PROJECT_ID
 const HOST = (process.env.POSTHOG_HOST || "https://eu.posthog.com").replace(/\/+$/, "")
 const DAYS = Number(process.env.FUNNEL_DAYS || 30)
 
-if (!KEY || !PROJECT) {
-  console.error(
-    [
-      "Missing credentials. This report needs a PostHog PERSONAL API key (read scope),",
-      "not the app's client ingest key.",
-      "",
-      "  export POSTHOG_PERSONAL_API_KEY=phx_...   # Settings > Personal API keys (Read)",
-      "  export POSTHOG_PROJECT_ID=12345           # Settings > Project ID",
-      "  export POSTHOG_HOST=https://eu.posthog.com # optional (EU default)",
-      "  node scripts/funnel-report.mjs",
-    ].join("\n"),
-  )
-  process.exit(2)
+function requireCredentials() {
+  if (!KEY || !PROJECT) {
+    console.error(
+      [
+        "Missing credentials. This report needs a PostHog PERSONAL API key (read scope),",
+        "not the app's client ingest key.",
+        "",
+        "  export POSTHOG_PERSONAL_API_KEY=phx_...   # Settings > Personal API keys (Read)",
+        "  export POSTHOG_PROJECT_ID=12345           # Settings > Project ID",
+        "  export POSTHOG_HOST=https://eu.posthog.com # optional (EU default)",
+        "  node scripts/funnel-report.mjs",
+      ].join("\n"),
+    )
+    process.exit(2)
+  }
+}
+
+/** Unique-users-per-event map from PostHog HogQL rows `[event, events, users]`. */
+export function eventUsers(rows) {
+  const u = {}
+  for (const [event, , users] of rows) u[event] = Number(users)
+  return u
 }
 
 async function hogql(query) {
@@ -53,9 +64,10 @@ async function hogql(query) {
   return json.results || []
 }
 
-const pct = (n, d) => (d > 0 ? `${((100 * n) / d).toFixed(1)}%` : "—")
+export const pct = (n, d) => (d > 0 ? `${((100 * n) / d).toFixed(1)}%` : "—")
 
 async function main() {
+  requireCredentials()
   const since = `now() - INTERVAL ${DAYS} DAY`
 
   // 1. Per-event volume + unique users in the window.
@@ -79,8 +91,7 @@ async function main() {
        AND timestamp > ${since}
      GROUP BY event`,
   )
-  const u = {}
-  for (const [event, , users] of rows) u[event] = Number(users)
+  const u = eventUsers(rows)
   const has = (e) => u[e] || 0
 
   // 2. Demo -> real connection correlation (the money metric): of users who
@@ -128,7 +139,9 @@ async function main() {
   console.log("")
 }
 
-main().catch((e) => {
-  console.error(String(e.message || e))
-  process.exit(1)
-})
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => {
+    console.error(String(e.message || e))
+    process.exit(1)
+  })
+}

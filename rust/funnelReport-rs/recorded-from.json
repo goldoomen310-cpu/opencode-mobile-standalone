@@ -1,0 +1,27 @@
+{
+  "unit": "funnel-report.mjs",
+  "files": 1,
+  "fingerprint": "0545a859d219662b",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 55,
+  "cases_hash": "5f20dea867583d3f",
+  "coverage": {
+    "lines": 133,
+    "reached": 33,
+    "files": [
+      {
+        "file": "funnel-report.mjs",
+        "lines": 133,
+        "reached": 33,
+        "missed": "29-44, 53-65, 69-71, 73-95, 97-114, 116, 118-125, 127-132, 134-140, 143-147"
+      }
+    ]
+  },
+  "generated": 55,
+  "dropped": 0,
+  "inapplicable": 0
+}
