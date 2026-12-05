@@ -1,0 +1,37 @@
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":{"id":"p1","sessionID":"s1","permission":"bash","patterns":["npm test"],"metadata":{"a":1},"tool":{"messageID":"m","callID":"c"}}}],"ok":{"id":"p1","sessionID":"s1","permission":"bash","patterns":["npm test"],"metadata":{"a":1},"tool":{"messageID":"m","callID":"c"}},"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":{"id":"p1","sessionID":"s1","permission":"bash","patterns":[],"metadata":[1,2],"tool":"nope"}}],"ok":{"id":"p1","sessionID":"s1","permission":"bash","patterns":[],"metadata":{}},"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":{"id":"p1","sessionID":"s1","permission":"","patterns":["x"]}}],"ok":{"id":"p1","sessionID":"s1","permission":"","patterns":["x"],"metadata":{}},"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.v2.asked","properties":{"id":"p2","sessionID":"s1","action":"fs_write","resources":["/tmp/x"],"save":["/tmp"],"source":{"k":"v"},"metadata":{"m":1}}}],"ok":{"id":"p2","sessionID":"s1","permission":"fs_write","patterns":["/tmp/x"],"metadata":{"m":1},"action":"fs_write","resources":["/tmp/x"],"save":["/tmp"],"source":{"k":"v"}},"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.v2.asked","properties":{"id":"p2","sessionID":"s1","action":"fs_write","resources":["/tmp/x"],"save":["/tmp",42],"source":"nope"}}],"ok":{"id":"p2","sessionID":"s1","permission":"fs_write","patterns":["/tmp/x"],"metadata":{},"action":"fs_write","resources":["/tmp/x"]},"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.v2.asked","properties":{"id":"p2","sessionID":"s1","action":"fs_write"}}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.replied","properties":{"id":"p1","sessionID":"s1"}}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[{"properties":{"id":"p1","sessionID":"s1"}}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":null}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":{"id":"","sessionID":"s1","permission":"bash","patterns":[]}}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":{"id":42,"sessionID":"s1","permission":"bash","patterns":[]}}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":{"id":"p1","sessionID":"s1","permission":"bash","patterns":["ok",7]}}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":{"id":"p1","sessionID":"s1","permission":9,"patterns":[]}}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[null],"error":"Cannot read properties of null (reading 'type')","error_type":"TypeError","post":true}
+{"fn":"normalizePermissionEvent","args":["eventstring"],"ok":null,"post":true}
+{"fn":"normalizePendingPermission","args":[{"id":"p1","sessionID":"s1","permission":"bash","patterns":["x"]}],"ok":{"id":"p1","sessionID":"s1","permission":"bash","patterns":["x"],"metadata":{}},"post":true}
+{"fn":"normalizePendingPermission","args":[{"id":"p2","sessionID":"s1","action":"fs_write","resources":["/tmp"]}],"ok":{"id":"p2","sessionID":"s1","permission":"fs_write","patterns":["/tmp"],"metadata":{},"action":"fs_write","resources":["/tmp"]},"post":true}
+{"fn":"normalizePendingPermission","args":[{"id":"p2","sessionID":"s1","action":"fs_write"}],"ok":null,"post":true}
+{"fn":"normalizePendingPermission","args":[{"id":"p2","sessionID":"s1","resources":["/tmp"]}],"ok":null,"post":true}
+{"fn":"normalizePendingPermission","args":[{"id":"p1","sessionID":"s1","permission":"bash","patterns":[],"resources":"notarray","action":42}],"ok":{"id":"p1","sessionID":"s1","permission":"bash","patterns":[],"metadata":{}},"post":true}
+{"fn":"normalizePendingPermission","args":[null],"ok":null,"post":true}
+{"fn":"normalizePendingPermission","args":[[]],"ok":null,"post":true}
+{"fn":"normalizePendingPermission","args":["str"],"ok":null,"post":true}
+{"fn":"normalizePendingPermission","args":[42],"ok":null,"post":true}
+{"fn":"mergePendingPermissions","args":[[{"id":"a","permission":"x","patterns":[]}],[{"id":"a","permission":"y"}]],"ok":[{"id":"a","permission":"y","patterns":[]}],"post":true}
+{"fn":"mergePendingPermissions","args":[[{"id":"a","v":1}],[{"id":"b","v":2},{"id":"a","extra":9}]],"ok":[{"id":"a","v":1,"extra":9},{"id":"b","v":2}],"post":true}
+{"fn":"mergePendingPermissions","args":[[{"id":"a","v":1},{"id":"a","v":2}],[]],"ok":[{"id":"a","v":2}],"post":true}
+{"fn":"mergePendingPermissions","args":[[],[]],"ok":[],"post":true}
+{"fn":"mergePendingPermissions","args":[[null],[]],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
+{"fn":"mergePendingPermissions","args":[[],[null]],"error":"Cannot read properties of null (reading 'id')","error_type":"TypeError","post":true}
+{"fn":"mergePendingPermissions","args":[[{"id":"a"}],["incomingstring"]],"ok":[{"id":"a"},{"0":"i","1":"n","2":"c","3":"o","4":"m","5":"i","6":"n","7":"g","8":"s","9":"t","10":"r","11":"i","12":"n","13":"g"}],"post":true}
+{"fn":"mergePendingPermissions","args":[[{"id":"p","sessionID":"s","permission":"bash","patterns":["safe"],"metadata":{},"action":"bash","resources":["safe"]}],[{"id":"p","sessionID":"s","permission":"bash","patterns":["safe"],"metadata":{},"action":"bash","resources":["safe"]}]],"ok":[{"id":"p","sessionID":"s","permission":"bash","patterns":["safe"],"metadata":{},"action":"bash","resources":["safe"]}],"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":{"id":"p1","sessionID":"s1","permission":"bash","patterns":["printf hi"],"metadata":{}}}],"ok":{"id":"p1","sessionID":"s1","permission":"bash","patterns":["printf hi"],"metadata":{}},"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.v2.asked","properties":{"id":"p2","sessionID":"s1","action":"bash","resources":["printf hi"],"metadata":{"command":"printf hi"},"source":{"tool":"bash"}}}],"ok":{"id":"p2","sessionID":"s1","permission":"bash","patterns":["printf hi"],"metadata":{"command":"printf hi"},"action":"bash","resources":["printf hi"],"source":{"tool":"bash"}},"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.v2.asked","properties":{"id":"p","sessionID":"s"}}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"other","properties":{}}],"ok":null,"post":true}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.v2.asked","properties":{"id":"p","sessionID":"s","action":"bash","resources":["safe"]}}],"ok":{"id":"p","sessionID":"s","permission":"bash","patterns":["safe"],"metadata":{},"action":"bash","resources":["safe"]},"post":true}

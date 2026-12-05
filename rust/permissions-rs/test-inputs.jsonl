@@ -1,0 +1,6 @@
+{"fn":"mergePendingPermissions","args":[[{"id":"p","sessionID":"s","permission":"bash","patterns":["safe"],"metadata":{},"action":"bash","resources":["safe"]}],[{"id":"p","sessionID":"s","permission":"bash","patterns":["safe"],"metadata":{},"action":"bash","resources":["safe"]}]]}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.asked","properties":{"id":"p1","sessionID":"s1","permission":"bash","patterns":["printf hi"],"metadata":{}}}]}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.v2.asked","properties":{"id":"p2","sessionID":"s1","action":"bash","resources":["printf hi"],"metadata":{"command":"printf hi"},"source":{"tool":"bash"}}}]}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.v2.asked","properties":{"id":"p","sessionID":"s"}}]}
+{"fn":"normalizePermissionEvent","args":[{"type":"other","properties":{}}]}
+{"fn":"normalizePermissionEvent","args":[{"type":"permission.v2.asked","properties":{"id":"p","sessionID":"s","action":"bash","resources":["safe"]}}]}

@@ -1,0 +1,73 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "permissions.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "permissions-rs",
+  "exports": [
+    {
+      "name": "normalizePermissionEvent",
+      "file": "permissions.ts",
+      "line": 20,
+      "params": [
+        {
+          "name": "event",
+          "ts_type": "{\r\n  type?: string\r\n  properties?: Record<string, unknown>\r\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizePendingPermission",
+      "file": "permissions.ts",
+      "line": 56,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mergePendingPermissions",
+      "file": "permissions.ts",
+      "line": 64,
+      "params": [
+        {
+          "name": "current",
+          "ts_type": "{\r\n  id: string\r\n  sessionID: string\r\n  permission: string\r\n  patterns: string[]\r\n  metadata: Record<string, unknown>\r\n  tool?: { messageID: string; callID: string }\r\n  action?: string\r\n  resources?: string[]\r\n  save?: string[]\r\n  source?: Record<string, unknown>\r\n}[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "incoming",
+          "ts_type": "{\r\n  id: string\r\n  sessionID: string\r\n  permission: string\r\n  patterns: string[]\r\n  metadata: Record<string, unknown>\r\n  tool?: { messageID: string; callID: string }\r\n  action?: string\r\n  resources?: string[]\r\n  save?: string[]\r\n  source?: Record<string, unknown>\r\n}[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
