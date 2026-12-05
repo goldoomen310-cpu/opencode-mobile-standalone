@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "notify-format.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "notify-format-rs",
+  "exports": [
+    {
+      "name": "sanitizeBody",
+      "file": "notify-format.ts",
+      "line": 12,
+      "params": [
+        {
+          "name": "s",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "fallback",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
