@@ -148,7 +148,7 @@ export default function StandaloneScreen() {
       {/* Section 1: Local OpenCode Server */}
       <View style={[styles.card, isDark && styles.cardDark]}>
         <View style={styles.cardHeader}>
-          <Ionicons name="terminal-outline" size={20} color={isDark ? "#ffffff" : "#0a0a0a"} />
+          <Ionicons name="terminal-outline" size={20} color={isDark ? "#EDEDED" : "#171717"} />
           <Text style={[styles.cardTitle, isDark && styles.textDark]}>On-Device OpenCode Server</Text>
           <View style={[styles.badge, serverStatus?.running ? styles.badgeGreen : styles.badgeGray]}>
             <Text style={styles.badgeText}>{serverStatus?.running ? "RUNNING" : "STOPPED"}</Text>
@@ -171,7 +171,7 @@ export default function StandaloneScreen() {
           onChangeText={setPortInput}
           keyboardType="numeric"
           placeholder="4096"
-          placeholderTextColor="#888"
+          placeholderTextColor="#8F8F8F"
         />
 
         <Text style={[styles.label, isDark && styles.metaDark]}>Workspace Directory</Text>
@@ -180,7 +180,7 @@ export default function StandaloneScreen() {
           value={workDirInput}
           onChangeText={setWorkDirInput}
           placeholder="/data/user/0/cc.agentlabs.opencode/files/workspace"
-          placeholderTextColor="#888"
+          placeholderTextColor="#8F8F8F"
         />
 
         <View style={styles.switchRow}>
@@ -212,7 +212,7 @@ export default function StandaloneScreen() {
       {/* Section 2: Built-in Shizuku (Wireless ADB) */}
       <View style={[styles.card, isDark && styles.cardDark]}>
         <View style={styles.cardHeader}>
-          <Ionicons name="shield-checkmark-outline" size={20} color={isDark ? "#ffffff" : "#0a0a0a"} />
+          <Ionicons name="shield-checkmark-outline" size={20} color={isDark ? "#EDEDED" : "#171717"} />
           <Text style={[styles.cardTitle, isDark && styles.textDark]}>Built-in Shizuku (Wireless ADB)</Text>
           <View style={[styles.badge, adbStatus.connected ? styles.badgeGreen : styles.badgeGray]}>
             <Text style={styles.badgeText}>{adbStatus.connected ? "UID 2000" : "OFFLINE"}</Text>
@@ -276,7 +276,7 @@ export default function StandaloneScreen() {
           value={adbHost}
           onChangeText={setAdbHost}
           placeholder="127.0.0.1"
-          placeholderTextColor="#888"
+          placeholderTextColor="#8F8F8F"
         />
 
         <View style={styles.rowGap}>
@@ -288,7 +288,7 @@ export default function StandaloneScreen() {
               onChangeText={setPairPort}
               keyboardType="numeric"
               placeholder="37755"
-              placeholderTextColor="#888"
+              placeholderTextColor="#8F8F8F"
             />
           </View>
           <View style={styles.flex1}>
@@ -299,7 +299,7 @@ export default function StandaloneScreen() {
               onChangeText={setPairCode}
               keyboardType="numeric"
               placeholder="123456"
-              placeholderTextColor="#888"
+              placeholderTextColor="#8F8F8F"
             />
           </View>
         </View>
@@ -315,7 +315,7 @@ export default function StandaloneScreen() {
             onChangeText={setConnectPort}
             keyboardType="numeric"
             placeholder="41234"
-            placeholderTextColor="#888"
+            placeholderTextColor="#8F8F8F"
           />
           <TouchableOpacity style={styles.primaryBtn} onPress={() => void handleConnectAdb()} disabled={busy}>
             <Text style={styles.primaryBtnText}>Connect</Text>
@@ -328,7 +328,7 @@ export default function StandaloneScreen() {
           value={shellCmd}
           onChangeText={setShellCmd}
           placeholder="id && ls -la /sdcard"
-          placeholderTextColor="#888"
+          placeholderTextColor="#8F8F8F"
         />
         <View style={styles.switchRow}>
           <Text style={[styles.switchLabel, isDark && styles.textDark]}>Execute as Shizuku (uid 2000)</Text>
@@ -347,7 +347,7 @@ export default function StandaloneScreen() {
       {/* Section 3: OpenCode Infinite */}
       <View style={[styles.card, isDark && styles.cardDark]}>
         <View style={styles.cardHeader}>
-          <Ionicons name="infinite-outline" size={20} color={isDark ? "#ffffff" : "#0a0a0a"} />
+          <Ionicons name="infinite-outline" size={20} color={isDark ? "#EDEDED" : "#171717"} />
           <Text style={[styles.cardTitle, isDark && styles.textDark]}>OpenCode Infinite Recovery</Text>
         </View>
 
@@ -373,7 +373,7 @@ export default function StandaloneScreen() {
           onChangeText={setProxyUrlInput}
           onEndEditing={() => void updatePrefs({ infiniteProxyListUrl: proxyUrlInput })}
           placeholder="https://..."
-          placeholderTextColor="#888"
+          placeholderTextColor="#8F8F8F"
         />
 
         <Text style={[styles.label, isDark && styles.metaDark]}>Custom Proxies (one ip:port per line)</Text>
@@ -384,7 +384,7 @@ export default function StandaloneScreen() {
           onEndEditing={() => void updatePrefs({ infiniteCustomProxies: customProxiesInput })}
           multiline
           placeholder="http://127.0.0.1:8080"
-          placeholderTextColor="#888"
+          placeholderTextColor="#8F8F8F"
         />
 
         <TouchableOpacity style={styles.secondaryBtn} onPress={() => void rotateProxyAndRestart()} disabled={busy}>
@@ -395,10 +395,10 @@ export default function StandaloneScreen() {
       {/* Section 4: Server Logs */}
       <View style={[styles.card, isDark && styles.cardDark]}>
         <View style={styles.cardHeader}>
-          <Ionicons name="document-text-outline" size={20} color={isDark ? "#ffffff" : "#0a0a0a"} />
+          <Ionicons name="document-text-outline" size={20} color={isDark ? "#EDEDED" : "#171717"} />
           <Text style={[styles.cardTitle, isDark && styles.textDark]}>Local Server Logs</Text>
           <TouchableOpacity onPress={() => void refreshStatus()}>
-            <Ionicons name="refresh" size={18} color={isDark ? "#ffffff" : "#0a0a0a"} />
+            <Ionicons name="refresh" size={18} color={isDark ? "#EDEDED" : "#171717"} />
           </TouchableOpacity>
         </View>
         <View style={[styles.logBox, isDark && styles.logBoxDark]}>
@@ -412,18 +412,18 @@ export default function StandaloneScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#f5f5f5" },
-  containerDark: { backgroundColor: "#0a0a0a" },
+  container: { flex: 1, backgroundColor: "#F0F0F0" },
+  containerDark: { backgroundColor: "#121212" },
   content: { padding: 16, gap: 16, paddingBottom: 40 },
-  errorBanner: { backgroundColor: "#ef4444", padding: 12, borderRadius: 10 },
+  errorBanner: { backgroundColor: "#CB321C", padding: 12, borderRadius: 10 },
   errorText: { color: "#fff", fontSize: 13 },
   card: { backgroundColor: "#fff", borderRadius: 12, padding: 16, borderWidth: 1, borderColor: "#e5e5e5", gap: 10 },
-  cardDark: { backgroundColor: "#141414", borderColor: "#262626" },
+  cardDark: { backgroundColor: "#141414", borderColor: "#282828" },
   cardHeader: { flexDirection: "row", alignItems: "center", gap: 8 },
-  cardTitle: { fontSize: 16, fontWeight: "600", color: "#0a0a0a", flex: 1 },
-  textDark: { color: "#ffffff" },
-  meta: { fontSize: 12, color: "#666666" },
-  metaDark: { color: "#999999" },
+  cardTitle: { fontSize: 16, fontWeight: "600", color: "#171717", flex: 1 },
+  textDark: { color: "#EDEDED" },
+  meta: { fontSize: 12, color: "#6F6F6F" },
+  metaDark: { color: "#A0A0A0" },
   label: { fontSize: 12, fontWeight: "600", color: "#444", marginTop: 4 },
   input: {
     borderWidth: 1,
@@ -432,28 +432,28 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     fontSize: 14,
-    color: "#0a0a0a",
-    backgroundColor: "#fafafa",
+    color: "#171717",
+    backgroundColor: "#F8F8F8",
   },
-  inputDark: { borderColor: "#333", backgroundColor: "#1f1f1f", color: "#fff" },
+  inputDark: { borderColor: "#333", backgroundColor: "#1C1C1C", color: "#EDEDED" },
   multiline: { minHeight: 68, textAlignVertical: "top" },
   switchRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 4 },
-  switchLabel: { fontSize: 14, color: "#0a0a0a", flex: 1 },
+  switchLabel: { fontSize: 14, color: "#171717", flex: 1 },
   buttonRow: { flexDirection: "row", gap: 10, marginTop: 4 },
   rowGap: { flexDirection: "row", gap: 10, alignItems: "center" },
   flex1: { flex: 1 },
   primaryBtn: { backgroundColor: "#2563eb", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: "center", flex: 1 },
-  dangerBtn: { backgroundColor: "#dc2626", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: "center" },
+  dangerBtn: { backgroundColor: "#CB321C", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: "center" },
   primaryBtnText: { color: "#fff", fontWeight: "600", fontSize: 14 },
   secondaryBtn: { borderWidth: 1, borderColor: "#d4d4d4", paddingVertical: 9, paddingHorizontal: 14, borderRadius: 8, alignItems: "center" },
-  secondaryBtnText: { color: "#0a0a0a", fontWeight: "600", fontSize: 13 },
+  secondaryBtnText: { color: "#171717", fontWeight: "600", fontSize: 13 },
   badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-  badgeGreen: { backgroundColor: "#16a34a" },
+  badgeGreen: { backgroundColor: "#089B00" },
   badgeGray: { backgroundColor: "#525252" },
   badgeText: { color: "#fff", fontSize: 10, fontWeight: "700" },
-  endpointChip: { backgroundColor: "#eff6ff", padding: 8, borderRadius: 8, borderWidth: 1, borderColor: "#bfdbfe" },
-  endpointChipDark: { backgroundColor: "#1e293b", borderColor: "#334155" },
+  endpointChip: { backgroundColor: "#E8EEFF", padding: 8, borderRadius: 8, borderWidth: 1, borderColor: "#E8EEFF" },
+  endpointChipDark: { backgroundColor: "#1C1C1C", borderColor: "#334155" },
   logBox: { backgroundColor: "#111827", borderRadius: 8, padding: 10, maxHeight: 200 },
   logBoxDark: { backgroundColor: "#000000" },
-  logText: { color: "#d1d5db", fontFamily: "monospace", fontSize: 11 },
+  logText: { color: "#E5E5E5", fontFamily: "monospace", fontSize: 11 },
 })

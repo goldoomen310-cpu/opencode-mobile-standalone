@@ -184,7 +184,7 @@ export function DirectoryBrowserSheet({
       keyboardBlurBehavior="restore"
       android_keyboardInputMode="adjustResize"
       backgroundStyle={isDark ? s.sheetDark : s.sheet}
-      handleIndicatorStyle={{ backgroundColor: isDark ? "#666666" : "#cccccc" }}
+      handleIndicatorStyle={{ backgroundColor: isDark ? "#707070" : "#C7C7C7" }}
       backdropComponent={(props) => (
         <BottomSheetBackdrop {...props} disappearsOnIndex={-1} appearsOnIndex={0} opacity={0.5} />
       )}
@@ -197,7 +197,7 @@ export function DirectoryBrowserSheet({
             <Ionicons
               name="arrow-up-circle-outline"
               size={22}
-              color={canGoUp ? (isDark ? "#8b5cf6" : "#6d28d9") : isDark ? "#3a3a3a" : "#dddddd"}
+              color={canGoUp ? (isDark ? "#8BA8FF" : "#1456F7") : isDark ? "#3a3a3a" : "#E5E5E5"}
             />
           </TouchableOpacity>
           <Text style={[s.path, isDark && s.dimDark]} numberOfLines={1} ellipsizeMode="head">
@@ -218,7 +218,7 @@ export function DirectoryBrowserSheet({
               <Ionicons
                 name={root.label === "Home" ? "home-outline" : "layers-outline"}
                 size={14}
-                color={browseDir === root.path ? "#ffffff" : isDark ? "#c4b5fd" : "#6d28d9"}
+                color={browseDir === root.path ? "#ffffff" : isDark ? "#C0D4FB" : "#1456F7"}
               />
               <Text
                 style={[
@@ -239,7 +239,7 @@ export function DirectoryBrowserSheet({
         <BottomSheetTextInput
           style={[s.input, isDark && s.inputDark]}
           placeholder={t("chat.directoryBrowserSheet.jumpPlaceholder")}
-          placeholderTextColor={isDark ? "#666666" : "#999999"}
+          placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
           value={jumpPath}
           onChangeText={setJumpPath}
           onSubmitEditing={goJump}
@@ -250,7 +250,7 @@ export function DirectoryBrowserSheet({
         />
         {jumpPath.trim() && (
           <TouchableOpacity style={[s.goBtn, isDark && s.goBtnDark]} onPress={goJump}>
-            <Ionicons name="arrow-forward" size={18} color={isDark ? "#0a0a0a" : "#ffffff"} />
+            <Ionicons name="arrow-forward" size={18} color={isDark ? "#121212" : "#ffffff"} />
           </TouchableOpacity>
         )}
       </View>
@@ -267,19 +267,19 @@ export function DirectoryBrowserSheet({
             <Ionicons
               name="folder-outline"
               size={20}
-              color={item.ignored ? (isDark ? "#555555" : "#bbbbbb") : isDark ? "#888888" : "#666666"}
+              color={item.ignored ? (isDark ? "#707070" : "#bbbbbb") : isDark ? "#A0A0A0" : "#6F6F6F"}
             />
             <Text style={[s.rowLabel, isDark && s.white, item.ignored && s.rowLabelDim]} numberOfLines={1}>
               {item.name}
             </Text>
-            <Ionicons name="chevron-forward" size={16} color={isDark ? "#555555" : "#cccccc"} />
+            <Ionicons name="chevron-forward" size={16} color={isDark ? "#707070" : "#C7C7C7"} />
           </TouchableOpacity>
         )}
         contentContainerStyle={s.list}
         ListHeaderComponent={
           loading ? (
             <View style={s.centerBox}>
-              <ActivityIndicator color={isDark ? "#ffffff" : "#0a0a0a"} />
+              <ActivityIndicator color={isDark ? "#EDEDED" : "#171717"} />
             </View>
           ) : error ? (
             <View style={s.centerBox}>
@@ -305,7 +305,7 @@ export function DirectoryBrowserSheet({
           disabled={!browseDir}
           testID="directory-select-button"
         >
-          <Ionicons name="checkmark-circle" size={18} color={isDark ? "#0a0a0a" : "#ffffff"} />
+          <Ionicons name="checkmark-circle" size={18} color={isDark ? "#121212" : "#ffffff"} />
           <Text style={[s.selectBtnText, isDark && s.selectBtnTextDark]} numberOfLines={1}>
             {t("chat.directoryBrowserSheet.useFolderButton", {
               folder: browseDir ? nameOf(browseDir) : t("chat.directoryBrowserSheet.thisFolderFallback"),
@@ -319,9 +319,9 @@ export function DirectoryBrowserSheet({
 
 const s = StyleSheet.create({
   sheet: { backgroundColor: "#ffffff" },
-  sheetDark: { backgroundColor: "#1a1a1a" },
+  sheetDark: { backgroundColor: "#1C1C1C" },
   header: { paddingHorizontal: 16, paddingBottom: 8, gap: 8 },
-  title: { fontSize: 18, fontWeight: "700", color: "#0a0a0a" },
+  title: { fontSize: 18, fontWeight: "700", color: "#171717" },
   white: { color: "#ffffff" },
   pathRow: {
     flexDirection: "row",
@@ -331,9 +331,9 @@ const s = StyleSheet.create({
   path: {
     flex: 1,
     fontSize: 12,
-    color: "#666666",
+    color: "#6F6F6F",
   },
-  dimDark: { color: "#888888" },
+  dimDark: { color: "#A0A0A0" },
   rootsRow: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -348,16 +348,16 @@ const s = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 14,
-    backgroundColor: "#e8e5f0",
+    backgroundColor: "#E8EEFF",
   },
-  rootChipDark: { backgroundColor: "#2a2040" },
-  rootChipActive: { backgroundColor: "#8b5cf6" },
+  rootChipDark: { backgroundColor: "#161C2E" },
+  rootChipActive: { backgroundColor: "#1456F7" },
   rootChipText: {
     fontSize: 12,
     fontWeight: "600",
-    color: "#6d28d9",
+    color: "#1456F7",
   },
-  rootChipTextDark: { color: "#c4b5fd" },
+  rootChipTextDark: { color: "#C0D4FB" },
   rootChipTextActive: { color: "#ffffff" },
   inputWrap: {
     flexDirection: "row",
@@ -371,23 +371,23 @@ const s = StyleSheet.create({
     height: 40,
     borderRadius: 10,
     paddingHorizontal: 12,
-    backgroundColor: "#f5f5f5",
-    color: "#0a0a0a",
+    backgroundColor: "#F0F0F0",
+    color: "#171717",
     fontSize: 14,
   },
   inputDark: {
-    backgroundColor: "#2a2a2a",
-    color: "#ffffff",
+    backgroundColor: "#1C1C1C",
+    color: "#EDEDED",
   },
   goBtn: {
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#171717",
     alignItems: "center",
     justifyContent: "center",
   },
-  goBtnDark: { backgroundColor: "#ffffff" },
+  goBtnDark: { backgroundColor: "#EDEDED" },
   list: {
     paddingHorizontal: 16,
     paddingBottom: 8,
@@ -399,30 +399,30 @@ const s = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 11,
     borderRadius: 10,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     marginBottom: 6,
   },
-  rowDark: { backgroundColor: "#2a2a2a" },
+  rowDark: { backgroundColor: "#1C1C1C" },
   rowLabel: {
     flex: 1,
     fontSize: 14,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
-  rowLabelDim: { color: "#999999" },
+  rowLabelDim: { color: "#8F8F8F" },
   centerBox: {
     paddingVertical: 24,
     alignItems: "center",
   },
   errorText: {
     fontSize: 13,
-    color: "#ef4444",
+    color: "#CB321C",
     textAlign: "center",
     paddingHorizontal: 16,
   },
   emptyText: {
     fontSize: 13,
-    color: "#999999",
+    color: "#8F8F8F",
     textAlign: "center",
     paddingVertical: 24,
   },
@@ -439,14 +439,14 @@ const s = StyleSheet.create({
     gap: 8,
     height: 46,
     borderRadius: 12,
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#171717",
   },
-  selectBtnDark: { backgroundColor: "#ffffff" },
+  selectBtnDark: { backgroundColor: "#EDEDED" },
   selectBtnDisabled: { opacity: 0.5 },
   selectBtnText: {
     fontSize: 15,
     fontWeight: "600",
     color: "#ffffff",
   },
-  selectBtnTextDark: { color: "#0a0a0a" },
+  selectBtnTextDark: { color: "#121212" },
 })

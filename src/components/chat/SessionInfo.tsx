@@ -94,7 +94,7 @@ export function SessionInfo({
       {/* Top row: tokens + context % + cost — matches TUI header */}
       <View style={s.row}>
         <View style={s.costRow}>
-          <Ionicons name="stats-chart-outline" size={14} color={isDark ? "#888888" : "#666666"} />
+          <Ionicons name="stats-chart-outline" size={14} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
           {hasTokens && (
             <Text style={[s.tokens, isDark && s.textDark]}>
               {stats.total.toLocaleString()}
@@ -107,7 +107,7 @@ export function SessionInfo({
           )}
         </View>
         <TouchableOpacity onPress={onClose} hitSlop={8}>
-          <Ionicons name="close" size={16} color={isDark ? "#666666" : "#999999"} />
+          <Ionicons name="close" size={16} color={isDark ? "#707070" : "#8F8F8F"} />
         </TouchableOpacity>
       </View>
 
@@ -127,13 +127,13 @@ export function SessionInfo({
       {/* Token breakdown pills */}
       {hasTokens && (
         <View style={s.breakdown}>
-          <TokenPill label={t("chat.sessionInfo.pills.in")} value={stats.input} color="#3b82f6" isDark={isDark} />
-          <TokenPill label={t("chat.sessionInfo.pills.out")} value={stats.output} color="#10b981" isDark={isDark} />
+          <TokenPill label={t("chat.sessionInfo.pills.in")} value={stats.input} color="#1456F7" isDark={isDark} />
+          <TokenPill label={t("chat.sessionInfo.pills.out")} value={stats.output} color="#089B00" isDark={isDark} />
           {stats.reasoning > 0 && (
-            <TokenPill label={t("chat.sessionInfo.pills.think")} value={stats.reasoning} color="#f59e0b" isDark={isDark} />
+            <TokenPill label={t("chat.sessionInfo.pills.think")} value={stats.reasoning} color="#C78B05" isDark={isDark} />
           )}
           {stats.cacheRead > 0 && (
-            <TokenPill label={t("chat.sessionInfo.pills.cacheRead")} value={stats.cacheRead} color="#8b5cf6" isDark={isDark} />
+            <TokenPill label={t("chat.sessionInfo.pills.cacheRead")} value={stats.cacheRead} color="#1456F7" isDark={isDark} />
           )}
           {stats.cacheWrite > 0 && (
             <TokenPill
@@ -178,9 +178,9 @@ export function SessionInfo({
         {hasMore && (
           <TouchableOpacity style={[s.action, isDark && s.actionDark]} onPress={onLoadAll} disabled={loadingAll}>
             {loadingAll ? (
-              <ActivityIndicator size="small" color={isDark ? "#888888" : "#666666"} />
+              <ActivityIndicator size="small" color={isDark ? "#A0A0A0" : "#6F6F6F"} />
             ) : (
-              <Ionicons name="download-outline" size={14} color={isDark ? "#888888" : "#666666"} />
+              <Ionicons name="download-outline" size={14} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
             )}
             <Text style={[s.actionText, isDark && s.dimDark]}>
               {loadingAll ? t("chat.sessionInfo.loading") : t("chat.sessionInfo.loadOlderMessages")}
@@ -189,7 +189,7 @@ export function SessionInfo({
         )}
         {messages.length > 0 && (
           <TouchableOpacity style={[s.action, isDark && s.actionDark]} onPress={onScrollToTop}>
-            <Ionicons name="arrow-up-outline" size={14} color={isDark ? "#888888" : "#666666"} />
+            <Ionicons name="arrow-up-outline" size={14} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
             <Text style={[s.actionText, isDark && s.dimDark]}>{t("chat.sessionInfo.jumpToBeginning")}</Text>
           </TouchableOpacity>
         )}
@@ -201,7 +201,7 @@ export function SessionInfo({
 function MetaItem({ icon, label, value, isDark }: { icon: string; label: string; value: string; isDark: boolean }) {
   return (
     <View style={s.metaItem}>
-      <Ionicons name={icon as any} size={12} color={isDark ? "#555555" : "#999999"} />
+      <Ionicons name={icon as any} size={12} color={isDark ? "#707070" : "#8F8F8F"} />
       <Text style={[s.metaLabel, isDark && s.dimDark]}>{label}</Text>
       <Text style={[s.metaValue, isDark && s.metaValueDark]}>{value}</Text>
     </View>
@@ -224,12 +224,12 @@ const s = StyleSheet.create({
     paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: "#e5e5e5",
-    backgroundColor: "#fafafa",
+    backgroundColor: "#F8F8F8",
     gap: 8,
   },
   containerDark: {
-    borderBottomColor: "#1a1a1a",
-    backgroundColor: "#111111",
+    borderBottomColor: "#1C1C1C",
+    backgroundColor: "#121212",
   },
   row: {
     flexDirection: "row",
@@ -244,7 +244,7 @@ const s = StyleSheet.create({
   tokens: {
     fontSize: 14,
     fontWeight: "700",
-    color: "#0a0a0a",
+    color: "#171717",
     fontVariant: ["tabular-nums"],
   },
   percent: {
@@ -253,7 +253,7 @@ const s = StyleSheet.create({
   },
   cost: {
     fontSize: 13,
-    color: "#999999",
+    color: "#8F8F8F",
     fontVariant: ["tabular-nums"],
   },
   bar: {
@@ -263,15 +263,15 @@ const s = StyleSheet.create({
     overflow: "hidden",
   },
   barDark: {
-    backgroundColor: "#2a2a2a",
+    backgroundColor: "#1C1C1C",
   },
   barFill: {
     height: "100%",
     borderRadius: 2,
   },
-  barOk: { backgroundColor: "#3b82f6" },
-  barMid: { backgroundColor: "#f59e0b" },
-  barWarn: { backgroundColor: "#ef4444" },
+  barOk: { backgroundColor: "#1456F7" },
+  barMid: { backgroundColor: "#C78B05" },
+  barWarn: { backgroundColor: "#CB321C" },
   breakdown: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -294,12 +294,12 @@ const s = StyleSheet.create({
   },
   pillLabel: {
     fontSize: 11,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   pillValue: {
     fontSize: 11,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
     fontVariant: ["tabular-nums"],
   },
   meta: {
@@ -314,15 +314,15 @@ const s = StyleSheet.create({
   },
   metaLabel: {
     fontSize: 11,
-    color: "#999999",
+    color: "#8F8F8F",
   },
   metaValue: {
     fontSize: 11,
     fontWeight: "600",
-    color: "#666666",
+    color: "#6F6F6F",
   },
   metaValueDark: {
-    color: "#aaaaaa",
+    color: "#A0A0A0",
   },
   actions: {
     flexDirection: "row",
@@ -340,14 +340,14 @@ const s = StyleSheet.create({
     paddingVertical: 6,
   },
   actionDark: {
-    backgroundColor: "#1a1a1a",
-    borderColor: "#2a2a2a",
+    backgroundColor: "#1C1C1C",
+    borderColor: "#1C1C1C",
   },
   actionText: {
     fontSize: 12,
-    color: "#666666",
+    color: "#6F6F6F",
     fontWeight: "500",
   },
   textDark: { color: "#e5e5e5" },
-  dimDark: { color: "#666666" },
+  dimDark: { color: "#707070" },
 })

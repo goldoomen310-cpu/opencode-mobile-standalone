@@ -203,7 +203,7 @@ test("bare URL in plain text yields a link node whose onPress opens the URL", as
     const { elements } = renderMarkdown(md)
     const links = findLinks(elements)
     assert.equal(links.length, 1, `${JSON.stringify(md)} must yield exactly one link node, got ${links.length}`)
-    assert.equal(flatStyle((links[0] as { props: ElementProps }).props.style).color, "#8b5cf6", "link keeps the purple link style")
+    assert.equal(flatStyle((links[0] as { props: ElementProps }).props.style).color, "#1456F7", "link keeps the interactive link style")
     assert.deepEqual(await pressAndGetOpened(links[0]), [expectedUrl], "pressing the link opens the URL")
   }
 
@@ -223,7 +223,7 @@ test("backticked URL (the #284 screenshot case) yields a link node whose onPress
   assert.equal(links.length, 1, "a backticked URL must yield exactly one link node")
   const props = (links[0] as { props: ElementProps }).props
   assert.equal(props.children, "https://safescript.cc", "the link shows the URL text")
-  assert.equal(flatStyle(props.style).color, "#8b5cf6", "a backticked URL renders with the link style")
+  assert.equal(flatStyle(props.style).color, "#1456F7", "a backticked URL renders with the link style")
   assert.equal(flatStyle(props.style).backgroundColor, undefined, "a backticked URL must not keep the code-box background")
   assert.deepEqual(await pressAndGetOpened(links[0]), ["https://safescript.cc"], "pressing the backticked URL opens it")
 })

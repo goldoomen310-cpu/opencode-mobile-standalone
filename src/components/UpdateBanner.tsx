@@ -49,7 +49,7 @@ export function UpdateBanner({ isDark }: { isDark: boolean }) {
 
   return (
     <View style={[styles.banner, isDark && styles.bannerDark]} testID="update-banner">
-      <Ionicons name="arrow-up-circle" size={20} color={isDark ? "#7dd3fc" : "#0369a1"} />
+      <Ionicons name="arrow-up-circle" size={20} color={isDark ? "#8BA8FF" : "#0369a1"} />
       <View style={styles.text}>
         <Text style={[styles.title, isDark && styles.titleDark]}>{t("update.available")}</Text>
         <Text style={[styles.body, isDark && styles.bodyDark]} numberOfLines={1}>
@@ -73,10 +73,10 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    backgroundColor: "#e0f2fe",
+    backgroundColor: "#E8EEFF",
   },
   bannerDark: {
-    backgroundColor: "#0c2b3d",
+    backgroundColor: "#161C2E",
   },
   text: {
     flex: 1,
@@ -102,6 +102,6 @@ const styles = StyleSheet.create({
     color: "#0369a1",
   },
   actionDark: {
-    color: "#7dd3fc",
+    color: "#8BA8FF",
   },
 })

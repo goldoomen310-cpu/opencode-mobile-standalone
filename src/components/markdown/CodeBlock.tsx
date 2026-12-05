@@ -52,13 +52,13 @@ export function CodeBlock({ code, language }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     borderRadius: 8,
     marginVertical: 8,
     overflow: "hidden",
   },
   containerDark: {
-    backgroundColor: "#1a1a1a",
+    backgroundColor: "#1C1C1C",
   },
   header: {
     flexDirection: "row",
@@ -69,24 +69,24 @@ const styles = StyleSheet.create({
     backgroundColor: "#e8e8e8",
   },
   headerDark: {
-    backgroundColor: "#2a2a2a",
+    backgroundColor: "#1C1C1C",
   },
   language: {
     fontSize: 11,
     fontWeight: "600",
-    color: "#666666",
+    color: "#6F6F6F",
     textTransform: "uppercase",
   },
   languageDark: {
-    color: "#888888",
+    color: "#A0A0A0",
   },
   copyBtn: {
     fontSize: 11,
-    color: "#8b5cf6",
+    color: "#1456F7",
     fontWeight: "600",
   },
   copyBtnDark: {
-    color: "#a78bfa",
+    color: "#8BA8FF",
   },
   codeBody: {
     padding: 12,

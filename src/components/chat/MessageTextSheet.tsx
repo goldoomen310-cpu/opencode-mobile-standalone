@@ -52,8 +52,8 @@ export function MessageTextSheet({ visible, text, onClose }: Props) {
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fafafa" },
-  containerDark: { backgroundColor: "#111111" },
+  container: { flex: 1, backgroundColor: "#F8F8F8" },
+  containerDark: { backgroundColor: "#121212" },
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -64,16 +64,16 @@ const s = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#e5e5e5",
   },
-  headerDark: { borderBottomColor: "#2a2a2a" },
-  title: { flex: 1, fontSize: 16, fontWeight: "600", color: "#0a0a0a" },
+  headerDark: { borderBottomColor: "#1C1C1C" },
+  title: { flex: 1, fontSize: 16, fontWeight: "600", color: "#171717" },
   textWhite: { color: "#ffffff" },
-  copyBtn: { paddingHorizontal: 10, paddingVertical: 6, backgroundColor: "#e8e5f0", borderRadius: 8 },
-  copyBtnDark: { backgroundColor: "#2a2040" },
-  copyText: { color: "#6d28d9", fontSize: 13, fontWeight: "600" },
-  copyTextDark: { color: "#c4b5fd" },
+  copyBtn: { paddingHorizontal: 10, paddingVertical: 6, backgroundColor: "#E8EEFF", borderRadius: 8 },
+  copyBtnDark: { backgroundColor: "#161C2E" },
+  copyText: { color: "#1456F7", fontSize: 13, fontWeight: "600" },
+  copyTextDark: { color: "#C0D4FB" },
   closeBtn: { paddingHorizontal: 10, paddingVertical: 6 },
-  closeText: { color: "#666666", fontSize: 13 },
-  closeTextDark: { color: "#888888" },
+  closeText: { color: "#6F6F6F", fontSize: 13 },
+  closeTextDark: { color: "#A0A0A0" },
   scroll: { padding: 16 },
-  body: { fontSize: 15, lineHeight: 23, color: "#0a0a0a" },
+  body: { fontSize: 15, lineHeight: 23, color: "#171717" },
 })

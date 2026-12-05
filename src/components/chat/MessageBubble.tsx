@@ -55,7 +55,7 @@ export const MessageBubble = memo(
           <Ionicons
             name={isUser ? "person" : "sparkles"}
             size={14}
-            color={isUser ? (isDark ? "#ffffff" : "#0a0a0a") : "#8b5cf6"}
+            color={isUser ? (isDark ? "#EDEDED" : "#171717") : isDark ? "#8BA8FF" : "#1456F7"}
           />
           <Text style={[s.role, isUser && s.roleUser, isDark && s.textWhite]}>{isUser ? "You" : "Assistant"}</Text>
           {message.model && <Text style={[s.modelTag, isDark && s.modelTagDark]}>{message.model.modelID}</Text>}
@@ -182,14 +182,14 @@ export const MessageBubble = memo(
 
 const s = StyleSheet.create({
   bubble: { marginBottom: 16, padding: 12, borderRadius: 12, maxWidth: "100%" },
-  user: { backgroundColor: "#f5f5f5", marginLeft: 32 },
-  userDark: { backgroundColor: "#1a1a1a" },
-  assistant: { backgroundColor: "#f0f0ff" },
-  assistantDark: { backgroundColor: "#1a1a2e" },
+  user: { backgroundColor: "#E8EEFF", marginLeft: 32 },
+  userDark: { backgroundColor: "#161C2E" },
+  assistant: { backgroundColor: "#F8F8F8" },
+  assistantDark: { backgroundColor: "#121212" },
 
   header: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 8 },
-  role: { fontSize: 13, fontWeight: "600", color: "#666666" },
-  roleUser: { color: "#0a0a0a" },
+  role: { fontSize: 13, fontWeight: "600", color: "#6F6F6F" },
+  roleUser: { color: "#171717" },
   textWhite: { color: "#ffffff" },
 
   actions: {
@@ -209,39 +209,39 @@ const s = StyleSheet.create({
     borderColor: "#d4d4d4",
     flexShrink: 0,
   },
-  selectChipDark: { borderColor: "#404040" },
+  selectChipDark: { borderColor: "#505050" },
   selectChipText: { fontSize: 11, color: "#525252" },
   selectChipTextDark: { color: "#d4d4d4" },
 
   modelTag: {
     fontSize: 11,
-    color: "#999999",
+    color: "#8F8F8F",
     backgroundColor: "#e5e5e5",
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
     overflow: "hidden",
   },
-  modelTagDark: { backgroundColor: "#2a2a2a", color: "#888888" },
+  modelTagDark: { backgroundColor: "#1C1C1C", color: "#A0A0A0" },
 
-  messageText: { fontSize: 15, lineHeight: 22, color: "#0a0a0a" },
+  messageText: { fontSize: 15, lineHeight: 22, color: "#171717" },
   markdownWrap: { marginHorizontal: -4 },
 
-  tokens: { fontSize: 11, color: "#999999", marginTop: 8 },
-  tokensDark: { color: "#666666" },
+  tokens: { fontSize: 11, color: "#8F8F8F", marginTop: 8 },
+  tokensDark: { color: "#707070" },
 
   // Run-level error block inside an assistant bubble
   errorBlock: {
     marginTop: 8,
     padding: 10,
     borderRadius: 8,
-    backgroundColor: "#fef2f2",
+    backgroundColor: "#FCECEC",
     borderWidth: 1,
-    borderColor: "#fecaca",
+    borderColor: "#FCECEC",
   },
-  errorBlockDark: { backgroundColor: "#3b1212", borderColor: "#7f1d1d" },
-  errorBlockText: { color: "#b91c1c", fontSize: 13 },
-  errorBlockTextDark: { color: "#fca5a5" },
+  errorBlockDark: { backgroundColor: "#2A1414", borderColor: "#2A1414" },
+  errorBlockText: { color: "#CB321C", fontSize: 13 },
+  errorBlockTextDark: { color: "#E85A5A" },
 
   // Images
   imageScroll: { marginBottom: 8 },
@@ -253,6 +253,6 @@ const s = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: "#e5e5e5",
   },
-  imageLabel: { fontSize: 10, color: "#666666", marginTop: 2, maxWidth: 200 },
-  imageLabelDark: { color: "#888888" },
+  imageLabel: { fontSize: 10, color: "#6F6F6F", marginTop: 2, maxWidth: 200 },
+  imageLabelDark: { color: "#A0A0A0" },
 })

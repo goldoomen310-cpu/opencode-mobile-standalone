@@ -58,26 +58,26 @@ const s = StyleSheet.create({
     backgroundColor: "#f8f8f8",
     marginTop: 6,
   },
-  containerDark: { backgroundColor: "#1a1a1a" },
+  containerDark: { backgroundColor: "#1C1C1C" },
 
   line: {
     flexDirection: "row",
     paddingHorizontal: 8,
     paddingVertical: 1,
   },
-  add: { backgroundColor: "#dcfce7" },
-  addDark: { backgroundColor: "#052e16" },
-  remove: { backgroundColor: "#fee2e2" },
-  removeDark: { backgroundColor: "#2a0a0a" },
+  add: { backgroundColor: "#E3F5EA" },
+  addDark: { backgroundColor: "#12261A" },
+  remove: { backgroundColor: "#FCECEC" },
+  removeDark: { backgroundColor: "#2A1414" },
 
   prefix: {
     width: 16,
     fontSize: 12,
     fontFamily: mono,
-    color: "#999999",
+    color: "#8F8F8F",
     lineHeight: 20,
   },
-  prefixDark: { color: "#666666" },
+  prefixDark: { color: "#707070" },
 
   text: {
     // flex:1 is what makes the fold happen inside the row instead of pushing the
@@ -85,10 +85,10 @@ const s = StyleSheet.create({
     flex: 1,
     fontSize: 12,
     fontFamily: mono,
-    color: "#0a0a0a",
+    color: "#171717",
     lineHeight: 20,
   },
   textDark: { color: "#e5e5e5" },
-  addText: { color: "#16a34a" },
-  removeText: { color: "#dc2626" },
+  addText: { color: "#089B00" },
+  removeText: { color: "#CB321C" },
 })

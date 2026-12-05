@@ -31,7 +31,7 @@ export function TelemetryConsentModal({ visible, onAllow, onDecline }: Props) {
         <View style={[styles.card, isDark && styles.cardDark]} testID="telemetry-consent-card">
           {/* Icon */}
           <View style={[styles.iconWrap, isDark && styles.iconWrapDark]}>
-            <Ionicons name="bug-outline" size={40} color="#3b82f6" />
+            <Ionicons name="bug-outline" size={40} color="#1456F7" />
           </View>
 
           {/* Title */}
@@ -119,7 +119,7 @@ function BulletRow({
       <Ionicons
         name={icon}
         size={18}
-        color={positive ? "#22c55e" : "#ef4444"}
+        color={positive ? "#089B00" : "#CB321C"}
         style={styles.bulletIcon}
       />
       <Text style={[styles.bulletText, isDark && styles.bodyDark]}>{text}</Text>
@@ -141,32 +141,32 @@ const styles = StyleSheet.create({
     padding: 28,
     width: "100%",
     maxWidth: 440,
-    shadowColor: "#000",
+    shadowColor: "#171717",
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.24,
     shadowRadius: 16,
     elevation: 10,
   },
   cardDark: {
-    backgroundColor: "#1a1a1a",
+    backgroundColor: "#1C1C1C",
   },
   iconWrap: {
     width: 72,
     height: 72,
     borderRadius: 18,
-    backgroundColor: "#eff6ff",
+    backgroundColor: "#E8EEFF",
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
     marginBottom: 16,
   },
   iconWrapDark: {
-    backgroundColor: "#1e293b",
+    backgroundColor: "#1C1C1C",
   },
   title: {
     fontSize: 22,
     fontWeight: "700",
-    color: "#0a0a0a",
+    color: "#171717",
     textAlign: "center",
     marginBottom: 12,
   },
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   privacyLink: {
-    color: "#3b82f6",
+    color: "#1456F7",
     fontSize: 14,
     textAlign: "center",
     marginBottom: 24,
@@ -222,10 +222,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   btnDecline: {
-    backgroundColor: "#f1f5f9",
+    backgroundColor: "#F0F0F0",
   },
   btnDeclineDark: {
-    backgroundColor: "#2a2a2a",
+    backgroundColor: "#1C1C1C",
   },
   btnDeclineText: {
     color: "#374151",
@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
     color: "#94a3b8",
   },
   btnAllow: {
-    backgroundColor: "#3b82f6",
+    backgroundColor: "#1456F7",
   },
   btnAllowText: {
     color: "#ffffff",

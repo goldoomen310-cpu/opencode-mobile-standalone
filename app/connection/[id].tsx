@@ -210,7 +210,7 @@ export default function EditConnectionScreen() {
             <Ionicons
               name={opt.icon}
               size={20}
-              color={type === opt.type ? (isDark ? "#0a0a0a" : "#ffffff") : isDark ? "#888888" : "#666666"}
+              color={type === opt.type ? (isDark ? "#121212" : "#ffffff") : isDark ? "#A0A0A0" : "#6F6F6F"}
             />
             <Text
               style={[
@@ -231,7 +231,7 @@ export default function EditConnectionScreen() {
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
         placeholder={t("connection.shared.namePlaceholder")}
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={name}
         onChangeText={setName}
       />
@@ -241,7 +241,7 @@ export default function EditConnectionScreen() {
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
         placeholder="http://192.168.1.100:4096"
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={url}
         onChangeText={setUrl}
         autoCapitalize="none"
@@ -254,7 +254,7 @@ export default function EditConnectionScreen() {
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
         placeholder="/path/to/project"
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={directory}
         onChangeText={setDirectory}
         autoCapitalize="none"
@@ -269,7 +269,7 @@ export default function EditConnectionScreen() {
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
         placeholder="admin"
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={username}
         onChangeText={setUsername}
         autoCapitalize="none"
@@ -280,7 +280,7 @@ export default function EditConnectionScreen() {
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
         placeholder="••••••••"
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={password}
         onChangeText={setPassword}
         secureTextEntry
@@ -294,10 +294,10 @@ export default function EditConnectionScreen() {
           disabled={isTesting}
         >
           {isTesting ? (
-            <ActivityIndicator size="small" color={isDark ? "#ffffff" : "#0a0a0a"} />
+            <ActivityIndicator size="small" color={isDark ? "#EDEDED" : "#171717"} />
           ) : (
             <>
-              <Ionicons name="pulse" size={20} color={isDark ? "#ffffff" : "#0a0a0a"} />
+              <Ionicons name="pulse" size={20} color={isDark ? "#EDEDED" : "#171717"} />
               <Text style={[styles.testButtonText, isDark && styles.textDark]}>{t("connection.edit.testButton")}</Text>
             </>
           )}
@@ -309,7 +309,7 @@ export default function EditConnectionScreen() {
           disabled={isSaving}
         >
           {isSaving ? (
-            <ActivityIndicator size="small" color={isDark ? "#0a0a0a" : "#ffffff"} />
+            <ActivityIndicator size="small" color={isDark ? "#121212" : "#ffffff"} />
           ) : (
             <Text style={[styles.saveButtonText, isDark && styles.saveButtonTextDark]}>
               {t("connection.edit.saveButton")}
@@ -318,7 +318,7 @@ export default function EditConnectionScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
-          <Ionicons name="trash-outline" size={20} color="#ef4444" />
+          <Ionicons name="trash-outline" size={20} color="#CB321C" />
           <Text style={styles.deleteButtonText}>{t("connection.edit.deleteButton")}</Text>
         </TouchableOpacity>
       </View>
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffffff",
   },
   containerDark: {
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#121212",
   },
   center: {
     justifyContent: "center",
@@ -345,17 +345,17 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   label: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
     marginTop: 16,
     marginBottom: 8,
   },
   labelDark: {
-    color: "#ffffff",
+    color: "#EDEDED",
   },
   typeContainer: {
     flexDirection: "row",
@@ -368,56 +368,56 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 12,
     borderRadius: 8,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     gap: 6,
   },
   typeOptionDark: {
-    backgroundColor: "#1a1a1a",
+    backgroundColor: "#1C1C1C",
   },
   typeOptionSelected: {
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#171717",
   },
   typeOptionSelectedDark: {
-    backgroundColor: "#ffffff",
+    backgroundColor: "#EDEDED",
   },
   typeLabel: {
     fontSize: 13,
     fontWeight: "500",
-    color: "#666666",
+    color: "#6F6F6F",
   },
   textDark: {
-    color: "#ffffff",
+    color: "#EDEDED",
   },
   typeLabelSelected: {
     color: "#ffffff",
   },
   typeLabelSelectedDark: {
-    color: "#0a0a0a",
+    color: "#121212",
   },
   input: {
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
-    color: "#0a0a0a",
+    color: "#171717",
   },
   inputDark: {
-    backgroundColor: "#1a1a1a",
-    color: "#ffffff",
+    backgroundColor: "#1C1C1C",
+    color: "#EDEDED",
   },
   hint: {
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
     marginTop: 6,
   },
   hintDark: {
-    color: "#888888",
+    color: "#A0A0A0",
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
     marginTop: 32,
     marginBottom: 8,
   },
@@ -436,22 +436,22 @@ const styles = StyleSheet.create({
     borderColor: "#e5e5e5",
   },
   testButtonDark: {
-    borderColor: "#333333",
+    borderColor: "#282828",
   },
   testButtonText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   saveButton: {
     alignItems: "center",
     justifyContent: "center",
     padding: 16,
     borderRadius: 12,
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#171717",
   },
   saveButtonDark: {
-    backgroundColor: "#ffffff",
+    backgroundColor: "#EDEDED",
   },
   saveButtonText: {
     fontSize: 16,
@@ -459,7 +459,7 @@ const styles = StyleSheet.create({
     color: "#ffffff",
   },
   saveButtonTextDark: {
-    color: "#0a0a0a",
+    color: "#121212",
   },
   deleteButton: {
     flexDirection: "row",
@@ -468,11 +468,11 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 16,
     borderRadius: 12,
-    backgroundColor: "#fef2f2",
+    backgroundColor: "#FCECEC",
   },
   deleteButtonText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#ef4444",
+    color: "#CB321C",
   },
 })

@@ -334,7 +334,7 @@ export default function AddConnectionScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.quickHeader}>
-          <Ionicons name="wifi" size={48} color={isDark ? "#ffffff" : "#0a0a0a"} />
+          <Ionicons name="wifi" size={48} color={isDark ? "#EDEDED" : "#171717"} />
           <Text style={[styles.quickTitle, isDark && styles.textDark]}>{t("connection.add.quick.title")}</Text>
           <Text style={[styles.quickSubtitle, isDark && styles.hintDark]}>{t("connection.add.quick.subtitle")}</Text>
         </View>
@@ -345,7 +345,7 @@ export default function AddConnectionScreen() {
           <TextInput
             style={[styles.input, styles.ipInput, isDark && styles.inputDark]}
             placeholder="192.168.1.100"
-            placeholderTextColor={isDark ? "#666666" : "#999999"}
+            placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
             value={ip}
             onChangeText={setIp}
             autoCapitalize="none"
@@ -357,7 +357,7 @@ export default function AddConnectionScreen() {
           <TextInput
             style={[styles.input, styles.portInput, isDark && styles.inputDark]}
             placeholder="4096"
-            placeholderTextColor={isDark ? "#666666" : "#999999"}
+            placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
             value={port}
             onChangeText={setPort}
             keyboardType="number-pad"
@@ -370,7 +370,7 @@ export default function AddConnectionScreen() {
         <TextInput
           style={[styles.input, isDark && styles.inputDark]}
           placeholder={t("connection.add.quick.namePlaceholder")}
-          placeholderTextColor={isDark ? "#666666" : "#999999"}
+          placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
           value={name}
           onChangeText={setName}
         />
@@ -380,7 +380,7 @@ export default function AddConnectionScreen() {
         <TextInput
           style={[styles.input, isDark && styles.inputDark]}
           placeholder={t("connection.add.quick.passwordPlaceholder")}
-          placeholderTextColor={isDark ? "#666666" : "#999999"}
+          placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
           value={password}
           onChangeText={setPassword}
           secureTextEntry
@@ -404,10 +404,10 @@ export default function AddConnectionScreen() {
           testID="connect-submit-button"
         >
           {isConnecting ? (
-            <ActivityIndicator size="small" color={isDark ? "#0a0a0a" : "#ffffff"} />
+            <ActivityIndicator size="small" color={isDark ? "#121212" : "#ffffff"} />
           ) : (
             <>
-              <Ionicons name="flash" size={20} color={isDark ? "#0a0a0a" : "#ffffff"} />
+              <Ionicons name="flash" size={20} color={isDark ? "#121212" : "#ffffff"} />
               <Text style={[styles.connectButtonText, isDark && styles.connectButtonTextDark]}>
                 {t("connection.add.quick.connectButton")}
               </Text>
@@ -447,7 +447,7 @@ export default function AddConnectionScreen() {
         {/* OpenCode Connect — Coming Soon */}
         <View style={[styles.connectCard, isDark && styles.connectCardDark]}>
           <View style={styles.connectCardHeader}>
-            <Ionicons name="cloud-done-outline" size={28} color="#6366f1" />
+            <Ionicons name="cloud-done-outline" size={28} color="#1456F7" />
             <View style={styles.connectCardTitles}>
               <Text style={[styles.connectCardTitle, isDark && styles.textDark]}>
                 {t("connection.add.quick.connectCardTitle")}
@@ -462,7 +462,7 @@ export default function AddConnectionScreen() {
           </Text>
           {waitlistState === "joined" ? (
             <View style={styles.waitlistSuccess} testID="waitlist-success">
-              <Ionicons name="checkmark-circle" size={20} color="#22c55e" />
+              <Ionicons name="checkmark-circle" size={20} color="#089B00" />
               <Text style={[styles.waitlistSuccessText, isDark && styles.textDark]}>
                 {t("connection.add.waitlist.successText")}
               </Text>
@@ -470,7 +470,7 @@ export default function AddConnectionScreen() {
           ) : waitlistState === "queued" ? (
             <View testID="waitlist-queued">
               <View style={styles.waitlistSuccess}>
-                <Ionicons name="time-outline" size={20} color="#f59e0b" />
+                <Ionicons name="time-outline" size={20} color="#C78B05" />
                 <Text style={[styles.waitlistSuccessText, isDark && styles.textDark]}>
                   {t("connection.add.waitlist.queuedText")}
                 </Text>
@@ -493,7 +493,7 @@ export default function AddConnectionScreen() {
               <TextInput
                 style={[styles.input, isDark && styles.inputDark, { marginTop: 12 }]}
                 placeholder="your@email.com"
-                placeholderTextColor={isDark ? "#666666" : "#999999"}
+                placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
                 value={waitlistEmail}
                 onChangeText={setWaitlistEmail}
                 autoCapitalize="none"
@@ -526,7 +526,7 @@ export default function AddConnectionScreen() {
           <Text style={[styles.advancedLinkText, isDark && styles.hintDark]}>
             {t("connection.add.quick.advancedLink")}
           </Text>
-          <Ionicons name="chevron-forward" size={16} color={isDark ? "#888888" : "#666666"} />
+          <Ionicons name="chevron-forward" size={16} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
         </TouchableOpacity>
       </ScrollView>
       </KeyboardAvoidingView>
@@ -546,7 +546,7 @@ export default function AddConnectionScreen() {
       keyboardShouldPersistTaps="handled"
     >
       <TouchableOpacity style={styles.backToQuick} onPress={() => setMode("quick")}>
-        <Ionicons name="chevron-back" size={16} color={isDark ? "#888888" : "#666666"} />
+        <Ionicons name="chevron-back" size={16} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
         <Text style={[styles.backToQuickText, isDark && styles.hintDark]}>{t("connection.add.advanced.backToQuick")}</Text>
       </TouchableOpacity>
 
@@ -571,7 +571,7 @@ export default function AddConnectionScreen() {
             <Ionicons
               name={opt.icon}
               size={20}
-              color={type === opt.type ? (isDark ? "#0a0a0a" : "#ffffff") : isDark ? "#888888" : "#666666"}
+              color={type === opt.type ? (isDark ? "#121212" : "#ffffff") : isDark ? "#A0A0A0" : "#6F6F6F"}
             />
             <Text
               style={[
@@ -592,7 +592,7 @@ export default function AddConnectionScreen() {
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
         placeholder={t("connection.shared.namePlaceholder")}
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={name}
         onChangeText={setName}
       />
@@ -608,7 +608,7 @@ export default function AddConnectionScreen() {
               ? "https://your-tunnel.trycloudflare.com"
               : "https://api.opencode.ai"
         }
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={url}
         onChangeText={setUrl}
         autoCapitalize="none"
@@ -630,7 +630,7 @@ export default function AddConnectionScreen() {
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
         placeholder="/path/to/project"
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={directory}
         onChangeText={setDirectory}
         autoCapitalize="none"
@@ -645,7 +645,7 @@ export default function AddConnectionScreen() {
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
         placeholder="admin"
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={username}
         onChangeText={setUsername}
         autoCapitalize="none"
@@ -656,7 +656,7 @@ export default function AddConnectionScreen() {
       <TextInput
         style={[styles.input, isDark && styles.inputDark]}
         placeholder="password"
-        placeholderTextColor={isDark ? "#666666" : "#999999"}
+        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
         value={password}
         onChangeText={setPassword}
         secureTextEntry
@@ -669,7 +669,7 @@ export default function AddConnectionScreen() {
         disabled={isConnecting}
       >
         {isConnecting ? (
-          <ActivityIndicator size="small" color={isDark ? "#0a0a0a" : "#ffffff"} />
+          <ActivityIndicator size="small" color={isDark ? "#121212" : "#ffffff"} />
         ) : (
           <Text style={[styles.connectButtonText, isDark && styles.connectButtonTextDark]}>
             {t("connection.add.advanced.saveButton")}
@@ -687,7 +687,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffffff",
   },
   containerDark: {
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#121212",
   },
   content: {
     padding: 16,
@@ -701,12 +701,12 @@ const styles = StyleSheet.create({
   quickTitle: {
     fontSize: 24,
     fontWeight: "700",
-    color: "#0a0a0a",
+    color: "#171717",
     marginTop: 16,
   },
   quickSubtitle: {
     fontSize: 15,
-    color: "#666666",
+    color: "#6F6F6F",
     marginTop: 8,
     textAlign: "center",
   },
@@ -721,7 +721,7 @@ const styles = StyleSheet.create({
   ipColon: {
     fontSize: 20,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   portInput: {
     width: 80,
@@ -733,11 +733,11 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 16,
     borderRadius: 12,
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#171717",
     marginTop: 24,
   },
   connectButtonDark: {
-    backgroundColor: "#ffffff",
+    backgroundColor: "#EDEDED",
   },
   connectButtonText: {
     fontSize: 18,
@@ -745,26 +745,26 @@ const styles = StyleSheet.create({
     color: "#ffffff",
   },
   connectButtonTextDark: {
-    color: "#0a0a0a",
+    color: "#121212",
   },
   helpBox: {
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     borderRadius: 12,
     padding: 16,
     marginTop: 24,
   },
   helpBoxDark: {
-    backgroundColor: "#1a1a1a",
+    backgroundColor: "#1C1C1C",
   },
   helpTitle: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
     marginBottom: 8,
   },
   helpText: {
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
     lineHeight: 20,
   },
   code: {
@@ -775,13 +775,13 @@ const styles = StyleSheet.create({
   },
   usernameHint: {
     fontSize: 12,
-    color: "#666666",
+    color: "#6F6F6F",
     marginTop: 6,
     marginBottom: 4,
     lineHeight: 18,
   },
   usernameHintLink: {
-    color: "#6366f1",
+    color: "#1456F7",
     fontWeight: "600",
   },
   advancedLink: {
@@ -794,7 +794,7 @@ const styles = StyleSheet.create({
   },
   advancedLinkText: {
     fontSize: 14,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   backToQuick: {
     flexDirection: "row",
@@ -804,18 +804,18 @@ const styles = StyleSheet.create({
   },
   backToQuickText: {
     fontSize: 14,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   // Original styles
   label: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
     marginTop: 16,
     marginBottom: 8,
   },
   labelDark: {
-    color: "#ffffff",
+    color: "#EDEDED",
   },
   typeContainer: {
     flexDirection: "row",
@@ -828,56 +828,56 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 12,
     borderRadius: 8,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     gap: 6,
   },
   typeOptionDark: {
-    backgroundColor: "#1a1a1a",
+    backgroundColor: "#1C1C1C",
   },
   typeOptionSelected: {
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#171717",
   },
   typeOptionSelectedDark: {
-    backgroundColor: "#ffffff",
+    backgroundColor: "#EDEDED",
   },
   typeLabel: {
     fontSize: 13,
     fontWeight: "500",
-    color: "#666666",
+    color: "#6F6F6F",
   },
   textDark: {
-    color: "#ffffff",
+    color: "#EDEDED",
   },
   typeLabelSelected: {
     color: "#ffffff",
   },
   typeLabelSelectedDark: {
-    color: "#0a0a0a",
+    color: "#121212",
   },
   hint: {
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
     marginTop: 8,
   },
   hintDark: {
-    color: "#888888",
+    color: "#A0A0A0",
   },
   input: {
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
-    color: "#0a0a0a",
+    color: "#171717",
   },
   inputDark: {
-    backgroundColor: "#1a1a1a",
-    color: "#ffffff",
+    backgroundColor: "#1C1C1C",
+    color: "#EDEDED",
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
     marginTop: 32,
     marginBottom: 8,
   },
@@ -887,11 +887,11 @@ const styles = StyleSheet.create({
     padding: 16,
     marginTop: 24,
     borderWidth: 1,
-    borderColor: "#c7d2fe",
+    borderColor: "#E8EEFF",
   },
   connectCardDark: {
-    backgroundColor: "#1e1b4b",
-    borderColor: "#3730a3",
+    backgroundColor: "#161C2E",
+    borderColor: "#161C2E",
   },
   connectCardHeader: {
     flexDirection: "row",
@@ -908,10 +908,10 @@ const styles = StyleSheet.create({
   connectCardTitle: {
     fontSize: 16,
     fontWeight: "700",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   connectCardBadge: {
-    backgroundColor: "#6366f1",
+    backgroundColor: "#1456F7",
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 4,
@@ -923,7 +923,7 @@ const styles = StyleSheet.create({
   },
   connectCardDesc: {
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
     lineHeight: 20,
   },
   waitlistButton: {
@@ -933,7 +933,7 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 12,
     borderRadius: 8,
-    backgroundColor: "#6366f1",
+    backgroundColor: "#1456F7",
     marginTop: 12,
   },
   waitlistButtonText: {
@@ -950,7 +950,7 @@ const styles = StyleSheet.create({
   waitlistSuccessText: {
     flex: 1,
     fontSize: 13,
-    color: "#0a0a0a",
+    color: "#171717",
     lineHeight: 20,
   },
   waitlistEscapeHatch: {
@@ -960,6 +960,6 @@ const styles = StyleSheet.create({
   waitlistEscapeHatchText: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#6366f1",
+    color: "#1456F7",
   },
 })

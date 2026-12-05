@@ -1005,7 +1005,7 @@ export default function SessionScreen() {
     () =>
       loadingMore ? (
         <View style={s.loadingMore}>
-          <ActivityIndicator size="small" color={isDark ? "#888888" : "#666666"} />
+          <ActivityIndicator size="small" color={isDark ? "#A0A0A0" : "#6F6F6F"} />
           <Text style={[s.loadingMoreText, isDark && s.metaDark]}>{t("session.loadingOlder")}</Text>
         </View>
       ) : null,
@@ -1104,7 +1104,7 @@ export default function SessionScreen() {
 
   // Current agent display
   const currentAgent = agents.find((a) => a.name === agent)
-  const agentColor = currentAgent?.color || "#8b5cf6"
+  const agentColor = currentAgent?.color || "#1456F7"
   const modelLabel = model?.modelID ? model.modelID.split("/").pop() || model.modelID : "default"
 
   // Variants for current model (for reasoning effort picker)
@@ -1224,7 +1224,7 @@ export default function SessionScreen() {
             accessibilityElementsHidden={!deps.shortDir}
             importantForAccessibility={deps.shortDir ? "auto" : "no-hide-descendants"}
           >
-            <Ionicons name="folder-outline" size={14} color={deps.isDark ? "#888888" : "#666666"} />
+            <Ionicons name="folder-outline" size={14} color={deps.isDark ? "#A0A0A0" : "#6F6F6F"} />
             <Text style={[s.dirText, deps.isDark && s.dirTextDark]}>{deps.shortDir ?? " "}</Text>
           </View>
           <Text
@@ -1239,7 +1239,7 @@ export default function SessionScreen() {
             <Ionicons
               name={deps.showInfo ? "stats-chart" : "stats-chart-outline"}
               size={20}
-              color={deps.showInfo ? "#3b82f6" : deps.isDark ? "#888888" : "#666666"}
+              color={deps.showInfo ? "#3b82f6" : deps.isDark ? "#A0A0A0" : "#6F6F6F"}
             />
           </TouchableOpacity>
         </View>
@@ -1466,7 +1466,7 @@ export default function SessionScreen() {
 
         {isLoading ? (
           <View style={s.loading}>
-            <ActivityIndicator size="large" color={isDark ? "#ffffff" : "#0a0a0a"} />
+            <ActivityIndicator size="large" color={isDark ? "#EDEDED" : "#171717"} />
           </View>
         ) : (
           <View style={s.listWrap}>
@@ -1496,7 +1496,7 @@ export default function SessionScreen() {
                 inverted transform mirroring its text/icon (see #ui-mirror). */}
             {messageData.length === 0 && (
               <View style={s.emptyOverlay} pointerEvents="none">
-                <Ionicons name="chatbubble-outline" size={48} color={isDark ? "#444444" : "#cccccc"} />
+                <Ionicons name="chatbubble-outline" size={48} color={isDark ? "#505050" : "#C7C7C7"} />
                 <Text style={[s.emptyText, isDark && s.metaDark]}>{t("session.empty.title")}</Text>
                 <Text style={[s.emptyHint, isDark && s.metaDark]}>{t("session.empty.hint")}</Text>
               </View>
@@ -1522,10 +1522,10 @@ export default function SessionScreen() {
               testID="nav-previous"
             >
               {prevLoading ? (
-                <ActivityIndicator size="small" color={isDark ? "#888888" : "#666666"} />
+                <ActivityIndicator size="small" color={isDark ? "#A0A0A0" : "#6F6F6F"} />
               ) : (
                 <>
-                  <Ionicons name="chevron-up" size={18} color={isDark ? "#ffffff" : "#0a0a0a"} />
+                  <Ionicons name="chevron-up" size={18} color={isDark ? "#EDEDED" : "#171717"} />
                   {!compactNav && (
                     <Text style={[s.navPillText, isDark && s.navPillTextDark]}>{t("session.nav.previous")}</Text>
                   )}
@@ -1552,7 +1552,7 @@ export default function SessionScreen() {
               {!compactNav && (
                 <Text style={[s.navPillText, isDark && s.navPillTextDark]}>{t("session.nav.next")}</Text>
               )}
-              <Ionicons name="chevron-down" size={18} color={isDark ? "#ffffff" : "#0a0a0a"} />
+              <Ionicons name="chevron-down" size={18} color={isDark ? "#EDEDED" : "#171717"} />
             </TouchableOpacity>
             <TouchableOpacity
               style={[s.navPill, s.navLatest, isDark && s.navLatestDark]}
@@ -1566,9 +1566,9 @@ export default function SessionScreen() {
                   name="chevron-down"
                   size={14}
                   style={{ marginBottom: -7 }}
-                  color={isDark ? "#0a0a0a" : "#ffffff"}
+                  color={isDark ? "#121212" : "#ffffff"}
                 />
-                <Ionicons name="chevron-down" size={14} color={isDark ? "#0a0a0a" : "#ffffff"} />
+                <Ionicons name="chevron-down" size={14} color={isDark ? "#121212" : "#ffffff"} />
               </View>
               <Text style={[s.navPillText, s.navLatestText, isDark && s.navLatestTextDark]}>
                 {t("session.nav.latest")}
@@ -1615,7 +1615,7 @@ export default function SessionScreen() {
           >
             <View style={[s.agentDot, { backgroundColor: agentColor }]} />
             <Text style={[s.agentLabel, isDark && s.textWhite]}>{agent || "build"}</Text>
-            <Ionicons name="swap-horizontal-outline" size={12} color={isDark ? "#888888" : "#666666"} />
+            <Ionicons name="swap-horizontal-outline" size={12} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -1623,7 +1623,7 @@ export default function SessionScreen() {
             onPress={() => modelSheetRef.current?.expand()}
             testID="model-chip"
           >
-            <Ionicons name="hardware-chip-outline" size={14} color={isDark ? "#888888" : "#666666"} />
+            <Ionicons name="hardware-chip-outline" size={14} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
             <Text style={[s.modelLabel, isDark && s.metaDark]} numberOfLines={1}>
               {modelLabel}
             </Text>
@@ -1635,7 +1635,7 @@ export default function SessionScreen() {
               onPress={() => variantSheetRef.current?.expand()}
               testID="variant-chip"
             >
-              <Ionicons name="flash-outline" size={14} color={variant ? "#8b5cf6" : isDark ? "#888888" : "#666666"} />
+              <Ionicons name="flash-outline" size={14} color={variant ? (isDark ? "#8BA8FF" : "#1456F7") : isDark ? "#A0A0A0" : "#6F6F6F"} />
               <Text style={[s.variantLabel, isDark && s.metaDark, variant && s.variantLabelActive]} numberOfLines={1}>
                 {variant ? variant.charAt(0).toUpperCase() + variant.slice(1) : t("session.toolbar.auto")}
               </Text>
@@ -1653,12 +1653,12 @@ export default function SessionScreen() {
           <View style={s.inputRow}>
             {/* Attach button */}
             <TouchableOpacity style={s.attachBtn} onPress={pickFromLibrary} onLongPress={pickFromCamera}>
-              <Ionicons name="add-circle-outline" size={26} color={isDark ? "#888888" : "#666666"} />
+              <Ionicons name="add-circle-outline" size={26} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
             </TouchableOpacity>
 
             {/* Clipboard paste button */}
             <TouchableOpacity style={s.attachBtn} onPress={pasteFromClipboard}>
-              <Ionicons name="clipboard-outline" size={22} color={isDark ? "#888888" : "#666666"} />
+              <Ionicons name="clipboard-outline" size={22} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
             </TouchableOpacity>
 
             <TextInput
@@ -1670,7 +1670,7 @@ export default function SessionScreen() {
                     ? t("session.input.placeholderFollowUp")
                     : t("session.input.placeholderDefault")
               }
-              placeholderTextColor={speech.listening ? "#ef4444" : isDark ? "#666666" : "#999999"}
+              placeholderTextColor={speech.listening ? (isDark ? "#E85A5A" : "#CB321C") : isDark ? "#707070" : "#8F8F8F"}
               value={speech.listening ? speech.transcript : input}
               onChangeText={speech.listening ? undefined : setInput}
               editable={!speech.listening}
@@ -1688,7 +1688,7 @@ export default function SessionScreen() {
             {/* Mic button: when no input, not sending, and not listening */}
             {!isSending && !input.trim() && attachments.length === 0 && !speech.listening && (
               <TouchableOpacity style={s.micBtn} onPress={speech.start}>
-                <Ionicons name="mic" size={22} color={isDark ? "#888888" : "#666666"} />
+                <Ionicons name="mic" size={22} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
               </TouchableOpacity>
             )}
             {/* Listening indicator: tap to stop */}
@@ -1699,8 +1699,8 @@ export default function SessionScreen() {
             )}
             {/* Send button: when there's input */}
             {!speech.listening && (input.trim() || attachments.length > 0) && (
-              <TouchableOpacity style={s.sendBtn} onPress={handleSend} testID="chat-send-button">
-                <Ionicons name="send" size={20} color="#ffffff" />
+              <TouchableOpacity style={[s.sendBtn, isDark && s.sendBtnDark]} onPress={handleSend} testID="chat-send-button">
+                <Ionicons name="send" size={20} color={isDark ? "#121212" : "#ffffff"} />
               </TouchableOpacity>
             )}
           </View>
@@ -1730,7 +1730,7 @@ export default function SessionScreen() {
 
 const s = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#ffffff" },
-  containerDark: { backgroundColor: "#0a0a0a" },
+  containerDark: { backgroundColor: "#121212" },
   loading: { flex: 1, justifyContent: "center", alignItems: "center" },
   listWrap: { flex: 1, position: "relative" },
 
@@ -1751,7 +1751,7 @@ const s = StyleSheet.create({
     borderTopColor: "#e5e5e5",
     backgroundColor: "#ffffff",
   },
-  navStripDark: { borderTopColor: "#1a1a1a", backgroundColor: "#0a0a0a" },
+  navStripDark: { borderTopColor: "#1C1C1C", backgroundColor: "#121212" },
   navPill: {
     flexDirection: "row",
     alignItems: "center",
@@ -1764,16 +1764,16 @@ const s = StyleSheet.create({
     borderColor: "#d4d4d4",
     borderRadius: 22,
   },
-  navPillDark: { borderColor: "#404040" },
+  navPillDark: { borderColor: "#505050" },
   navPillDisabled: { opacity: 0.45 },
-  navPillText: { fontSize: 14, fontWeight: "600", color: "#0a0a0a" },
-  navPillTextDark: { color: "#ffffff" },
-  navCounter: { fontSize: 14, fontWeight: "700", color: "#666666" },
-  navCounterDark: { color: "#888888" },
-  navLatest: { backgroundColor: "#0a0a0a", borderColor: "#0a0a0a" },
-  navLatestDark: { backgroundColor: "#ffffff", borderColor: "#ffffff" },
+  navPillText: { fontSize: 14, fontWeight: "600", color: "#171717" },
+  navPillTextDark: { color: "#EDEDED" },
+  navCounter: { fontSize: 14, fontWeight: "700", color: "#6F6F6F" },
+  navCounterDark: { color: "#A0A0A0" },
+  navLatest: { backgroundColor: "#171717", borderColor: "#171717" },
+  navLatestDark: { backgroundColor: "#EDEDED", borderColor: "#EDEDED" },
   navLatestText: { color: "#ffffff" },
-  navLatestTextDark: { color: "#0a0a0a" },
+  navLatestTextDark: { color: "#121212" },
   // Two stacked chevrons form the double-down Latest caret.
   navDoubleCaret: { flexDirection: "column", alignItems: "center" },
 
@@ -1785,7 +1785,7 @@ const s = StyleSheet.create({
     gap: 8,
     paddingVertical: 16,
   },
-  loadingMoreText: { fontSize: 13, color: "#999999" },
+  loadingMoreText: { fontSize: 13, color: "#8F8F8F" },
 
   // Empty state overlay — sits on top of the (empty) inverted list, untransformed,
   // so its text/icon render upright and un-mirrored on Android.
@@ -1798,9 +1798,9 @@ const s = StyleSheet.create({
 
   // Empty
   empty: { flex: 1, justifyContent: "center", alignItems: "center", paddingVertical: 64 },
-  emptyText: { fontSize: 16, color: "#999999", marginTop: 12 },
+  emptyText: { fontSize: 16, color: "#8F8F8F", marginTop: 12 },
   emptyHint: { fontSize: 13, color: "#bbbbbb", marginTop: 4 },
-  metaDark: { color: "#666666" },
+  metaDark: { color: "#707070" },
   textWhite: { color: "#ffffff" },
 
   // Toolbar
@@ -1814,7 +1814,7 @@ const s = StyleSheet.create({
     borderTopColor: "#e5e5e5",
     backgroundColor: "#ffffff",
   },
-  toolbarDark: { borderTopColor: "#1a1a1a", backgroundColor: "#0a0a0a" },
+  toolbarDark: { borderTopColor: "#1C1C1C", backgroundColor: "#121212" },
   agentChip: {
     flexDirection: "row",
     alignItems: "center",
@@ -1825,42 +1825,42 @@ const s = StyleSheet.create({
     paddingVertical: 4,
   },
   agentDot: { width: 8, height: 8, borderRadius: 4 },
-  agentLabel: { fontSize: 12, fontWeight: "600", color: "#0a0a0a" },
+  agentLabel: { fontSize: 12, fontWeight: "600", color: "#171717" },
   modelChip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  modelChipDark: { backgroundColor: "#1a1a1a" },
-  modelLabel: { fontSize: 12, color: "#666666", maxWidth: 160 },
+  modelChipDark: { backgroundColor: "#1C1C1C" },
+  modelLabel: { fontSize: 12, color: "#6F6F6F", maxWidth: 160 },
 
   // Variant (reasoning effort) chip
   variantChip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  variantChipDark: { backgroundColor: "#1a1a1a" },
-  variantChipActive: { backgroundColor: "#f5f3ff" },
-  variantLabel: { fontSize: 12, color: "#666666" },
-  variantLabelActive: { color: "#8b5cf6" },
+  variantChipDark: { backgroundColor: "#1C1C1C" },
+  variantChipActive: { backgroundColor: "#E8EEFF" },
+  variantLabel: { fontSize: 12, color: "#6F6F6F" },
+  variantLabelActive: { color: "#1456F7" },
 
   // Input
   inputContainer: {
     padding: 12,
     borderTopWidth: 1,
-    borderTopColor: "#e5e5e5",
-    backgroundColor: "#ffffff",
+    borderTopColor: "#F0F0F0",
+    backgroundColor: "#F8F8F8",
   },
-  inputContainerDark: { borderTopColor: "#1a1a1a", backgroundColor: "#0a0a0a" },
+  inputContainerDark: { borderTopColor: "#282828", backgroundColor: "#121212" },
   inputRow: {
     flexDirection: "row",
     alignItems: "flex-end",
@@ -1873,26 +1873,29 @@ const s = StyleSheet.create({
   },
   input: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
-    borderRadius: 20,
+    backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "#E5E5E5",
+    borderRadius: 24,
     paddingHorizontal: 16,
     paddingVertical: 10,
     fontSize: 16,
     maxHeight: 120,
-    color: "#0a0a0a",
+    color: "#171717",
   },
-  inputDark: { backgroundColor: "#1a1a1a", color: "#ffffff" },
-  inputListening: { borderWidth: 1, borderColor: "#ef4444" },
+  inputDark: { backgroundColor: "#1C1C1C", borderColor: "#282828", color: "#EDEDED" },
+  inputListening: { borderWidth: 1, borderColor: "#CB321C" },
   sendBtn: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#171717",
     justifyContent: "center",
     alignItems: "center",
     marginLeft: 8,
   },
-  sendBtnDisabled: { backgroundColor: "#cccccc" },
+  sendBtnDark: { backgroundColor: "#EDEDED" },
+  sendBtnDisabled: { backgroundColor: "#C7C7C7" },
   micBtn: {
     width: 40,
     height: 40,
@@ -1905,7 +1908,7 @@ const s = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#ef4444",
+    backgroundColor: "#CB321C",
     justifyContent: "center",
     alignItems: "center",
     marginLeft: 8,
@@ -1914,7 +1917,7 @@ const s = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#ef4444",
+    backgroundColor: "#CB321C",
     justifyContent: "center",
     alignItems: "center",
     marginLeft: 8,
@@ -1926,15 +1929,15 @@ const s = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
   },
-  dirBadgeDark: { backgroundColor: "#1a1a1a" },
-  dirText: { fontSize: 12, color: "#666666", fontWeight: "500" },
-  dirTextDark: { color: "#888888" },
-  costText: { fontSize: 13, color: "#0a0a0a", fontWeight: "600", fontVariant: ["tabular-nums"] },
+  dirBadgeDark: { backgroundColor: "#1C1C1C" },
+  dirText: { fontSize: 12, color: "#6F6F6F", fontWeight: "500" },
+  dirTextDark: { color: "#A0A0A0" },
+  costText: { fontSize: 13, color: "#171717", fontWeight: "600", fontVariant: ["tabular-nums"] },
   costTextDark: { color: "#e5e5e5" },
   // Placeholder for an absent header slot (#325): keeps the headerRight
   // child structure constant while reserving the slot's space.
@@ -1946,25 +1949,25 @@ const s = StyleSheet.create({
     paddingVertical: 6,
     alignItems: "center",
   },
-  bannerReconnecting: { backgroundColor: "#92400e" },
+  bannerReconnecting: { backgroundColor: "#C78B05" },
   bannerConnected: { backgroundColor: "#065f46" },
   bannerText: { color: "#ffffff", fontSize: 13, fontWeight: "500" },
   // Reconnect banner with last-error line + Copy (#214 AF-4): text column
   // left, Copy pill top-right.
   bannerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 12 },
   bannerTextCol: { flex: 1 },
-  bannerSubText: { fontSize: 12, color: "#fde68a" },
+  bannerSubText: { fontSize: 12, color: "#F3E3B3" },
   bannerCopyPill: {
-    backgroundColor: "#fff7ed",
+    backgroundColor: "#FBF3D9",
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  bannerCopyText: { color: "#92400e", fontSize: 13, fontWeight: "700" },
+  bannerCopyText: { color: "#C78B05", fontSize: 13, fontWeight: "700" },
 
   // Session error banner (agent run failed)
   bannerError: {
-    backgroundColor: "#991b1b",
+    backgroundColor: "#CB321C",
     flexDirection: "column",
     alignItems: "stretch",
     gap: 4,
@@ -1975,15 +1978,15 @@ const s = StyleSheet.create({
     alignItems: "center",
     gap: 12,
   },
-  bannerErrorNext: { flex: 1, color: "#fecaca", fontSize: 12 },
+  bannerErrorNext: { flex: 1, color: "#FCECEC", fontSize: 12 },
   bannerErrorActions: { flexDirection: "row", gap: 16 },
-  bannerErrorAction: { color: "#fecaca", fontSize: 13, fontWeight: "700" },
+  bannerErrorAction: { color: "#FCECEC", fontSize: 13, fontWeight: "700" },
 
   // Pending revert (edit message) banner
   bannerRevert: {
-    backgroundColor: "#1e3a8a",
+    backgroundColor: "#1456F7",
     flexDirection: "row",
     justifyContent: "space-between",
   },
-  bannerAction: { color: "#93c5fd", fontSize: 13, fontWeight: "700" },
+  bannerAction: { color: "#E8EEFF", fontSize: 13, fontWeight: "700" },
 })

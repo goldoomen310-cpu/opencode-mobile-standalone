@@ -28,7 +28,7 @@ export function LinkifiedText({ text, style, selectable, isDark }: Props) {
         return (
           <Text
             key={index}
-            style={{ color: isDark ? "#a78bfa" : "#8b5cf6" }}
+            style={{ color: isDark ? "#8BA8FF" : "#1456F7" }}
             accessibilityRole="link"
             accessibilityHint="Opens in a new window"
             onPress={() => openLink(url)}

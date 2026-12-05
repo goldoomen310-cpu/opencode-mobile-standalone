@@ -45,7 +45,7 @@ function SettingRow({
   const content = (
     <View style={[styles.settingRow, isDark && styles.settingRowDark]}>
       <View style={[styles.settingIcon, isDark && styles.settingIconDark]}>
-        <Ionicons name={icon} size={22} color={isDark ? "#ffffff" : "#0a0a0a"} />
+        <Ionicons name={icon} size={22} color={isDark ? "#EDEDED" : "#171717"} />
       </View>
       <View style={styles.settingContent}>
         <Text style={[styles.settingLabel, isDark && styles.textDark]}>{label}</Text>
@@ -169,7 +169,7 @@ export default function SettingsScreen() {
           description="Manage local opencode, Wireless ADB (uid 2000), and proxy rotation"
           isDark={isDark}
           onPress={() => router.push("/standalone")}
-          right={<Ionicons name="chevron-forward" size={20} color={isDark ? "#666666" : "#999999"} />}
+          right={<Ionicons name="chevron-forward" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
         />
       </SettingSection>
 
@@ -188,7 +188,7 @@ export default function SettingsScreen() {
               value={settings.requireBiometric}
               onValueChange={(value) => updateSettings({ requireBiometric: value })}
               disabled={!hasBiometrics}
-              trackColor={{ false: "#767577", true: "#22c55e" }}
+              trackColor={{ false: "#767577", true: "#089B00" }}
             />
           }
         />
@@ -202,7 +202,7 @@ export default function SettingsScreen() {
               value={settings.requireBiometricForMessages}
               onValueChange={(value) => updateSettings({ requireBiometricForMessages: value })}
               disabled={!hasBiometrics || !settings.requireBiometric}
-              trackColor={{ false: "#767577", true: "#22c55e" }}
+              trackColor={{ false: "#767577", true: "#089B00" }}
             />
           }
         />
@@ -213,7 +213,7 @@ export default function SettingsScreen() {
             description={t("settings.security.lockNow.description")}
             isDark={isDark}
             onPress={lock}
-            right={<Ionicons name="chevron-forward" size={20} color={isDark ? "#666666" : "#999999"} />}
+            right={<Ionicons name="chevron-forward" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
           />
         )}
       </SettingSection>
@@ -232,7 +232,7 @@ export default function SettingsScreen() {
                 <Switch
                   value={notifications[category]}
                   onValueChange={(value) => handleToggle(category, value)}
-                  trackColor={{ false: "#767577", true: "#22c55e" }}
+                  trackColor={{ false: "#767577", true: "#089B00" }}
                 />
               }
             />
@@ -240,7 +240,7 @@ export default function SettingsScreen() {
         })}
         {osGranted === false && (
           <View style={[styles.settingRow, isDark && styles.settingRowDark]}>
-            <Text style={[styles.settingDescription, { color: "#ef4444", paddingLeft: 48 }]}>
+            <Text style={[styles.settingDescription, { color: "#CB321C", paddingLeft: 48 }]}>
               {t("settings.notifications.disabledNotice")}
             </Text>
           </View>
@@ -258,7 +258,7 @@ export default function SettingsScreen() {
               value={crashReporting}
               onValueChange={handleCrashReportingToggle}
               disabled={telemetryUpdating}
-              trackColor={{ false: "#767577", true: "#22c55e" }}
+              trackColor={{ false: "#767577", true: "#089B00" }}
             />
           }
         />
@@ -268,7 +268,7 @@ export default function SettingsScreen() {
           description={t("settings.privacy.privacyPolicy.description")}
           isDark={isDark}
           onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
-          right={<Ionicons name="open-outline" size={20} color={isDark ? "#666666" : "#999999"} />}
+          right={<Ionicons name="open-outline" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
         />
       </SettingSection>
 
@@ -279,7 +279,7 @@ export default function SettingsScreen() {
           description={localeLabels[locale]}
           isDark={isDark}
           onPress={handleLanguagePress}
-          right={<Ionicons name="chevron-forward" size={20} color={isDark ? "#666666" : "#999999"} />}
+          right={<Ionicons name="chevron-forward" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
         />
         <SettingRow
           icon="information-circle"
@@ -296,7 +296,7 @@ export default function SettingsScreen() {
           onPress={updateAvailable ? () => Linking.openURL(updateAvailable.url) : undefined}
           right={
             updateAvailable ? (
-              <Ionicons name="arrow-up-circle" size={20} color={isDark ? "#7dd3fc" : "#0369a1"} />
+              <Ionicons name="arrow-up-circle" size={20} color={isDark ? "#8BA8FF" : "#0369a1"} />
             ) : undefined
           }
         />
@@ -306,7 +306,7 @@ export default function SettingsScreen() {
           description={t("settings.about.github.description")}
           isDark={isDark}
           onPress={() => Linking.openURL("https://github.com/anomalyco/opencode")}
-          right={<Ionicons name="open-outline" size={20} color={isDark ? "#666666" : "#999999"} />}
+          right={<Ionicons name="open-outline" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
         />
         <SettingRow
           icon="document-text"
@@ -314,7 +314,7 @@ export default function SettingsScreen() {
           description={t("settings.about.docs.description")}
           isDark={isDark}
           onPress={() => Linking.openURL("https://opencode.ai/docs")}
-          right={<Ionicons name="open-outline" size={20} color={isDark ? "#666666" : "#999999"} />}
+          right={<Ionicons name="open-outline" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
         />
       </SettingSection>
 
@@ -329,10 +329,10 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
   },
   containerDark: {
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#121212",
   },
   content: {
     paddingBottom: 32,
@@ -343,13 +343,13 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#666666",
+    color: "#6F6F6F",
     marginLeft: 16,
     marginBottom: 8,
     textTransform: "uppercase",
   },
   sectionTitleDark: {
-    color: "#888888",
+    color: "#A0A0A0",
   },
   sectionContent: {
     backgroundColor: "#ffffff",
@@ -358,8 +358,8 @@ const styles = StyleSheet.create({
     borderColor: "#e5e5e5",
   },
   sectionContentDark: {
-    backgroundColor: "#1a1a1a",
-    borderColor: "#2a2a2a",
+    backgroundColor: "#1C1C1C",
+    borderColor: "#1C1C1C",
   },
   settingRow: {
     flexDirection: "row",
@@ -370,37 +370,37 @@ const styles = StyleSheet.create({
     borderBottomColor: "#e5e5e5",
   },
   settingRowDark: {
-    borderBottomColor: "#2a2a2a",
+    borderBottomColor: "#1C1C1C",
   },
   settingIcon: {
     width: 36,
     height: 36,
     borderRadius: 8,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     justifyContent: "center",
     alignItems: "center",
     marginRight: 12,
   },
   settingIconDark: {
-    backgroundColor: "#2a2a2a",
+    backgroundColor: "#1C1C1C",
   },
   settingContent: {
     flex: 1,
   },
   settingLabel: {
     fontSize: 16,
-    color: "#0a0a0a",
+    color: "#171717",
   },
   textDark: {
-    color: "#ffffff",
+    color: "#EDEDED",
   },
   settingDescription: {
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
     marginTop: 2,
   },
   metaDark: {
-    color: "#888888",
+    color: "#A0A0A0",
   },
   footer: {
     alignItems: "center",
@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 13,
-    color: "#999999",
+    color: "#8F8F8F",
     textAlign: "center",
   },
 })

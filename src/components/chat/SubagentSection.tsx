@@ -23,17 +23,17 @@ import { useEvents } from "../../stores/events"
 // existing language. Duplicated here because ToolCallCard's helper is
 // module-private and this slice does not touch that file.
 const PILL_COLORS: Record<ChildStatus, string> = {
-  done: "#22c55e",
-  failed: "#ef4444",
-  running: "#f59e0b",
-  idle: "#888888",
+  done: "#089B00",
+  failed: "#CB321C",
+  running: "#C78B05",
+  idle: "#8F8F8F",
 }
 
 const WORST_DOT_COLORS: Record<string, string> = {
-  failed: "#ef4444",
-  running: "#f59e0b",
-  done: "#22c55e",
-  idle: "#888888",
+  failed: "#CB321C",
+  running: "#C78B05",
+  done: "#089B00",
+  idle: "#8F8F8F",
 }
 
 // Same relative format as formatTime in SessionInfo.tsx (duplicated because
@@ -137,12 +137,12 @@ export function SubagentSection({ parentId, isDark }: { parentId: string; isDark
         <Ionicons
           name={expanded ? "chevron-down-outline" : "chevron-forward-outline"}
           size={18}
-          color={isDark ? "#ffffff" : "#0a0a0a"}
+          color={isDark ? "#EDEDED" : "#171717"}
         />
         <Text style={[s.headerTitle, isDark && s.textDark]}>
           {t("subagents.title")} ({summary.total})
         </Text>
-        {childrenLoading && <ActivityIndicator size="small" color={isDark ? "#ffffff" : "#0a0a0a"} />}
+        {childrenLoading && <ActivityIndicator size="small" color={isDark ? "#EDEDED" : "#171717"} />}
         {summary.total > 0 && dotColor && <View style={[s.dot, { backgroundColor: dotColor }]} />}
         {summary.total > 0 && (
           <Text style={[s.summary, isDark && s.metaDark]} numberOfLines={1}>
@@ -191,8 +191,8 @@ const s = StyleSheet.create({
     borderBottomColor: "#e5e5e5",
   },
   containerDark: {
-    backgroundColor: "#0a0a0a",
-    borderBottomColor: "#1a1a1a",
+    backgroundColor: "#121212",
+    borderBottomColor: "#1C1C1C",
   },
   header: {
     flexDirection: "row",
@@ -204,13 +204,13 @@ const s = StyleSheet.create({
   headerTitle: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   textDark: {
-    color: "#ffffff",
+    color: "#EDEDED",
   },
   metaDark: {
-    color: "#666666",
+    color: "#707070",
   },
   dot: {
     width: 8,
@@ -220,7 +220,7 @@ const s = StyleSheet.create({
   summary: {
     flex: 1,
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
     textAlign: "right",
   },
   body: {
@@ -230,12 +230,12 @@ const s = StyleSheet.create({
   },
   bodyText: {
     fontSize: 14,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   retry: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#3b82f6",
+    color: "#1456F7",
   },
   row: {
     flexDirection: "row",
@@ -246,7 +246,7 @@ const s = StyleSheet.create({
     gap: 8,
   },
   rowDark: {
-    borderTopColor: "#1a1a1a",
+    borderTopColor: "#1C1C1C",
   },
   rowMain: {
     flex: 1,
@@ -254,15 +254,15 @@ const s = StyleSheet.create({
   },
   rowTitle: {
     fontSize: 15,
-    color: "#0a0a0a",
+    color: "#171717",
   },
   rowMeta: {
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   rowError: {
     fontSize: 13,
-    color: "#ef4444",
+    color: "#CB321C",
   },
   pill: {
     borderRadius: 10,

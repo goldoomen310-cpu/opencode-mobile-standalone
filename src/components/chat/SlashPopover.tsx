@@ -35,7 +35,7 @@ export function SlashPopover({ query, commands, isDark, onSelect }: Props) {
             <Ionicons
               name={cmd.icon as any}
               size={18}
-              color={cmd.type === "custom" ? "#8b5cf6" : isDark ? "#888888" : "#666666"}
+              color={cmd.type === "custom" ? (isDark ? "#8BA8FF" : "#1456F7") : isDark ? "#A0A0A0" : "#6F6F6F"}
             />
             <View style={s.textCol}>
               <Text style={[s.trigger, isDark && s.textWhite]}>/{cmd.trigger}</Text>
@@ -64,7 +64,7 @@ const s = StyleSheet.create({
     borderTopColor: "#e5e5e5",
     maxHeight: 220,
   },
-  popoverDark: { backgroundColor: "#1a1a1a", borderTopColor: "#2a2a2a" },
+  popoverDark: { backgroundColor: "#1C1C1C", borderTopColor: "#1C1C1C" },
   scroll: { paddingVertical: 4 },
   item: {
     flexDirection: "row",
@@ -75,16 +75,16 @@ const s = StyleSheet.create({
   },
   itemDark: {},
   textCol: { flex: 1 },
-  trigger: { fontSize: 14, fontWeight: "600", color: "#0a0a0a" },
+  trigger: { fontSize: 14, fontWeight: "600", color: "#171717" },
   textWhite: { color: "#ffffff" },
-  desc: { fontSize: 12, color: "#999999", marginTop: 1 },
-  metaDark: { color: "#666666" },
+  desc: { fontSize: 12, color: "#8F8F8F", marginTop: 1 },
+  metaDark: { color: "#707070" },
   badge: {
-    backgroundColor: "#f3e8ff",
+    backgroundColor: "#E8EEFF",
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
-  badgeDark: { backgroundColor: "#2a1a3e" },
-  badgeText: { fontSize: 10, color: "#8b5cf6", fontWeight: "600" },
+  badgeDark: { backgroundColor: "#161C2E" },
+  badgeText: { fontSize: 10, color: "#1456F7", fontWeight: "600" },
 })

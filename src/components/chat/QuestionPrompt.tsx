@@ -84,7 +84,7 @@ export function QuestionPrompt({ request, isDark, onReply, onReject }: Props) {
   return (
     <View style={[s.card, isDark && s.cardDark]}>
       <View style={s.header}>
-        <Ionicons name="chatbubble-ellipses-outline" size={18} color="#8b5cf6" />
+        <Ionicons name="chatbubble-ellipses-outline" size={18} color="#1456F7" />
         <Text style={[s.title, isDark && s.textWhite]}>{q.header || t("chat.questionPrompt.headerFallback")}</Text>
       </View>
       <ScrollView {...QUESTION_BODY_SCROLL_PROPS} style={s.body} contentContainerStyle={s.options} testID="question-options-scroll">
@@ -114,19 +114,19 @@ export function QuestionPrompt({ request, isDark, onReply, onReject }: Props) {
               <TextInput
                 style={[s.customInput, isDark && s.customInputDark]}
                 placeholder={t("chat.questionPrompt.answerPlaceholder")}
-                placeholderTextColor={isDark ? "#666666" : "#999999"}
+                placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
                 value={custom}
                 onChangeText={setCustom}
                 onSubmitEditing={submitCustom}
                 autoFocus
               />
               <TouchableOpacity onPress={submitCustom} style={s.customSubmit}>
-                <Ionicons name="send" size={18} color="#8b5cf6" />
+                <Ionicons name="send" size={18} color="#1456F7" />
               </TouchableOpacity>
             </View>
           ) : (
             <TouchableOpacity style={[s.option, isDark && s.optionDark]} onPress={() => setShowCustom(true)}>
-              <Text style={[s.optionLabel, { color: "#8b5cf6" }]}>{t("chat.questionPrompt.customAnswerLabel")}</Text>
+              <Text style={[s.optionLabel, { color: "#1456F7" }]}>{t("chat.questionPrompt.customAnswerLabel")}</Text>
             </TouchableOpacity>
           ))}
       </ScrollView>
@@ -161,18 +161,18 @@ const s = StyleSheet.create({
     flexShrink: 1,
     margin: 12,
     padding: 16,
-    backgroundColor: "#f5f3ff",
+    backgroundColor: "#E8EEFF",
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#ede9fe",
+    borderColor: "#E8EEFF",
   },
-  cardDark: { backgroundColor: "#1a1a2e", borderColor: "#2a2a3e" },
+  cardDark: { backgroundColor: "#1C1C1C", borderColor: "#1C1C1C" },
   header: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 8 },
-  title: { fontSize: 15, fontWeight: "600", color: "#6d28d9" },
+  title: { fontSize: 15, fontWeight: "600", color: "#1456F7" },
   textWhite: { color: "#ffffff" },
   body: { flexShrink: 1 },
-  question: { fontSize: 14, lineHeight: 20, color: "#0a0a0a" },
-  metaDark: { color: "#666666" },
+  question: { fontSize: 14, lineHeight: 20, color: "#171717" },
+  metaDark: { color: "#707070" },
 
   options: { gap: 8, paddingBottom: 1 },
   option: {
@@ -182,12 +182,12 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#e5e5e5",
   },
-  optionDark: { backgroundColor: "#2a2a2a", borderColor: "#3a3a3a" },
-  optionSelected: { borderColor: "#8b5cf6", backgroundColor: "#f5f3ff" },
-  optionSelectedDark: { borderColor: "#8b5cf6", backgroundColor: "#2a1a3e" },
-  optionLabel: { fontSize: 14, fontWeight: "600", color: "#0a0a0a" },
-  optionLabelSelected: { color: "#6d28d9" },
-  optionDesc: { fontSize: 12, color: "#666666", marginTop: 2 },
+  optionDark: { backgroundColor: "#1C1C1C", borderColor: "#3a3a3a" },
+  optionSelected: { borderColor: "#1456F7", backgroundColor: "#E8EEFF" },
+  optionSelectedDark: { borderColor: "#8BA8FF", backgroundColor: "#161C2E" },
+  optionLabel: { fontSize: 14, fontWeight: "600", color: "#171717" },
+  optionLabelSelected: { color: "#1456F7" },
+  optionDesc: { fontSize: 12, color: "#6F6F6F", marginTop: 2 },
 
   customRow: { flexDirection: "row", gap: 8 },
   customInput: {
@@ -199,14 +199,14 @@ const s = StyleSheet.create({
     fontSize: 14,
     borderWidth: 1,
     borderColor: "#e5e5e5",
-    color: "#0a0a0a",
+    color: "#171717",
   },
-  customInputDark: { backgroundColor: "#2a2a2a", borderColor: "#3a3a3a", color: "#ffffff" },
+  customInputDark: { backgroundColor: "#1C1C1C", borderColor: "#3a3a3a", color: "#EDEDED" },
   customSubmit: { justifyContent: "center", alignItems: "center", padding: 8 },
 
   footer: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 12 },
-  dismiss: { fontSize: 14, color: "#999999" },
-  submitBtn: { backgroundColor: "#8b5cf6", paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
-  submitBtnDark: { backgroundColor: "#7c3aed" },
+  dismiss: { fontSize: 14, color: "#8F8F8F" },
+  submitBtn: { backgroundColor: "#1456F7", paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
+  submitBtnDark: { backgroundColor: "#8BA8FF" },
   submitText: { color: "#ffffff", fontWeight: "600", fontSize: 14 },
 })

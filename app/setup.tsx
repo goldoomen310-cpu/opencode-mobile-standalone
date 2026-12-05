@@ -59,7 +59,7 @@ export default function SetupScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.hero}>
           <View style={[styles.iconCircle, isDark && styles.iconCircleDark]}>
-            <Ionicons name="terminal" size={34} color={isDark ? "#60a5fa" : "#2563eb"} />
+            <Ionicons name="terminal" size={34} color={isDark ? "#8BA8FF" : "#2563eb"} />
           </View>
           <Text style={[styles.title, isDark && styles.textDark]}>OpenCode Standalone</Text>
           <Text style={[styles.subtitle, isDark && styles.metaDark]}>
@@ -71,7 +71,7 @@ export default function SetupScreen() {
           <View style={styles.rowBetween}>
             <Text style={[styles.cardTitle, isDark && styles.textDark]}>1. Built-in OpenCode Engine</Text>
             {booting ? (
-              <ActivityIndicator size="small" color="#3b82f6" />
+              <ActivityIndicator size="small" color="#1456F7" />
             ) : serverStatus?.running ? (
               <View style={styles.badgeOk}>
                 <Text style={styles.badgeOkText}>Ready</Text>
@@ -107,7 +107,7 @@ export default function SetupScreen() {
 
           {adbStatus.connected ? (
             <View style={styles.connectedBox}>
-              <Ionicons name="checkmark-circle" size={18} color="#16a34a" />
+              <Ionicons name="checkmark-circle" size={18} color="#089B00" />
               <Text style={styles.connectedText}>
                 Connected ({adbStatus.uid ?? "uid=2000"}) at {adbStatus.host}:{adbStatus.port}
               </Text>
@@ -143,41 +143,41 @@ export default function SetupScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#f8fafc" },
-  containerDark: { backgroundColor: "#0a0a0a" },
+  container: { flex: 1, backgroundColor: "#F8F8F8" },
+  containerDark: { backgroundColor: "#121212" },
   content: { padding: 20, gap: 16, flexGrow: 1, justifyContent: "center" },
   hero: { alignItems: "center", marginBottom: 8 },
   iconCircle: {
     width: 68,
     height: 68,
     borderRadius: 34,
-    backgroundColor: "#dbeafe",
+    backgroundColor: "#E8EEFF",
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 14,
   },
-  iconCircleDark: { backgroundColor: "#172554" },
+  iconCircleDark: { backgroundColor: "#161C2E" },
   title: { fontSize: 24, fontWeight: "700", color: "#0f172a" },
   subtitle: { fontSize: 14, color: "#475569", textAlign: "center", marginTop: 6, lineHeight: 20 },
-  textDark: { color: "#ffffff" },
+  textDark: { color: "#EDEDED" },
   metaDark: { color: "#94a3b8" },
   card: {
     backgroundColor: "#ffffff",
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: "#E5E5E5",
     gap: 10,
   },
-  cardDark: { backgroundColor: "#141414", borderColor: "#262626" },
+  cardDark: { backgroundColor: "#141414", borderColor: "#282828" },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   cardTitle: { fontSize: 16, fontWeight: "600", color: "#0f172a", flex: 1 },
   cardBody: { fontSize: 13, color: "#475569", lineHeight: 19 },
-  badgeOk: { backgroundColor: "#dcfce7", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-  badgeOkText: { color: "#15803d", fontSize: 12, fontWeight: "600" },
-  badgeWarn: { backgroundColor: "#fef3c7", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-  badgeWarnText: { color: "#b45309", fontSize: 12, fontWeight: "600" },
-  errorText: { color: "#ef4444", fontSize: 12 },
+  badgeOk: { backgroundColor: "#E3F5EA", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+  badgeOkText: { color: "#089B00", fontSize: 12, fontWeight: "600" },
+  badgeWarn: { backgroundColor: "#FBF3D9", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+  badgeWarnText: { color: "#C78B05", fontSize: 12, fontWeight: "600" },
+  errorText: { color: "#CB321C", fontSize: 12 },
   primaryBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -193,11 +193,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: "#f0fdf4",
+    backgroundColor: "#E3F5EA",
     padding: 10,
     borderRadius: 8,
   },
-  connectedText: { color: "#15803d", fontSize: 13, fontWeight: "600", flex: 1 },
+  connectedText: { color: "#089B00", fontSize: 13, fontWeight: "600", flex: 1 },
   continueBtn: {
     backgroundColor: "#0f172a",
     paddingVertical: 14,
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 4,
   },
-  continueBtnDark: { backgroundColor: "#ffffff" },
+  continueBtnDark: { backgroundColor: "#EDEDED" },
   continueBtnText: { color: "#ffffff", fontSize: 15, fontWeight: "600" },
-  continueBtnTextDark: { color: "#0a0a0a" },
+  continueBtnTextDark: { color: "#121212" },
 })

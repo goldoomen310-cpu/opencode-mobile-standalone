@@ -135,23 +135,23 @@ const mono = Platform.OS === "ios" ? "Menlo" : "monospace"
 // Exported so the regression tests assert the real shipped styles instead
 // of a hardcoded copy that drifts (issue #292).
 export const lightTheme = {
-  text: { color: "#0a0a0a", fontSize: 15, lineHeight: 22 },
+  text: { color: "#171717", fontSize: 15, lineHeight: 22 },
   paragraph: { marginTop: 0, marginBottom: 8 },
-  h1: { fontSize: 22, fontWeight: "700" as const, color: "#0a0a0a", marginBottom: 8, marginTop: 12 },
-  h2: { fontSize: 19, fontWeight: "600" as const, color: "#0a0a0a", marginBottom: 6, marginTop: 10 },
-  h3: { fontSize: 16, fontWeight: "600" as const, color: "#0a0a0a", marginBottom: 4, marginTop: 8 },
-  link: { color: "#8b5cf6" },
+  h1: { fontSize: 22, fontWeight: "700" as const, color: "#171717", marginBottom: 8, marginTop: 12 },
+  h2: { fontSize: 19, fontWeight: "600" as const, color: "#171717", marginBottom: 6, marginTop: 10 },
+  h3: { fontSize: 16, fontWeight: "600" as const, color: "#171717", marginBottom: 4, marginTop: 8 },
+  link: { color: "#1456F7" },
   blockquote: {
     backgroundColor: "transparent",
     borderLeftWidth: 3,
-    borderLeftColor: "#d1d5db",
+    borderLeftColor: "#E5E5E5",
     paddingLeft: 12,
     paddingVertical: 2,
     marginVertical: 4,
   },
   code: {
-    backgroundColor: "#e8e5f0",
-    color: "#6d28d9",
+    backgroundColor: "#E8EEFF",
+    color: "#1456F7",
     fontFamily: mono,
     fontSize: 13,
     paddingHorizontal: 5,
@@ -160,11 +160,11 @@ export const lightTheme = {
   },
   codespan: {
     // #292: subtle neutral gray fill, no outline — the previous pale
-    // lavender (#e8e5f0) read as a white box against the assistant bubble
+    // lavender (#E8EEFF) read as a white box against the assistant bubble
     // (#f0f0ff). No borderWidth is set by the library default either; the
     // explicit 0 pins the no-outline requirement.
     backgroundColor: "#e8e8e8",
-    color: "#6d28d9",
+    color: "#1456F7",
     fontFamily: mono,
     fontSize: 13,
     paddingHorizontal: 4,
@@ -187,10 +187,10 @@ export const darkTheme = {
   h1: { ...lightTheme.h1, color: "#ffffff" },
   h2: { ...lightTheme.h2, color: "#ffffff" },
   h3: { ...lightTheme.h3, color: "#ffffff" },
-  link: { color: "#a78bfa" },
+  link: { color: "#8BA8FF" },
   blockquote: {
     ...lightTheme.blockquote,
-    borderLeftColor: "#4a4a5a",
+    borderLeftColor: "#505050",
   },
   code: {
     ...lightTheme.code,

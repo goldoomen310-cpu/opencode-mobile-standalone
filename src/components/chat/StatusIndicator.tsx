@@ -26,7 +26,7 @@ export function StatusIndicator({ sessionID, isDark }: Props) {
 
   return (
     <View style={[s.bar, isDark && s.barDark]}>
-      <ActivityIndicator size="small" color="#8b5cf6" />
+      <ActivityIndicator size="small" color="#1456F7" />
       <Text style={[s.text, isDark && s.textDark]}>{label}</Text>
     </View>
   )
@@ -39,11 +39,11 @@ const s = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 16,
     paddingVertical: 8,
-    backgroundColor: "#f5f3ff",
+    backgroundColor: "#E8EEFF",
     borderTopWidth: 1,
     borderTopColor: "#e5e5e5",
   },
-  barDark: { backgroundColor: "#1a1a2e", borderTopColor: "#2a2a2a" },
-  text: { fontSize: 13, color: "#6d28d9", fontWeight: "500" },
-  textDark: { color: "#a78bfa" },
+  barDark: { backgroundColor: "#1C1C1C", borderTopColor: "#1C1C1C" },
+  text: { fontSize: 13, color: "#1456F7", fontWeight: "500" },
+  textDark: { color: "#8BA8FF" },
 })

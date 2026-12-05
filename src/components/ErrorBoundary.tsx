@@ -106,17 +106,17 @@ export class ErrorBoundary extends React.Component<Props, State> {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#0a0a0a" },
+  root: { flex: 1, backgroundColor: "#171717" },
   content: { padding: 24, paddingTop: 80 },
   title: { color: "#ffffff", fontSize: 24, fontWeight: "700", marginBottom: 8 },
   subtitle: { color: "#a0a0a0", fontSize: 15, lineHeight: 21, marginBottom: 24 },
   card: { backgroundColor: "#1a1a1a", borderRadius: 12, padding: 16, marginBottom: 12 },
-  cardLabel: { color: "#888", fontSize: 12, fontWeight: "600", textTransform: "uppercase", marginBottom: 6 },
+  cardLabel: { color: "#8F8F8F", fontSize: 12, fontWeight: "600", textTransform: "uppercase", marginBottom: 6 },
   cardBody: { color: "#fff", fontSize: 15 },
   code: { color: "#cdd3da", fontSize: 12, fontFamily: "Courier" },
   actions: { marginTop: 16, flexDirection: "row", gap: 12 },
   button: { flex: 1, paddingVertical: 14, borderRadius: 10, alignItems: "center" },
-  buttonPrimary: { backgroundColor: "#3b82f6" },
+  buttonPrimary: { backgroundColor: "#1456F7" },
   buttonSecondary: { backgroundColor: "#2a2a2a" },
   buttonPrimaryText: { color: "#fff", fontSize: 16, fontWeight: "600" },
   buttonSecondaryText: { color: "#fff", fontSize: 16, fontWeight: "600" },

@@ -30,6 +30,7 @@ import { groupByDirectory } from "../../src/lib/session-grouping"
 import { UpdateBanner } from "../../src/components/UpdateBanner"
 import { nameOf } from "../../src/lib/path-utils"
 import { SETUP_GUIDE_URL } from "../../src/lib/links"
+import { avatarColorFor, avatarTextColor, getTheme } from "../../src/lib/theme"
 
 function formatTime(timestamp: number, t: (key: string, opts?: Record<string, unknown>) => string): string {
   const date = new Date(timestamp)
@@ -72,11 +73,13 @@ function SessionItem({
     ])
   }
 
-  // Regular view shows mainly the session name (#294): the title plus one
-  // small recency line. Everything else lives where it already belongs —
-  // Rename/Delete in the long-press menu (#295), the directory in the group
-  // header / connection bar — so the per-row badge, file count and chevron
-  // (the same decoration repeated on every row) are gone.
+  // Row layout follows upstream opencode-mobile: letter-tile avatar
+  // (colored per project directory), title + project subtitle, recency at
+  // the right. Rename/Delete stay in the long-press menu (#295).
+  const theme = getTheme(isDark)
+  const seed = session.directory || session.title || session.id
+  const dirShort = session.directory ? nameOf(session.directory) : ""
+  const initial = ((dirShort || session.title || "?").trim().charAt(0) || "?").toUpperCase()
   return (
     <TouchableOpacity
       style={[styles.sessionItem, isDark && styles.sessionItemDark]}
@@ -84,14 +87,20 @@ function SessionItem({
       onLongPress={onLongPress}
       testID={`session-item-${session.id}`}
     >
+      <View style={[styles.avatar, { backgroundColor: avatarColorFor(seed) }]}>
+        <Text style={[styles.avatarText, { color: avatarTextColor }]}>{initial}</Text>
+      </View>
       <View style={styles.sessionContent}>
         <Text style={[styles.sessionTitle, isDark && styles.textDark]} numberOfLines={1}>
           {session.title || t("sessionsList.untitledSession")}
         </Text>
-        <Text style={[styles.sessionMeta, isDark && styles.metaDark]}>
-          {formatTime(session.time.updated, t)}
-        </Text>
+        {!!dirShort && (
+          <Text style={[styles.sessionMeta, isDark && styles.metaDark]} numberOfLines={1}>
+            {dirShort}
+          </Text>
+        )}
       </View>
+      <Text style={[styles.sessionTime, { color: theme.textWeak }]}>{formatTime(session.time.updated, t)}</Text>
     </TouchableOpacity>
   )
 }
@@ -125,15 +134,17 @@ function GroupHeader({
       onPress={onToggle}
       activeOpacity={0.7}
     >
-      <Ionicons name="folder-outline" size={16} color={isDark ? "#8b5cf6" : "#6d28d9"} />
+      <Ionicons name="folder-outline" size={16} color={getTheme(isDark).interactive} />
       <Text style={[styles.groupHeaderText, isDark && styles.textDark]} numberOfLines={1}>
         {row.shortName}
       </Text>
-      <Text style={[styles.groupHeaderCount, isDark && styles.metaDark]}>{row.count}</Text>
+      <View style={[styles.countPill, { backgroundColor: getTheme(isDark).surfaceRaised, borderColor: getTheme(isDark).borderWeak }]}>
+        <Text style={[styles.groupHeaderCount, isDark && styles.metaDark]}>{row.count}</Text>
+      </View>
       <Ionicons
         name={row.collapsed ? "chevron-forward" : "chevron-down"}
         size={16}
-        color={isDark ? "#666666" : "#999999"}
+        color={getTheme(isDark).iconBase}
       />
     </TouchableOpacity>
   )
@@ -153,6 +164,7 @@ function getShortPath(
 export default function SessionsScreen() {
   const colorScheme = useColorScheme()
   const isDark = colorScheme === "dark"
+  const theme = getTheme(isDark)
   const { t } = useTranslation()
   const [showNewSession, setShowNewSession] = useState(false)
   const [customDir, setCustomDir] = useState("")
@@ -459,7 +471,7 @@ export default function SessionsScreen() {
   if (!activeConnection) {
     return (
       <View style={[styles.emptyContainer, isDark && styles.containerDark]}>
-        <Ionicons name="server-outline" size={64} color={isDark ? "#444444" : "#cccccc"} />
+        <Ionicons name="server-outline" size={64} color={isDark ? "#505050" : "#C7C7C7"} />
         <Text style={[styles.emptyTitle, isDark && styles.textDark]}>{t("sessionsList.empty.noConnectionTitle")}</Text>
         <Text style={[styles.emptySubtitle, isDark && styles.metaDark]}>
           {t("sessionsList.empty.noConnectionSubtitle")}
@@ -487,7 +499,7 @@ export default function SessionsScreen() {
           onPress={() => router.push("/demo")}
           testID="try-demo-button"
         >
-          <Ionicons name="play-circle-outline" size={16} color={isDark ? "#a78bfa" : "#6d28d9"} />
+          <Ionicons name="play-circle-outline" size={16} color={isDark ? "#8BA8FF" : "#1456F7"} />
           <Text style={[styles.tryDemoButtonText, isDark && styles.tryDemoButtonTextDark]}>
             {t("sessionsList.empty.tryDemoButton")}
           </Text>
@@ -503,7 +515,7 @@ export default function SessionsScreen() {
   if (authError) {
     return (
       <View style={[styles.emptyContainer, isDark && styles.containerDark]}>
-        <Ionicons name="lock-closed-outline" size={64} color={isDark ? "#444444" : "#cccccc"} />
+        <Ionicons name="lock-closed-outline" size={64} color={isDark ? "#505050" : "#C7C7C7"} />
         <Text style={[styles.emptyTitle, isDark && styles.textDark]}>{t("sessionsList.empty.authFailedTitle")}</Text>
         <Text style={[styles.emptySubtitle, isDark && styles.metaDark]}>
           {t("sessionsList.empty.authFailedSubtitle", { name: activeConnection.name })}
@@ -552,7 +564,7 @@ export default function SessionsScreen() {
               amber while connecting, idle, or reconnecting — the dot used to
               be hardcoded green regardless of stream health. */}
           <View
-            style={[styles.connectionDot, { backgroundColor: transport === "live" ? "#22c55e" : "#f59e0b" }]}
+            style={[styles.connectionDot, { backgroundColor: transport === "live" ? "#089B00" : "#C78B05" }]}
             testID="connection-status-dot"
           />
           <Text style={[styles.connectionName, isDark && styles.textDark]} numberOfLines={1}>
@@ -560,14 +572,14 @@ export default function SessionsScreen() {
           </Text>
           {shortPath && (
             <>
-              <Ionicons name="folder" size={14} color={isDark ? "#888888" : "#666666"} />
+              <Ionicons name="folder" size={14} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
               <Text style={[styles.projectPath, isDark && styles.metaDark]} numberOfLines={1}>
                 {shortPath}
               </Text>
             </>
           )}
         </View>
-        <Ionicons name="swap-horizontal-outline" size={16} color={isDark ? "#666666" : "#999999"} />
+        <Ionicons name="swap-horizontal-outline" size={16} color={isDark ? "#707070" : "#8F8F8F"} />
       </TouchableOpacity>
 
       {error && (
@@ -580,12 +592,12 @@ export default function SessionsScreen() {
 
       <FlatList data={rows} keyExtractor={rowKeyExtractor} renderItem={renderRow}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={isDark ? "#ffffff" : "#0a0a0a"} />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={isDark ? "#EDEDED" : "#171717"} />
         }
         ListEmptyComponent={
           isLoading ? (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator size="large" color={isDark ? "#ffffff" : "#0a0a0a"} />
+              <ActivityIndicator size="large" color={isDark ? "#EDEDED" : "#171717"} />
             </View>
           ) : (
             <View style={styles.emptyList}>
@@ -593,19 +605,61 @@ export default function SessionsScreen() {
             </View>
           )
         }
-        contentContainerStyle={sessions.length === 0 ? styles.emptyContent : undefined}
+        contentContainerStyle={sessions.length === 0 ? styles.emptyContent : styles.listContent}
       />
 
-      {/* FAB to create new session */}
-      <TouchableOpacity
-        style={[styles.fab, isDark && styles.fabDark]}
-        onPress={onFabPress}
-        onLongPress={onFabLongPress}
-        delayLongPress={500}
-        testID="new-session-fab"
+      {/* Floating panel (upstream-style): project row + new-session pill.
+          Pill tap = quick create (former FAB), long-press / folder button
+          = options modal. */}
+      <View
+        style={[styles.panel, { backgroundColor: theme.surfaceRaised, borderColor: theme.borderWeak }]}
+        testID="new-session-panel"
       >
-        <Ionicons name="add" size={28} color={isDark ? "#0a0a0a" : "#ffffff"} />
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.panelProjectRow}
+          onPress={() => dirSheetRef.current?.expand()}
+          activeOpacity={0.7}
+          testID="panel-projects-row"
+        >
+          <View style={[styles.panelIconCircle, { backgroundColor: theme.surfaceInteractiveWeak }]}>
+            <Ionicons name="grid-outline" size={18} color={theme.textStrong} />
+          </View>
+          <View style={styles.panelProjectText}>
+            <Text style={[styles.panelProjectName, { color: theme.textStrong }]} numberOfLines={1}>
+              {shortPath || activeConnection.name}
+            </Text>
+            <Text style={[styles.panelProjectSub, { color: theme.textBase }]} numberOfLines={1}>
+              {currentProject?.path?.absolute || activeConnection.directory || ""}
+            </Text>
+          </View>
+          <Ionicons name="chevron-down" size={16} color={theme.iconBase} />
+        </TouchableOpacity>
+        <View style={styles.panelActionRow}>
+          <TouchableOpacity
+            style={[
+              styles.panelIconCircle,
+              styles.panelFolderButton,
+              { backgroundColor: theme.surfaceInteractiveWeak, borderColor: theme.borderWeak },
+            ]}
+            onPress={onFabLongPress}
+            testID="new-session-options-button"
+            accessibilityLabel={t("sessionsList.newSessionModal.title")}
+          >
+            <Ionicons name="folder-open-outline" size={20} color={theme.textStrong} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.newSessionPill, { backgroundColor: theme.buttonPrimary }]}
+            onPress={onFabPress}
+            onLongPress={onFabLongPress}
+            delayLongPress={500}
+            testID="new-session-fab"
+          >
+            <Text style={[styles.newSessionPillText, { color: theme.buttonPrimaryText }]}>
+              {t("sessionsList.newSessionModal.title")}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
 
       {/* New Session Info Modal */}
       <Modal visible={showNewSession} animationType="slide" transparent>
@@ -615,7 +669,7 @@ export default function SessionsScreen() {
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, isDark && styles.textDark]}>{t("sessionsList.newSessionModal.title")}</Text>
               <TouchableOpacity onPress={() => setShowNewSession(false)}>
-                <Ionicons name="close" size={24} color={isDark ? "#ffffff" : "#0a0a0a"} />
+                <Ionicons name="close" size={24} color={isDark ? "#EDEDED" : "#171717"} />
               </TouchableOpacity>
             </View>
 
@@ -629,11 +683,11 @@ export default function SessionsScreen() {
                 onPress={() => onCreateInDirectory()}
                 disabled={isCreating}
               >
-                <Ionicons name="folder" size={20} color={isDark ? "#8b5cf6" : "#6d28d9"} />
+                <Ionicons name="folder" size={20} color={isDark ? "#8BA8FF" : "#1456F7"} />
                 <Text style={[styles.modalDirText, isDark && styles.textDark]} numberOfLines={2}>
                   {currentProject?.path?.absolute || activeConnection?.directory || t("sessionsList.newSessionModal.serverDefault")}
                 </Text>
-                <Ionicons name="arrow-forward-circle" size={20} color={isDark ? "#8b5cf6" : "#6d28d9"} />
+                <Ionicons name="arrow-forward-circle" size={20} color={isDark ? "#8BA8FF" : "#1456F7"} />
               </TouchableOpacity>
 
               {/* Directory choice is optional/advanced (#291) — the modal
@@ -652,7 +706,7 @@ export default function SessionsScreen() {
                 disabled={isCreating}
                 testID="choose-different-directory-button"
               >
-                <Ionicons name="folder-open-outline" size={18} color={isDark ? "#8b5cf6" : "#6d28d9"} />
+                <Ionicons name="folder-open-outline" size={18} color={isDark ? "#8BA8FF" : "#1456F7"} />
                 <View style={styles.projectRowContent}>
                   <Text style={[styles.projectRowName, isDark && styles.textDark]}>
                     {t("sessionsList.newSessionModal.chooseDifferentDirectory")}
@@ -661,7 +715,7 @@ export default function SessionsScreen() {
                 <Ionicons
                   name={showDirectoryOptions ? "chevron-down" : "chevron-forward"}
                   size={16}
-                  color={isDark ? "#666666" : "#999999"}
+                  color={isDark ? "#707070" : "#8F8F8F"}
                 />
               </TouchableOpacity>
 
@@ -691,7 +745,7 @@ export default function SessionsScreen() {
                         <Ionicons
                           name="folder-outline"
                           size={18}
-                          color={isCurrent ? "#8b5cf6" : isDark ? "#888888" : "#666666"}
+                          color={isCurrent ? (isDark ? "#8BA8FF" : "#1456F7") : isDark ? "#A0A0A0" : "#6F6F6F"}
                         />
                         <View style={styles.projectRowContent}>
                           <Text
@@ -708,7 +762,7 @@ export default function SessionsScreen() {
                             {dir}
                           </Text>
                         </View>
-                        {isCurrent && <Ionicons name="checkmark-circle" size={18} color="#8b5cf6" />}
+                        {isCurrent && <Ionicons name="checkmark-circle" size={18} color={isDark ? "#8BA8FF" : "#1456F7"} />}
                       </TouchableOpacity>
                     )
                   })}
@@ -732,7 +786,7 @@ export default function SessionsScreen() {
                           onPress={() => onCreateInDirectory(p.path?.absolute)}
                           disabled={isCreating}
                         >
-                          <Ionicons name="code-slash-outline" size={18} color={isDark ? "#888888" : "#666666"} />
+                          <Ionicons name="code-slash-outline" size={18} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
                           <View style={styles.projectRowContent}>
                             <Text style={[styles.projectRowName, isDark && styles.textDark]} numberOfLines={1}>
                               {short}
@@ -758,7 +812,7 @@ export default function SessionsScreen() {
                 disabled={isCreating}
                 testID="browse-folders-button"
               >
-                <Ionicons name="folder-open-outline" size={18} color={isDark ? "#8b5cf6" : "#6d28d9"} />
+                <Ionicons name="folder-open-outline" size={18} color={isDark ? "#8BA8FF" : "#1456F7"} />
                 <View style={styles.projectRowContent}>
                   <Text style={[styles.projectRowName, isDark && styles.textDark]}>
                     {t("sessionsList.newSessionModal.browseFoldersLabel")}
@@ -767,7 +821,7 @@ export default function SessionsScreen() {
                     {t("sessionsList.newSessionModal.browseFoldersHint")}
                   </Text>
                 </View>
-                <Ionicons name="chevron-forward" size={16} color={isDark ? "#666666" : "#999999"} />
+                <Ionicons name="chevron-forward" size={16} color={isDark ? "#707070" : "#8F8F8F"} />
               </TouchableOpacity>
 
               {/* Manual path input fallback */}
@@ -777,7 +831,7 @@ export default function SessionsScreen() {
               <TextInput
                 style={[styles.modalInput, isDark && styles.modalInputDark]}
                 placeholder={serverHome ? `${serverHome}/...` : "/path/to/project"}
-                placeholderTextColor={isDark ? "#666666" : "#999999"}
+                placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
                 value={customDir}
                 onChangeText={(text) => {
                   // Expand ~ to server home directory
@@ -826,7 +880,7 @@ export default function SessionsScreen() {
                   disabled={isCreating}
                 >
                   {isCreating ? (
-                    <ActivityIndicator size="small" color={isDark ? "#0a0a0a" : "#ffffff"} />
+                    <ActivityIndicator size="small" color={isDark ? "#121212" : "#ffffff"} />
                   ) : (
                     <Text style={[styles.modalButtonTextPrimary, isDark && styles.modalButtonTextPrimaryDark]}>
                       {t("sessionsList.newSessionModal.createInButton", {
@@ -847,7 +901,7 @@ export default function SessionsScreen() {
                   disabled={isCreating}
                 >
                   {isCreating ? (
-                    <ActivityIndicator size="small" color={isDark ? "#0a0a0a" : "#ffffff"} />
+                    <ActivityIndicator size="small" color={isDark ? "#121212" : "#ffffff"} />
                   ) : (
                     <Text style={[styles.modalButtonTextPrimary, isDark && styles.modalButtonTextPrimaryDark]}>
                       {t("sessionsList.newSessionModal.createSessionButton")}
@@ -932,7 +986,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffffff",
   },
   containerDark: {
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#121212",
   },
   connectionBar: {
     flexDirection: "row",
@@ -944,7 +998,7 @@ const styles = StyleSheet.create({
     borderBottomColor: "#e5e5e5",
   },
   connectionBarDark: {
-    borderBottomColor: "#1a1a1a",
+    borderBottomColor: "#1C1C1C",
   },
   connectionInfo: {
     flexDirection: "row",
@@ -959,25 +1013,25 @@ const styles = StyleSheet.create({
   connectionName: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   connectionUrl: {
     fontSize: 12,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   projectPath: {
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
     flex: 1,
   },
   errorBar: {
-    backgroundColor: "#fef2f2",
+    backgroundColor: "#FCECEC",
     padding: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#fecaca",
+    borderBottomColor: "#FCECEC",
   },
   errorText: {
-    color: "#dc2626",
+    color: "#CB321C",
     fontSize: 14,
   },
   groupHeader: {
@@ -986,23 +1040,23 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     borderBottomWidth: 1,
     borderBottomColor: "#e5e5e5",
   },
   groupHeaderDark: {
     backgroundColor: "#151515",
-    borderBottomColor: "#1a1a1a",
+    borderBottomColor: "#1C1C1C",
   },
   groupHeaderText: {
     flex: 1,
     fontSize: 13,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   groupHeaderCount: {
     fontSize: 12,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   sessionItem: {
     flexDirection: "row",
@@ -1012,7 +1066,7 @@ const styles = StyleSheet.create({
     borderBottomColor: "#e5e5e5",
   },
   sessionItemDark: {
-    borderBottomColor: "#1a1a1a",
+    borderBottomColor: "#1C1C1C",
   },
   sessionContent: {
     flex: 1,
@@ -1020,18 +1074,18 @@ const styles = StyleSheet.create({
   sessionTitle: {
     fontSize: 16,
     fontWeight: "500",
-    color: "#0a0a0a",
+    color: "#171717",
     marginBottom: 4,
   },
   textDark: {
-    color: "#ffffff",
+    color: "#EDEDED",
   },
   sessionMeta: {
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   metaDark: {
-    color: "#888888",
+    color: "#A0A0A0",
   },
   emptyContainer: {
     flex: 1,
@@ -1044,16 +1098,16 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "600",
     marginTop: 16,
-    color: "#0a0a0a",
+    color: "#171717",
   },
   emptySubtitle: {
     fontSize: 14,
-    color: "#666666",
+    color: "#6F6F6F",
     marginTop: 8,
     textAlign: "center",
   },
   addButton: {
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#171717",
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
@@ -1064,14 +1118,14 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   addButtonDark: {
-    backgroundColor: "#ffffff",
+    backgroundColor: "#EDEDED",
   },
   addButtonText: {
     color: "#ffffff",
     fontWeight: "600",
   },
   addButtonTextDark: {
-    color: "#0a0a0a",
+    color: "#121212",
   },
   setupGuideLink: {
     marginTop: 16,
@@ -1079,7 +1133,7 @@ const styles = StyleSheet.create({
   setupGuideLinkText: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#6366f1",
+    color: "#1456F7",
   },
   tryDemoButton: {
     flexDirection: "row",
@@ -1090,18 +1144,18 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "#8b5cf6",
+    borderColor: "#1456F7",
   },
   tryDemoButtonDark: {
-    borderColor: "#a78bfa",
+    borderColor: "#8BA8FF",
   },
   tryDemoButtonText: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#6d28d9",
+    color: "#1456F7",
   },
   tryDemoButtonTextDark: {
-    color: "#a78bfa",
+    color: "#8BA8FF",
   },
   loadingContainer: {
     flex: 1,
@@ -1117,29 +1171,98 @@ const styles = StyleSheet.create({
   },
   emptyListText: {
     fontSize: 16,
-    color: "#666666",
+    color: "#6F6F6F",
   },
   emptyContent: {
     flex: 1,
   },
-  fab: {
-    position: "absolute",
-    right: 16,
-    bottom: 16,
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: "#0a0a0a",
+  avatar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     justifyContent: "center",
     alignItems: "center",
-    shadowColor: "#000",
+    marginRight: 12,
+  },
+  avatarText: {
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  sessionTime: {
+    fontSize: 12,
+    marginLeft: 12,
+  },
+  countPill: {
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginLeft: 8,
+  },
+  listContent: {
+    paddingBottom: 170,
+  },
+  panel: {
+    position: "absolute",
+    left: 16,
+    right: 16,
+    bottom: 16,
+    borderWidth: 1,
+    borderRadius: 24,
+    padding: 12,
+    gap: 10,
+    shadowColor: "#171717",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 5,
   },
-  fabDark: {
-    backgroundColor: "#ffffff",
+  panelProjectRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingHorizontal: 6,
+    paddingVertical: 4,
+  },
+  panelIconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  panelFolderButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 1,
+  },
+  panelProjectText: {
+    flex: 1,
+  },
+  panelProjectName: {
+    fontSize: 15,
+    fontWeight: "600",
+  },
+  panelProjectSub: {
+    fontSize: 12,
+    marginTop: 1,
+  },
+  panelActionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  newSessionPill: {
+    flex: 1,
+    height: 48,
+    borderRadius: 24,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  newSessionPillText: {
+    fontSize: 16,
+    fontWeight: "600",
   },
   // Modal styles
   modalOverlay: {
@@ -1158,7 +1281,7 @@ const styles = StyleSheet.create({
     paddingBottom: 40,
   },
   modalContentDark: {
-    backgroundColor: "#1a1a1a",
+    backgroundColor: "#1C1C1C",
   },
   modalHeader: {
     flexDirection: "row",
@@ -1169,7 +1292,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 20,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   modalBody: {
     marginBottom: 24,
@@ -1185,14 +1308,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 11,
     borderRadius: 10,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     marginBottom: 6,
   },
   projectRowDark: {
-    backgroundColor: "#2a2a2a",
+    backgroundColor: "#1C1C1C",
   },
   projectRowActive: {
-    backgroundColor: "#f5f3ff",
+    backgroundColor: "#E8EEFF",
   },
   projectRowContent: {
     flex: 1,
@@ -1200,20 +1323,20 @@ const styles = StyleSheet.create({
   projectRowName: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   projectRowNameActive: {
-    color: "#8b5cf6",
+    color: "#1456F7",
   },
   projectRowPath: {
     fontSize: 11,
-    color: "#999999",
+    color: "#8F8F8F",
     marginTop: 1,
   },
   modalLabel: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#666666",
+    color: "#6F6F6F",
     marginBottom: 8,
     textTransform: "uppercase",
   },
@@ -1221,29 +1344,29 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     padding: 16,
     borderRadius: 12,
   },
   modalDirBoxDark: {
-    backgroundColor: "#2a2a2a",
+    backgroundColor: "#1C1C1C",
   },
   modalDirText: {
     fontSize: 15,
-    color: "#0a0a0a",
+    color: "#171717",
     flex: 1,
   },
   modalInput: {
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 15,
-    color: "#0a0a0a",
+    color: "#171717",
   },
   modalInputDark: {
-    backgroundColor: "#2a2a2a",
-    color: "#ffffff",
+    backgroundColor: "#1C1C1C",
+    color: "#EDEDED",
   },
   pathChips: {
     flexDirection: "row",
@@ -1253,23 +1376,23 @@ const styles = StyleSheet.create({
   pathChip: {
     paddingHorizontal: 12,
     paddingVertical: 6,
-    backgroundColor: "#e8e5f0",
+    backgroundColor: "#E8EEFF",
     borderRadius: 16,
   },
   pathChipDark: {
-    backgroundColor: "#2a2040",
+    backgroundColor: "#161C2E",
   },
   pathChipText: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#6d28d9",
+    color: "#1456F7",
   },
   pathChipTextDark: {
-    color: "#c4b5fd",
+    color: "#C0D4FB",
   },
   modalHint: {
     fontSize: 13,
-    color: "#666666",
+    color: "#6F6F6F",
     marginTop: 12,
   },
   modalActions: {
@@ -1286,21 +1409,21 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   modalButtonSecondary: {
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F0F0F0",
   },
   modalButtonSecondaryDark: {
-    backgroundColor: "#2a2a2a",
+    backgroundColor: "#1C1C1C",
   },
   modalButtonPrimary: {
-    backgroundColor: "#0a0a0a",
+    backgroundColor: "#171717",
   },
   modalButtonPrimaryDark: {
-    backgroundColor: "#ffffff",
+    backgroundColor: "#EDEDED",
   },
   modalButtonText: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   modalButtonTextPrimary: {
     fontSize: 15,
@@ -1308,7 +1431,7 @@ const styles = StyleSheet.create({
     color: "#ffffff",
   },
   modalButtonTextPrimaryDark: {
-    color: "#0a0a0a",
+    color: "#121212",
   },
   modalButtonFull: {
     flex: 0,
@@ -1323,12 +1446,12 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   renameCardDark: {
-    backgroundColor: "#1a1a1a",
+    backgroundColor: "#1C1C1C",
   },
   renameTitle: {
     fontSize: 17,
     fontWeight: "600",
-    color: "#0a0a0a",
+    color: "#171717",
   },
   renameActions: {
     flexDirection: "row",
@@ -1346,6 +1469,6 @@ const styles = StyleSheet.create({
   renameBtnCancelText: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#888888",
+    color: "#8F8F8F",
   },
 })
