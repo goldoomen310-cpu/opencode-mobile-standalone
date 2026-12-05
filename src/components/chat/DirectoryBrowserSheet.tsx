@@ -1,4 +1,6 @@
-import { useCallback, useRef, useState } from "react"
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
+import { useMemo, useCallback, useRef, useState } from "react"
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import BottomSheet, { BottomSheetBackdrop, BottomSheetFlatList, BottomSheetTextInput } from "@gorhom/bottom-sheet"
@@ -28,6 +30,8 @@ export function DirectoryBrowserSheet({
   onSelect,
   onDismiss,
 }: Props) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const [browseDir, setBrowseDir] = useState<string | null>(null)
   const [entries, setEntries] = useState<FileEntry[]>([])
@@ -183,8 +187,8 @@ export function DirectoryBrowserSheet({
       keyboardBehavior="interactive"
       keyboardBlurBehavior="restore"
       android_keyboardInputMode="adjustResize"
-      backgroundStyle={isDark ? s.sheetDark : s.sheet}
-      handleIndicatorStyle={{ backgroundColor: isDark ? "#707070" : "#C7C7C7" }}
+      backgroundStyle={s.sheet}
+      handleIndicatorStyle={{ backgroundColor: isDark ? theme.textWeak : theme.textWeaker }}
       backdropComponent={(props) => (
         <BottomSheetBackdrop {...props} disappearsOnIndex={-1} appearsOnIndex={0} opacity={0.5} />
       )}
@@ -197,10 +201,10 @@ export function DirectoryBrowserSheet({
             <Ionicons
               name="arrow-up-circle-outline"
               size={22}
-              color={canGoUp ? (isDark ? "#8BA8FF" : "#1456F7") : isDark ? "#3a3a3a" : "#E5E5E5"}
+              color={canGoUp ? (theme.interactive) : isDark ? "#3a3a3a" : "#E5E5E5"}
             />
           </TouchableOpacity>
-          <Text style={[s.path, isDark && s.dimDark]} numberOfLines={1} ellipsizeMode="head">
+          <Text style={[s.path, ]} numberOfLines={1} ellipsizeMode="head">
             {browseDir || "…"}
           </Text>
         </View>
@@ -211,19 +215,19 @@ export function DirectoryBrowserSheet({
           {roots.map((root) => (
             <TouchableOpacity
               key={root.path}
-              style={[s.rootChip, isDark && s.rootChipDark, browseDir === root.path && s.rootChipActive]}
+              style={[s.rootChip,  browseDir === root.path && s.rootChipActive]}
               onPress={() => enter(root.path)}
               testID={`directory-root-${root.label}`}
             >
               <Ionicons
                 name={root.label === "Home" ? "home-outline" : "layers-outline"}
                 size={14}
-                color={browseDir === root.path ? "#ffffff" : isDark ? "#C0D4FB" : "#1456F7"}
+                color={browseDir === root.path ? "#ffffff" : theme.textInteractive}
               />
               <Text
                 style={[
                   s.rootChipText,
-                  isDark && s.rootChipTextDark,
+                  
                   browseDir === root.path && s.rootChipTextActive,
                 ]}
                 numberOfLines={1}
@@ -237,9 +241,9 @@ export function DirectoryBrowserSheet({
 
       <View style={s.inputWrap}>
         <BottomSheetTextInput
-          style={[s.input, isDark && s.inputDark]}
+          style={[s.input, ]}
           placeholder={t("chat.directoryBrowserSheet.jumpPlaceholder")}
-          placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
+          placeholderTextColor={theme.textWeak}
           value={jumpPath}
           onChangeText={setJumpPath}
           onSubmitEditing={goJump}
@@ -249,8 +253,8 @@ export function DirectoryBrowserSheet({
           testID="directory-jump-input"
         />
         {jumpPath.trim() && (
-          <TouchableOpacity style={[s.goBtn, isDark && s.goBtnDark]} onPress={goJump}>
-            <Ionicons name="arrow-forward" size={18} color={isDark ? "#121212" : "#ffffff"} />
+          <TouchableOpacity style={[s.goBtn, ]} onPress={goJump}>
+            <Ionicons name="arrow-forward" size={18} color={theme.buttonPrimaryText} />
           </TouchableOpacity>
         )}
       </View>
@@ -260,26 +264,26 @@ export function DirectoryBrowserSheet({
         keyExtractor={(item: FileEntry) => item.absolute}
         renderItem={({ item }: { item: FileEntry }) => (
           <TouchableOpacity
-            style={[s.row, isDark && s.rowDark]}
+            style={[s.row, ]}
             onPress={() => enter(item.absolute)}
             testID={`directory-row-${item.name}`}
           >
             <Ionicons
               name="folder-outline"
               size={20}
-              color={item.ignored ? (isDark ? "#707070" : "#bbbbbb") : isDark ? "#A0A0A0" : "#6F6F6F"}
+              color={item.ignored ? (isDark ? theme.textWeak : theme.textWeaker) : theme.textBase}
             />
             <Text style={[s.rowLabel, isDark && s.white, item.ignored && s.rowLabelDim]} numberOfLines={1}>
               {item.name}
             </Text>
-            <Ionicons name="chevron-forward" size={16} color={isDark ? "#707070" : "#C7C7C7"} />
+            <Ionicons name="chevron-forward" size={16} color={isDark ? theme.textWeak : theme.textWeaker} />
           </TouchableOpacity>
         )}
         contentContainerStyle={s.list}
         ListHeaderComponent={
           loading ? (
             <View style={s.centerBox}>
-              <ActivityIndicator color={isDark ? "#EDEDED" : "#171717"} />
+              <ActivityIndicator color={theme.textStrong} />
             </View>
           ) : error ? (
             <View style={s.centerBox}>
@@ -289,7 +293,7 @@ export function DirectoryBrowserSheet({
         }
         ListEmptyComponent={
           !loading && !error ? (
-            <Text style={[s.emptyText, isDark && s.dimDark]}>
+            <Text style={[s.emptyText, ]}>
               {browseDir
                 ? t("chat.directoryBrowserSheet.noSubfolders")
                 : t("chat.directoryBrowserSheet.enterPathHint")}
@@ -300,13 +304,13 @@ export function DirectoryBrowserSheet({
 
       <View style={s.footer}>
         <TouchableOpacity
-          style={[s.selectBtn, isDark && s.selectBtnDark, !browseDir && s.selectBtnDisabled]}
+          style={[s.selectBtn,  !browseDir && s.selectBtnDisabled]}
           onPress={handleUseFolder}
           disabled={!browseDir}
           testID="directory-select-button"
         >
-          <Ionicons name="checkmark-circle" size={18} color={isDark ? "#121212" : "#ffffff"} />
-          <Text style={[s.selectBtnText, isDark && s.selectBtnTextDark]} numberOfLines={1}>
+          <Ionicons name="checkmark-circle" size={18} color={theme.buttonPrimaryText} />
+          <Text style={[s.selectBtnText, ]} numberOfLines={1}>
             {t("chat.directoryBrowserSheet.useFolderButton", {
               folder: browseDir ? nameOf(browseDir) : t("chat.directoryBrowserSheet.thisFolderFallback"),
             })}
@@ -317,136 +321,124 @@ export function DirectoryBrowserSheet({
   )
 }
 
-const s = StyleSheet.create({
-  sheet: { backgroundColor: "#ffffff" },
-  sheetDark: { backgroundColor: "#1C1C1C" },
-  header: { paddingHorizontal: 16, paddingBottom: 8, gap: 8 },
-  title: { fontSize: 18, fontWeight: "700", color: "#171717" },
-  white: { color: "#ffffff" },
-  pathRow: {
+const createStyles = (t: Theme) => StyleSheet.create({
+sheet: { backgroundColor: t.surfaceRaised },
+header: { paddingHorizontal: 16, paddingBottom: 8, gap: 8 },
+title: { fontSize: 18, fontWeight: "700", color: t.textStrong },
+white: { color: t.buttonPrimaryText },
+pathRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
   },
-  path: {
+path: {
     flex: 1,
     fontSize: 12,
-    color: "#6F6F6F",
+    color: t.textBase,
   },
-  dimDark: { color: "#A0A0A0" },
-  rootsRow: {
+rootsRow: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 8,
     paddingHorizontal: 16,
     paddingBottom: 10,
   },
-  rootChip: {
+rootChip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 14,
-    backgroundColor: "#E8EEFF",
+    backgroundColor: t.surfaceInteractiveWeak,
   },
-  rootChipDark: { backgroundColor: "#161C2E" },
-  rootChipActive: { backgroundColor: "#1456F7" },
-  rootChipText: {
+rootChipActive: { backgroundColor: t.interactive },
+rootChipText: {
     fontSize: 12,
     fontWeight: "600",
-    color: "#1456F7",
+    color: t.interactive,
   },
-  rootChipTextDark: { color: "#C0D4FB" },
-  rootChipTextActive: { color: "#ffffff" },
-  inputWrap: {
+rootChipTextActive: { color: t.buttonPrimaryText },
+inputWrap: {
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 16,
     paddingBottom: 8,
     gap: 8,
   },
-  input: {
+input: {
     flex: 1,
     height: 40,
     borderRadius: 10,
     paddingHorizontal: 12,
-    backgroundColor: "#F0F0F0",
-    color: "#171717",
+    backgroundColor: t.borderWeaker,
+    color: t.textStrong,
     fontSize: 14,
   },
-  inputDark: {
-    backgroundColor: "#1C1C1C",
-    color: "#EDEDED",
-  },
-  goBtn: {
+goBtn: {
     width: 40,
     height: 40,
     borderRadius: 10,
-    backgroundColor: "#171717",
+    backgroundColor: t.buttonPrimary,
     alignItems: "center",
     justifyContent: "center",
   },
-  goBtnDark: { backgroundColor: "#EDEDED" },
-  list: {
+list: {
     paddingHorizontal: 16,
     paddingBottom: 8,
   },
-  row: {
+row: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
     paddingHorizontal: 14,
     paddingVertical: 11,
     borderRadius: 10,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
     marginBottom: 6,
   },
-  rowDark: { backgroundColor: "#1C1C1C" },
-  rowLabel: {
+rowLabel: {
     flex: 1,
     fontSize: 14,
     fontWeight: "600",
-    color: "#171717",
+    color: t.textStrong,
   },
-  rowLabelDim: { color: "#8F8F8F" },
-  centerBox: {
+rowLabelDim: { color: t.textWeak },
+centerBox: {
     paddingVertical: 24,
     alignItems: "center",
   },
-  errorText: {
+errorText: {
     fontSize: 13,
-    color: "#CB321C",
+    color: t.error,
     textAlign: "center",
     paddingHorizontal: 16,
   },
-  emptyText: {
+emptyText: {
     fontSize: 13,
-    color: "#8F8F8F",
+    color: t.textWeak,
     textAlign: "center",
     paddingVertical: 24,
   },
-  footer: {
+footer: {
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: "#e5e5e5",
+    borderTopColor: t.borderWeak,
   },
-  selectBtn: {
+selectBtn: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
     height: 46,
     borderRadius: 12,
-    backgroundColor: "#171717",
+    backgroundColor: t.buttonPrimary,
   },
-  selectBtnDark: { backgroundColor: "#EDEDED" },
-  selectBtnDisabled: { opacity: 0.5 },
-  selectBtnText: {
+selectBtnDisabled: { opacity: 0.5 },
+selectBtnText: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#ffffff",
+    color: t.buttonPrimaryText,
   },
-  selectBtnTextDark: { color: "#121212" },
 })

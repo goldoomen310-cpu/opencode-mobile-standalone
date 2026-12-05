@@ -22,14 +22,14 @@ import { addBreadcrumb, wrap } from "../src/lib/sentry"
 import { loadTelemetryConsent, setTelemetryConsent } from "../src/lib/telemetry"
 import { initAnalytics, trackAppOpened } from "../src/lib/analytics"
 import { flushPendingSignups } from "../src/lib/waitlist-queue-storage"
-import { getTheme } from "../src/lib/theme"
+import { useTheme } from "../src/stores/theme"
 
 const queryClient = new QueryClient()
 
 function RootLayout() {
   const colorScheme = useColorScheme()
   const isDark = colorScheme === "dark"
-  const theme = getTheme(isDark)
+  const theme = useTheme()
   const { t } = useTranslation()
 
   const { initialize: initAuth, isLoading: authLoading } = useAuth()

@@ -1,4 +1,6 @@
-import { useRef, useState } from "react"
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
+import { useMemo, useRef, useState } from "react"
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { useTranslation } from "react-i18next"
@@ -28,6 +30,8 @@ interface Props {
 }
 
 export function QuestionPrompt({ request, isDark, onReply, onReject }: Props) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const [answers, setAnswers] = useState<string[][]>(request.questions.map(() => []))
   const [custom, setCustom] = useState("")
@@ -82,7 +86,7 @@ export function QuestionPrompt({ request, isDark, onReply, onReject }: Props) {
   }
 
   return (
-    <View style={[s.card, isDark && s.cardDark]}>
+    <View style={[s.card, ]}>
       <View style={s.header}>
         <Ionicons name="chatbubble-ellipses-outline" size={18} color="#1456F7" />
         <Text style={[s.title, isDark && s.textWhite]}>{q.header || t("chat.questionPrompt.headerFallback")}</Text>
@@ -96,14 +100,14 @@ export function QuestionPrompt({ request, isDark, onReply, onReject }: Props) {
               key={opt.label}
               style={[
                 s.option,
-                isDark && s.optionDark,
+                
                 selected && s.optionSelected,
-                selected && isDark && s.optionSelectedDark,
+                
               ]}
               onPress={() => toggleOption(opt.label)}
             >
               <Text style={[s.optionLabel, isDark && s.textWhite, selected && s.optionLabelSelected]}>{opt.label}</Text>
-              {opt.description ? <Text style={[s.optionDesc, isDark && s.metaDark]}>{opt.description}</Text> : null}
+              {opt.description ? <Text style={[s.optionDesc, ]}>{opt.description}</Text> : null}
             </TouchableOpacity>
           )
         })}
@@ -112,9 +116,9 @@ export function QuestionPrompt({ request, isDark, onReply, onReject }: Props) {
           (showCustom ? (
             <View style={s.customRow}>
               <TextInput
-                style={[s.customInput, isDark && s.customInputDark]}
+                style={[s.customInput, ]}
                 placeholder={t("chat.questionPrompt.answerPlaceholder")}
-                placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
+                placeholderTextColor={theme.textWeak}
                 value={custom}
                 onChangeText={setCustom}
                 onSubmitEditing={submitCustom}
@@ -125,7 +129,7 @@ export function QuestionPrompt({ request, isDark, onReply, onReject }: Props) {
               </TouchableOpacity>
             </View>
           ) : (
-            <TouchableOpacity style={[s.option, isDark && s.optionDark]} onPress={() => setShowCustom(true)}>
+            <TouchableOpacity style={[s.option, ]} onPress={() => setShowCustom(true)}>
               <Text style={[s.optionLabel, { color: "#1456F7" }]}>{t("chat.questionPrompt.customAnswerLabel")}</Text>
             </TouchableOpacity>
           ))}
@@ -133,11 +137,11 @@ export function QuestionPrompt({ request, isDark, onReply, onReject }: Props) {
 
       <View style={s.footer}>
         <TouchableOpacity onPress={reject}>
-          <Text style={[s.dismiss, isDark && s.metaDark]}>{t("chat.questionPrompt.dismiss")}</Text>
+          <Text style={[s.dismiss, ]}>{t("chat.questionPrompt.dismiss")}</Text>
         </TouchableOpacity>
         {(request.questions.length > 1 || q.multiple) && (
           <TouchableOpacity
-            style={[s.submitBtn, isDark && s.submitBtnDark]}
+            style={[s.submitBtn, ]}
             onPress={() => {
               if (current < request.questions.length - 1) {
                 setCurrent(current + 1)
@@ -156,57 +160,48 @@ export function QuestionPrompt({ request, isDark, onReply, onReject }: Props) {
   )
 }
 
-const s = StyleSheet.create({
-  card: {
+const createStyles = (t: Theme) => StyleSheet.create({
+card: {
     flexShrink: 1,
     margin: 12,
     padding: 16,
-    backgroundColor: "#E8EEFF",
+    backgroundColor: t.surfaceInteractiveWeak,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#E8EEFF",
+    borderColor: t.surfaceInteractiveWeak,
   },
-  cardDark: { backgroundColor: "#1C1C1C", borderColor: "#1C1C1C" },
-  header: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 8 },
-  title: { fontSize: 15, fontWeight: "600", color: "#1456F7" },
-  textWhite: { color: "#ffffff" },
-  body: { flexShrink: 1 },
-  question: { fontSize: 14, lineHeight: 20, color: "#171717" },
-  metaDark: { color: "#707070" },
-
-  options: { gap: 8, paddingBottom: 1 },
-  option: {
+header: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 8 },
+title: { fontSize: 15, fontWeight: "600", color: t.interactive },
+textWhite: { color: t.buttonPrimaryText },
+body: { flexShrink: 1 },
+question: { fontSize: 14, lineHeight: 20, color: t.textStrong },
+options: { gap: 8, paddingBottom: 1 },
+option: {
     padding: 12,
     borderRadius: 8,
-    backgroundColor: "#ffffff",
+    backgroundColor: t.surfaceRaised,
     borderWidth: 1,
-    borderColor: "#e5e5e5",
+    borderColor: t.borderWeak,
   },
-  optionDark: { backgroundColor: "#1C1C1C", borderColor: "#3a3a3a" },
-  optionSelected: { borderColor: "#1456F7", backgroundColor: "#E8EEFF" },
-  optionSelectedDark: { borderColor: "#8BA8FF", backgroundColor: "#161C2E" },
-  optionLabel: { fontSize: 14, fontWeight: "600", color: "#171717" },
-  optionLabelSelected: { color: "#1456F7" },
-  optionDesc: { fontSize: 12, color: "#6F6F6F", marginTop: 2 },
-
-  customRow: { flexDirection: "row", gap: 8 },
-  customInput: {
+optionSelected: { borderColor: t.interactive, backgroundColor: t.surfaceInteractiveWeak },
+optionLabel: { fontSize: 14, fontWeight: "600", color: t.textStrong },
+optionLabelSelected: { color: t.interactive },
+optionDesc: { fontSize: 12, color: t.textBase, marginTop: 2 },
+customRow: { flexDirection: "row", gap: 8 },
+customInput: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: t.surfaceRaised,
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 14,
     borderWidth: 1,
-    borderColor: "#e5e5e5",
-    color: "#171717",
+    borderColor: t.borderWeak,
+    color: t.textStrong,
   },
-  customInputDark: { backgroundColor: "#1C1C1C", borderColor: "#3a3a3a", color: "#EDEDED" },
-  customSubmit: { justifyContent: "center", alignItems: "center", padding: 8 },
-
-  footer: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 12 },
-  dismiss: { fontSize: 14, color: "#8F8F8F" },
-  submitBtn: { backgroundColor: "#1456F7", paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
-  submitBtnDark: { backgroundColor: "#8BA8FF" },
-  submitText: { color: "#ffffff", fontWeight: "600", fontSize: 14 },
+customSubmit: { justifyContent: "center", alignItems: "center", padding: 8 },
+footer: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 12 },
+dismiss: { fontSize: 14, color: t.textWeak },
+submitBtn: { backgroundColor: t.interactive, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
+submitText: { color: t.buttonPrimaryText, fontWeight: "600", fontSize: 14 },
 })

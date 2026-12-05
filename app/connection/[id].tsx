@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react"
+import type { Theme } from "../../src/lib/theme"
+import { useTheme } from "../../src/stores/theme"
+import { useMemo, useEffect, useState } from "react"
 import {
   View,
   Text,
@@ -37,6 +39,8 @@ const CONNECTION_TYPES: Array<{
 ]
 
 export default function EditConnectionScreen() {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const { id } = useLocalSearchParams<{ id: string }>()
   const colorScheme = useColorScheme()
   const isDark = colorScheme === "dark"
@@ -67,8 +71,8 @@ export default function EditConnectionScreen() {
 
   if (!connection) {
     return (
-      <View style={[styles.container, isDark && styles.containerDark, styles.center]}>
-        <Text style={[styles.errorText, isDark && styles.textDark]}>{t("connection.edit.notFound")}</Text>
+      <View style={[styles.container,  styles.center]}>
+        <Text style={[styles.errorText, ]}>{t("connection.edit.notFound")}</Text>
       </View>
     )
   }
@@ -184,7 +188,7 @@ export default function EditConnectionScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={[styles.container, isDark && styles.containerDark]}
+      style={[styles.container, ]}
       behavior="padding"
       keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 0}
     >
@@ -194,30 +198,28 @@ export default function EditConnectionScreen() {
       keyboardShouldPersistTaps="handled"
     >
       {/* Connection Type */}
-      <Text style={[styles.label, isDark && styles.labelDark]}>{t("connection.shared.connectionType")}</Text>
+      <Text style={[styles.label, ]}>{t("connection.shared.connectionType")}</Text>
       <View style={styles.typeContainer}>
         {CONNECTION_TYPES.map((opt) => (
           <TouchableOpacity
             key={opt.type}
             style={[
               styles.typeOption,
-              isDark && styles.typeOptionDark,
+              
               type === opt.type && styles.typeOptionSelected,
-              type === opt.type && isDark && styles.typeOptionSelectedDark,
             ]}
             onPress={() => setType(opt.type)}
           >
             <Ionicons
               name={opt.icon}
               size={20}
-              color={type === opt.type ? (isDark ? "#121212" : "#ffffff") : isDark ? "#A0A0A0" : "#6F6F6F"}
+              color={type === opt.type ? (theme.buttonPrimaryText) : theme.textBase}
             />
             <Text
               style={[
                 styles.typeLabel,
-                isDark && styles.textDark,
+                
                 type === opt.type && styles.typeLabelSelected,
-                type === opt.type && isDark && styles.typeLabelSelectedDark,
               ]}
             >
               {t(opt.labelKey)}
@@ -227,21 +229,21 @@ export default function EditConnectionScreen() {
       </View>
 
       {/* Name */}
-      <Text style={[styles.label, isDark && styles.labelDark]}>{t("connection.shared.name")}</Text>
+      <Text style={[styles.label, ]}>{t("connection.shared.name")}</Text>
       <TextInput
-        style={[styles.input, isDark && styles.inputDark]}
+        style={[styles.input, ]}
         placeholder={t("connection.shared.namePlaceholder")}
-        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
+        placeholderTextColor={theme.textWeak}
         value={name}
         onChangeText={setName}
       />
 
       {/* URL */}
-      <Text style={[styles.label, isDark && styles.labelDark]}>{t("connection.shared.serverUrl")}</Text>
+      <Text style={[styles.label, ]}>{t("connection.shared.serverUrl")}</Text>
       <TextInput
-        style={[styles.input, isDark && styles.inputDark]}
+        style={[styles.input, ]}
         placeholder="http://192.168.1.100:4096"
-        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
+        placeholderTextColor={theme.textWeak}
         value={url}
         onChangeText={setUrl}
         autoCapitalize="none"
@@ -250,37 +252,37 @@ export default function EditConnectionScreen() {
       />
 
       {/* Directory */}
-      <Text style={[styles.label, isDark && styles.labelDark]}>{t("connection.shared.directoryOptional")}</Text>
+      <Text style={[styles.label, ]}>{t("connection.shared.directoryOptional")}</Text>
       <TextInput
-        style={[styles.input, isDark && styles.inputDark]}
+        style={[styles.input, ]}
         placeholder="/path/to/project"
-        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
+        placeholderTextColor={theme.textWeak}
         value={directory}
         onChangeText={setDirectory}
         autoCapitalize="none"
         autoCorrect={false}
       />
-      <Text style={[styles.hint, isDark && styles.hintDark]}>{t("connection.edit.directoryHint")}</Text>
+      <Text style={[styles.hint, ]}>{t("connection.edit.directoryHint")}</Text>
 
       {/* Auth */}
-      <Text style={[styles.sectionTitle, isDark && styles.textDark]}>{t("connection.shared.authentication")}</Text>
+      <Text style={[styles.sectionTitle, ]}>{t("connection.shared.authentication")}</Text>
 
-      <Text style={[styles.label, isDark && styles.labelDark]}>{t("connection.shared.username")}</Text>
+      <Text style={[styles.label, ]}>{t("connection.shared.username")}</Text>
       <TextInput
-        style={[styles.input, isDark && styles.inputDark]}
+        style={[styles.input, ]}
         placeholder="admin"
-        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
+        placeholderTextColor={theme.textWeak}
         value={username}
         onChangeText={setUsername}
         autoCapitalize="none"
         autoCorrect={false}
       />
 
-      <Text style={[styles.label, isDark && styles.labelDark]}>{t("connection.edit.passwordLabel")}</Text>
+      <Text style={[styles.label, ]}>{t("connection.edit.passwordLabel")}</Text>
       <TextInput
-        style={[styles.input, isDark && styles.inputDark]}
+        style={[styles.input, ]}
         placeholder="••••••••"
-        placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
+        placeholderTextColor={theme.textWeak}
         value={password}
         onChangeText={setPassword}
         secureTextEntry
@@ -289,29 +291,29 @@ export default function EditConnectionScreen() {
       {/* Actions */}
       <View style={styles.actions}>
         <TouchableOpacity
-          style={[styles.testButton, isDark && styles.testButtonDark]}
+          style={[styles.testButton, ]}
           onPress={handleTest}
           disabled={isTesting}
         >
           {isTesting ? (
-            <ActivityIndicator size="small" color={isDark ? "#EDEDED" : "#171717"} />
+            <ActivityIndicator size="small" color={theme.textStrong} />
           ) : (
             <>
-              <Ionicons name="pulse" size={20} color={isDark ? "#EDEDED" : "#171717"} />
-              <Text style={[styles.testButtonText, isDark && styles.textDark]}>{t("connection.edit.testButton")}</Text>
+              <Ionicons name="pulse" size={20} color={theme.textStrong} />
+              <Text style={[styles.testButtonText, ]}>{t("connection.edit.testButton")}</Text>
             </>
           )}
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.saveButton, isDark && styles.saveButtonDark]}
+          style={[styles.saveButton, ]}
           onPress={handleSave}
           disabled={isSaving}
         >
           {isSaving ? (
-            <ActivityIndicator size="small" color={isDark ? "#121212" : "#ffffff"} />
+            <ActivityIndicator size="small" color={theme.buttonPrimaryText} />
           ) : (
-            <Text style={[styles.saveButtonText, isDark && styles.saveButtonTextDark]}>
+            <Text style={[styles.saveButtonText, ]}>
               {t("connection.edit.saveButton")}
             </Text>
           )}
@@ -327,105 +329,80 @@ export default function EditConnectionScreen() {
   )
 }
 
-const styles = StyleSheet.create({
-  container: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: t.surfaceRaised,
   },
-  containerDark: {
-    backgroundColor: "#121212",
-  },
-  center: {
+center: {
     justifyContent: "center",
     alignItems: "center",
   },
-  content: {
+content: {
     padding: 16,
     paddingBottom: 32,
   },
-  errorText: {
+errorText: {
     fontSize: 16,
-    color: "#6F6F6F",
+    color: t.textBase,
   },
-  label: {
+label: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#171717",
+    color: t.textStrong,
     marginTop: 16,
     marginBottom: 8,
   },
-  labelDark: {
-    color: "#EDEDED",
-  },
-  typeContainer: {
+typeContainer: {
     flexDirection: "row",
     gap: 8,
   },
-  typeOption: {
+typeOption: {
     flex: 1,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     padding: 12,
     borderRadius: 8,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
     gap: 6,
   },
-  typeOptionDark: {
-    backgroundColor: "#1C1C1C",
+typeOptionSelected: {
+    backgroundColor: t.buttonPrimary,
   },
-  typeOptionSelected: {
-    backgroundColor: "#171717",
-  },
-  typeOptionSelectedDark: {
-    backgroundColor: "#EDEDED",
-  },
-  typeLabel: {
+typeLabel: {
     fontSize: 13,
     fontWeight: "500",
-    color: "#6F6F6F",
+    color: t.textBase,
   },
-  textDark: {
-    color: "#EDEDED",
+typeLabelSelected: {
+    color: t.buttonPrimaryText,
   },
-  typeLabelSelected: {
-    color: "#ffffff",
-  },
-  typeLabelSelectedDark: {
-    color: "#121212",
-  },
-  input: {
-    backgroundColor: "#F0F0F0",
+input: {
+    backgroundColor: t.borderWeaker,
     borderRadius: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
-    color: "#171717",
+    color: t.textStrong,
   },
-  inputDark: {
-    backgroundColor: "#1C1C1C",
-    color: "#EDEDED",
-  },
-  hint: {
+hint: {
     fontSize: 13,
-    color: "#6F6F6F",
+    color: t.textBase,
     marginTop: 6,
   },
-  hintDark: {
-    color: "#A0A0A0",
-  },
-  sectionTitle: {
+sectionTitle: {
     fontSize: 18,
     fontWeight: "600",
-    color: "#171717",
+    color: t.textStrong,
     marginTop: 32,
     marginBottom: 8,
   },
-  actions: {
+actions: {
     marginTop: 32,
     gap: 12,
   },
-  testButton: {
+testButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -433,46 +410,37 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#e5e5e5",
+    borderColor: t.borderWeak,
   },
-  testButtonDark: {
-    borderColor: "#282828",
-  },
-  testButtonText: {
+testButtonText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#171717",
+    color: t.textStrong,
   },
-  saveButton: {
+saveButton: {
     alignItems: "center",
     justifyContent: "center",
     padding: 16,
     borderRadius: 12,
-    backgroundColor: "#171717",
+    backgroundColor: t.buttonPrimary,
   },
-  saveButtonDark: {
-    backgroundColor: "#EDEDED",
-  },
-  saveButtonText: {
+saveButtonText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#ffffff",
+    color: t.buttonPrimaryText,
   },
-  saveButtonTextDark: {
-    color: "#121212",
-  },
-  deleteButton: {
+deleteButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
     padding: 16,
     borderRadius: 12,
-    backgroundColor: "#FCECEC",
+    backgroundColor: t.surfaceCritical,
   },
-  deleteButtonText: {
+deleteButtonText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#CB321C",
+    color: t.error,
   },
 })

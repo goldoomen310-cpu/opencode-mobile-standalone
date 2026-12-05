@@ -1,3 +1,5 @@
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
 // Read-only subagent surface (#187): a collapsible Subagents section on the
 // parent detail screen — one row per child session (title, agent/model, live
 // status, error) plus a parent summary badge. No navigation, no management:
@@ -8,7 +10,7 @@
 // from the SSE sessionStatus map + sessionErrors record (see
 // src/lib/session-children.ts). A load failure never blocks the screen — the
 // section shows its own error + retry.
-import { useCallback, useState } from "react"
+import { useMemo, useCallback, useState } from "react"
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from "react-native"
 import { useFocusEffect } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
@@ -67,6 +69,8 @@ interface RowProps {
 }
 
 function SubagentRow({ child, status, error, isDark }: RowProps) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const agentLine = child.agent ? child.agent : null
   const modelLine = child.model ? `${child.model.providerID}/${child.model.modelID}` : null
@@ -74,13 +78,13 @@ function SubagentRow({ child, status, error, isDark }: RowProps) {
     .filter((part) => part !== null && part !== "")
     .join(" · ")
   return (
-    <View style={[s.row, isDark && s.rowDark]} testID={`subagent-row-${child.id}`}>
+    <View style={[s.row, ]} testID={`subagent-row-${child.id}`}>
       <View style={s.rowMain}>
-        <Text style={[s.rowTitle, isDark && s.textDark]} numberOfLines={1}>
+        <Text style={[s.rowTitle, ]} numberOfLines={1}>
           {child.title || "Untitled subagent"}
         </Text>
         {secondLine !== "" && (
-          <Text style={[s.rowMeta, isDark && s.metaDark]} numberOfLines={1}>
+          <Text style={[s.rowMeta, ]} numberOfLines={1}>
             {secondLine}
           </Text>
         )}
@@ -100,6 +104,8 @@ function SubagentRow({ child, status, error, isDark }: RowProps) {
 const EMPTY_CHILDREN: Session[] = []
 
 export function SubagentSection({ parentId, isDark }: { parentId: string; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const [expanded, setExpanded] = useState(false)
   const childrenByParent = useSessions((state) => state.childrenByParent)
@@ -127,7 +133,7 @@ export function SubagentSection({ parentId, isDark }: { parentId: string; isDark
   const detail = detailParts.length > 0 ? detailParts.join(" · ") : t("subagents.done")
 
   return (
-    <View style={[s.container, isDark && s.containerDark]} testID="subagents-section">
+    <View style={[s.container, ]} testID="subagents-section">
       <TouchableOpacity
         onPress={() => setExpanded((prev) => !prev)}
         style={s.header}
@@ -137,15 +143,15 @@ export function SubagentSection({ parentId, isDark }: { parentId: string; isDark
         <Ionicons
           name={expanded ? "chevron-down-outline" : "chevron-forward-outline"}
           size={18}
-          color={isDark ? "#EDEDED" : "#171717"}
+          color={theme.textStrong}
         />
-        <Text style={[s.headerTitle, isDark && s.textDark]}>
+        <Text style={[s.headerTitle, ]}>
           {t("subagents.title")} ({summary.total})
         </Text>
-        {childrenLoading && <ActivityIndicator size="small" color={isDark ? "#EDEDED" : "#171717"} />}
+        {childrenLoading && <ActivityIndicator size="small" color={theme.textStrong} />}
         {summary.total > 0 && dotColor && <View style={[s.dot, { backgroundColor: dotColor }]} />}
         {summary.total > 0 && (
-          <Text style={[s.summary, isDark && s.metaDark]} numberOfLines={1}>
+          <Text style={[s.summary, ]} numberOfLines={1}>
             {t("subagents.summary", { count: summary.total, detail })}
           </Text>
         )}
@@ -154,7 +160,7 @@ export function SubagentSection({ parentId, isDark }: { parentId: string; isDark
       {expanded &&
         (childrenError ? (
           <View style={s.body}>
-            <Text style={[s.bodyText, isDark && s.metaDark]} testID="subagents-error">
+            <Text style={[s.bodyText, ]} testID="subagents-error">
               {t("subagents.loadError")}
             </Text>
             <TouchableOpacity onPress={() => void loadChildren(parentId)} testID="subagents-retry" hitSlop={8}>
@@ -163,7 +169,7 @@ export function SubagentSection({ parentId, isDark }: { parentId: string; isDark
           </View>
         ) : summary.total === 0 && !childrenLoading ? (
           <View style={s.body}>
-            <Text style={[s.bodyText, isDark && s.metaDark]} testID="subagents-empty">
+            <Text style={[s.bodyText, ]} testID="subagents-empty">
               {t("subagents.none")}
             </Text>
           </View>
@@ -184,94 +190,81 @@ export function SubagentSection({ parentId, isDark }: { parentId: string; isDark
   )
 }
 
-const s = StyleSheet.create({
-  container: {
-    backgroundColor: "#ffffff",
+const createStyles = (t: Theme) => StyleSheet.create({
+container: {
+    backgroundColor: t.surfaceRaised,
     borderBottomWidth: 1,
-    borderBottomColor: "#e5e5e5",
+    borderBottomColor: t.borderWeak,
   },
-  containerDark: {
-    backgroundColor: "#121212",
-    borderBottomColor: "#1C1C1C",
-  },
-  header: {
+header: {
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 16,
     paddingVertical: 10,
     gap: 6,
   },
-  headerTitle: {
+headerTitle: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#171717",
+    color: t.textStrong,
   },
-  textDark: {
-    color: "#EDEDED",
-  },
-  metaDark: {
-    color: "#707070",
-  },
-  dot: {
+dot: {
     width: 8,
     height: 8,
     borderRadius: 4,
   },
-  summary: {
+summary: {
     flex: 1,
     fontSize: 13,
-    color: "#6F6F6F",
+    color: t.textBase,
     textAlign: "right",
   },
-  body: {
+body: {
     paddingHorizontal: 16,
     paddingBottom: 12,
     gap: 8,
   },
-  bodyText: {
+bodyText: {
     fontSize: 14,
-    color: "#6F6F6F",
+    color: t.textBase,
   },
-  retry: {
+retry: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#1456F7",
+    color: t.interactive,
   },
-  row: {
+row: {
     flexDirection: "row",
     alignItems: "flex-start",
     paddingVertical: 8,
     borderTopWidth: 1,
-    borderTopColor: "#f0f0f0",
+    borderTopColor: t.borderWeaker,
     gap: 8,
   },
-  rowDark: {
-    borderTopColor: "#1C1C1C",
-  },
-  rowMain: {
+rowMain: {
     flex: 1,
     gap: 2,
   },
-  rowTitle: {
+rowTitle: {
     fontSize: 15,
-    color: "#171717",
+    color: t.textStrong,
   },
-  rowMeta: {
+rowMeta: {
     fontSize: 13,
-    color: "#6F6F6F",
+    color: t.textBase,
   },
-  rowError: {
+rowError: {
     fontSize: 13,
-    color: "#CB321C",
+    color: t.error,
   },
-  pill: {
+pill: {
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 3,
   },
-  pillText: {
+pillText: {
     fontSize: 12,
     fontWeight: "600",
-    color: "#ffffff",
+    color: t.buttonPrimaryText,
   },
 })

@@ -4,6 +4,8 @@ import { type Category, defaultPreferences } from "../lib/notifications"
 import { clampPageSize, mergeStoredSettings } from "../lib/settings-merge"
 import { setAppLocale } from "../lib/i18n/config"
 import type { LocalePreference } from "../lib/i18n/locale-resolve"
+import { DEFAULT_PRESET, isPresetId, type PresetId } from "../lib/theme"
+import { useThemePreset } from "./theme-preset"
 
 const SETTINGS_KEY = "opencode_settings"
 
@@ -11,12 +13,14 @@ interface Settings {
   pageSize: number
   notifications: Record<Category, boolean>
   locale: LocalePreference
+  themePreset: PresetId
 }
 
 const DEFAULTS: Settings = {
   pageSize: 25,
   notifications: { ...defaultPreferences },
   locale: "system",
+  themePreset: DEFAULT_PRESET,
 }
 
 interface SettingsState extends Settings {
@@ -25,10 +29,16 @@ interface SettingsState extends Settings {
   setPageSize: (size: number) => Promise<void>
   setNotification: (category: Category, enabled: boolean) => Promise<void>
   setLocale: (locale: LocalePreference) => Promise<void>
+  setThemePreset: (preset: PresetId) => Promise<void>
 }
 
 function snapshot(get: () => SettingsState): Settings {
-  return { pageSize: get().pageSize, notifications: get().notifications, locale: get().locale }
+  return {
+    pageSize: get().pageSize,
+    notifications: get().notifications,
+    locale: get().locale,
+    themePreset: get().themePreset,
+  }
 }
 
 async function persist(settings: Settings) {
@@ -45,6 +55,8 @@ export const useSettings = create<SettingsState>((set, get) => ({
       const parsed = JSON.parse(raw) as Partial<Settings>
       // Merge stored settings with defaults so new fields/categories get their default
       const merged = mergeStoredSettings(DEFAULTS, parsed)
+      if (!isPresetId(merged.themePreset)) merged.themePreset = DEFAULT_PRESET
+      useThemePreset.getState().setPresetId(merged.themePreset)
       set({ ...merged, loaded: true })
       setAppLocale(merged.locale)
       return
@@ -68,5 +80,12 @@ export const useSettings = create<SettingsState>((set, get) => ({
     set({ locale })
     setAppLocale(locale) // applies immediately
     await persist({ ...snapshot(get), locale })
+  },
+
+  setThemePreset: async (themePreset) => {
+    if (!isPresetId(themePreset)) return
+    set({ themePreset })
+    useThemePreset.getState().setPresetId(themePreset)
+    await persist({ ...snapshot(get), themePreset })
   },
 }))

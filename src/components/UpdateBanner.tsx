@@ -1,3 +1,5 @@
+import type { Theme } from "../lib/theme"
+import { useTheme } from "../stores/theme"
 /**
  * "A newer version exists" — the only way a sideloaded install ever learns that.
  *
@@ -10,13 +12,15 @@
  * iOS, or once dismissed — so the common case costs one hook and no pixels.
  */
 
-import { useCallback, useEffect, useState } from "react"
+import { useMemo, useCallback, useEffect, useState } from "react"
 import { View, Text, TouchableOpacity, StyleSheet, Linking } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { useTranslation } from "react-i18next"
 import { checkForUpdate, dismissUpdate, CURRENT_VERSION, type AvailableUpdate } from "../lib/update-check"
 
 export function UpdateBanner({ isDark }: { isDark: boolean }) {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const [update, setUpdate] = useState<AvailableUpdate | null>(null)
 
@@ -48,60 +52,48 @@ export function UpdateBanner({ isDark }: { isDark: boolean }) {
   if (!update) return null
 
   return (
-    <View style={[styles.banner, isDark && styles.bannerDark]} testID="update-banner">
-      <Ionicons name="arrow-up-circle" size={20} color={isDark ? "#8BA8FF" : "#0369a1"} />
+    <View style={[styles.banner, ]} testID="update-banner">
+      <Ionicons name="arrow-up-circle" size={20} color={theme.interactive} />
       <View style={styles.text}>
-        <Text style={[styles.title, isDark && styles.titleDark]}>{t("update.available")}</Text>
-        <Text style={[styles.body, isDark && styles.bodyDark]} numberOfLines={1}>
+        <Text style={[styles.title, ]}>{t("update.available")}</Text>
+        <Text style={[styles.body, ]} numberOfLines={1}>
           {t("update.body", { version: update.version, current: CURRENT_VERSION })}
         </Text>
       </View>
       <TouchableOpacity onPress={onOpen} testID="update-banner-open" hitSlop={8}>
-        <Text style={[styles.action, isDark && styles.actionDark]}>{t("update.action")}</Text>
+        <Text style={[styles.action, ]}>{t("update.action")}</Text>
       </TouchableOpacity>
       <TouchableOpacity onPress={onDismiss} testID="update-banner-dismiss" hitSlop={8}>
-        <Ionicons name="close" size={18} color={isDark ? "#94a3b8" : "#64748b"} />
+        <Ionicons name="close" size={18} color={theme.textWeak} />
       </TouchableOpacity>
     </View>
   )
 }
 
-const styles = StyleSheet.create({
-  banner: {
+const createStyles = (t: Theme) => StyleSheet.create({
+banner: {
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    backgroundColor: "#E8EEFF",
+    backgroundColor: t.surfaceInteractiveWeak,
   },
-  bannerDark: {
-    backgroundColor: "#161C2E",
-  },
-  text: {
+text: {
     flex: 1,
   },
-  title: {
+title: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#0c4a6e",
+    color: t.interactive,
   },
-  titleDark: {
-    color: "#e0f2fe",
-  },
-  body: {
+body: {
     fontSize: 12,
-    color: "#0369a1",
+    color: t.textBase,
   },
-  bodyDark: {
-    color: "#94a3b8",
-  },
-  action: {
+action: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#0369a1",
-  },
-  actionDark: {
-    color: "#8BA8FF",
+    color: t.interactive,
   },
 })

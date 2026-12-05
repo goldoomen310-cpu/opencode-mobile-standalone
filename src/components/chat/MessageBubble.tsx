@@ -1,4 +1,6 @@
-import { memo } from "react"
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
+import { memo, useMemo } from "react"
 import { View, Text, Image, StyleSheet, ScrollView, TouchableOpacity, Dimensions, Platform } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { Markdown, LinkifiedText } from "../markdown"
@@ -31,6 +33,8 @@ interface Props {
 // built-in block-level memoization that eliminates re-renders for stable blocks
 export const MessageBubble = memo(
   function MessageBubble({ message, parts, isDark, onSelectText, onEdit }: Props) {
+    const theme = useTheme()
+    const s = useMemo(() => createStyles(theme), [theme])
     const isUser = message.role === "user"
 
     const textParts = parts.filter((p) => p.type === "text")
@@ -45,8 +49,6 @@ export const MessageBubble = memo(
         style={[
           s.bubble,
           isUser ? s.user : s.assistant,
-          isUser && isDark && s.userDark,
-          !isUser && isDark && s.assistantDark,
         ]}
         testID={`chat-bubble-${message.role}`}
       >
@@ -55,11 +57,11 @@ export const MessageBubble = memo(
           <Ionicons
             name={isUser ? "person" : "sparkles"}
             size={14}
-            color={isUser ? (isDark ? "#EDEDED" : "#171717") : isDark ? "#8BA8FF" : "#1456F7"}
+            color={isUser ? (theme.textStrong) : theme.interactive}
           />
           <Text style={[s.role, isUser && s.roleUser, isDark && s.textWhite]}>{isUser ? "You" : "Assistant"}</Text>
-          {message.model && <Text style={[s.modelTag, isDark && s.modelTagDark]}>{message.model.modelID}</Text>}
-          {!isUser && message.modelID && <Text style={[s.modelTag, isDark && s.modelTagDark]}>{message.modelID}</Text>}
+          {message.model && <Text style={[s.modelTag, ]}>{message.model.modelID}</Text>}
+          {!isUser && message.modelID && <Text style={[s.modelTag, ]}>{message.modelID}</Text>}
           {/* Message actions are taps in a right-aligned group at the end of the
               header row — "Select text" sits immediately left of "Edit". Nothing
               here is a bubble-wide gesture: a long-press on the bubble competed
@@ -69,24 +71,24 @@ export const MessageBubble = memo(
             <View style={s.actions}>
               {onSelectText && hasSelectableContent(parts) && (
                 <TouchableOpacity
-                  style={[s.selectChip, isDark && s.selectChipDark]}
+                  style={[s.selectChip, ]}
                   hitSlop={8}
                   onPress={() => onSelectText(message.id)}
                   testID={`message-select-text-${message.id}`}
                 >
-                  <Text selectable={false} style={[s.selectChipText, isDark && s.selectChipTextDark]}>
+                  <Text selectable={false} style={[s.selectChipText, ]}>
                     Select text
                   </Text>
                 </TouchableOpacity>
               )}
               {isUser && onEdit && (
                 <TouchableOpacity
-                  style={[s.selectChip, isDark && s.selectChipDark]}
+                  style={[s.selectChip, ]}
                   hitSlop={8}
                   onPress={() => onEdit(message.id)}
                   testID={`message-edit-${message.id}`}
                 >
-                  <Text selectable={false} style={[s.selectChipText, isDark && s.selectChipTextDark]}>
+                  <Text selectable={false} style={[s.selectChipText, ]}>
                     Edit
                   </Text>
                 </TouchableOpacity>
@@ -107,7 +109,7 @@ export const MessageBubble = memo(
               <View key={fp.id} style={s.imageWrap}>
                 <Image source={{ uri: fp.url }} style={s.attachedImage} resizeMode="cover" />
                 {fp.filename && (
-                  <Text style={[s.imageLabel, isDark && s.imageLabelDark]} numberOfLines={1}>
+                  <Text style={[s.imageLabel, ]} numberOfLines={1}>
                     {fp.filename}
                   </Text>
                 )}
@@ -144,8 +146,8 @@ export const MessageBubble = memo(
             an errored run looked identical to a successful one when reading
             history; the live case is covered by the session error banner. */}
         {message.error?.message && (
-          <View style={[s.errorBlock, isDark && s.errorBlockDark]}>
-            <Text style={[s.errorBlockText, isDark && s.errorBlockTextDark]} selectable={Platform.OS === "ios"}>
+          <View style={[s.errorBlock, ]}>
+            <Text style={[s.errorBlockText, ]} selectable={Platform.OS === "ios"}>
               {message.error.message}
             </Text>
           </View>
@@ -153,7 +155,7 @@ export const MessageBubble = memo(
 
         {/* Tokens/cost for assistant messages */}
         {!isUser && message.tokens && (
-          <Text style={[s.tokens, isDark && s.tokensDark]}>
+          <Text style={[s.tokens, ]}>
             {message.tokens.input + message.tokens.output} tokens
             {message.cost ? ` · $${message.cost.toFixed(4)}` : ""}
           </Text>
@@ -180,19 +182,15 @@ export const MessageBubble = memo(
   },
 )
 
-const s = StyleSheet.create({
-  bubble: { marginBottom: 16, padding: 12, borderRadius: 12, maxWidth: "100%" },
-  user: { backgroundColor: "#E8EEFF", marginLeft: 32 },
-  userDark: { backgroundColor: "#161C2E" },
-  assistant: { backgroundColor: "#F8F8F8" },
-  assistantDark: { backgroundColor: "#121212" },
-
-  header: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 8 },
-  role: { fontSize: 13, fontWeight: "600", color: "#6F6F6F" },
-  roleUser: { color: "#171717" },
-  textWhite: { color: "#ffffff" },
-
-  actions: {
+const createStyles = (t: Theme) => StyleSheet.create({
+bubble: { marginBottom: 16, padding: 12, borderRadius: 12, maxWidth: "100%" },
+user: { backgroundColor: t.surfaceInteractiveWeak, marginLeft: 32 },
+assistant: { backgroundColor: t.background },
+header: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 8 },
+role: { fontSize: 13, fontWeight: "600", color: t.textBase },
+roleUser: { color: t.textStrong },
+textWhite: { color: t.buttonPrimaryText },
+actions: {
     // Pushes the group to the right edge of the header row; the chips inside it
     // stay adjacent in source order (Select text, then Edit).
     marginLeft: "auto",
@@ -201,58 +199,44 @@ const s = StyleSheet.create({
     gap: 6,
     flexShrink: 0,
   },
-  selectChip: {
+selectChip: {
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#d4d4d4",
+    borderColor: t.borderWeak,
     flexShrink: 0,
   },
-  selectChipDark: { borderColor: "#505050" },
-  selectChipText: { fontSize: 11, color: "#525252" },
-  selectChipTextDark: { color: "#d4d4d4" },
-
-  modelTag: {
+selectChipText: { fontSize: 11, color: t.textBase },
+modelTag: {
     fontSize: 11,
-    color: "#8F8F8F",
-    backgroundColor: "#e5e5e5",
+    color: t.textWeak,
+    backgroundColor: t.borderWeak,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
     overflow: "hidden",
   },
-  modelTagDark: { backgroundColor: "#1C1C1C", color: "#A0A0A0" },
-
-  messageText: { fontSize: 15, lineHeight: 22, color: "#171717" },
-  markdownWrap: { marginHorizontal: -4 },
-
-  tokens: { fontSize: 11, color: "#8F8F8F", marginTop: 8 },
-  tokensDark: { color: "#707070" },
-
-  // Run-level error block inside an assistant bubble
-  errorBlock: {
+messageText: { fontSize: 15, lineHeight: 22, color: t.textStrong },
+markdownWrap: { marginHorizontal: -4 },
+tokens: { fontSize: 11, color: t.textWeak, marginTop: 8 },
+errorBlock: {
     marginTop: 8,
     padding: 10,
     borderRadius: 8,
-    backgroundColor: "#FCECEC",
+    backgroundColor: t.surfaceCritical,
     borderWidth: 1,
-    borderColor: "#FCECEC",
+    borderColor: t.surfaceCritical,
   },
-  errorBlockDark: { backgroundColor: "#2A1414", borderColor: "#2A1414" },
-  errorBlockText: { color: "#CB321C", fontSize: 13 },
-  errorBlockTextDark: { color: "#E85A5A" },
-
-  // Images
-  imageScroll: { marginBottom: 8 },
-  imageRow: { gap: 8 },
-  imageWrap: { alignItems: "center" },
-  attachedImage: {
+errorBlockText: { color: t.error, fontSize: 13 },
+imageScroll: { marginBottom: 8 },
+imageRow: { gap: 8 },
+imageWrap: { alignItems: "center" },
+attachedImage: {
     width: Math.min(200, SCREEN_WIDTH * 0.5),
     height: Math.min(200, SCREEN_WIDTH * 0.5),
     borderRadius: 8,
-    backgroundColor: "#e5e5e5",
+    backgroundColor: t.borderWeak,
   },
-  imageLabel: { fontSize: 10, color: "#6F6F6F", marginTop: 2, maxWidth: 200 },
-  imageLabelDark: { color: "#A0A0A0" },
+imageLabel: { fontSize: 10, color: t.textBase, marginTop: 2, maxWidth: 200 },
 })

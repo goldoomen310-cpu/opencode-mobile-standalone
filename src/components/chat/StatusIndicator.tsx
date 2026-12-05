@@ -1,3 +1,6 @@
+import { useMemo } from "react"
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
 import { View, Text, StyleSheet, ActivityIndicator } from "react-native"
 import { useTranslation } from "react-i18next"
 import { useEvents } from "../../stores/events"
@@ -9,6 +12,8 @@ interface Props {
 }
 
 export function StatusIndicator({ sessionID, isDark }: Props) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const status = useEvents((s) => s.sessionStatus[sessionID])
   const text = useEvents((s) => s.statusText[sessionID])
@@ -25,25 +30,23 @@ export function StatusIndicator({ sessionID, isDark }: Props) {
     status?.type === "retry" ? t("chat.statusIndicator.retrying", { attempt: status.attempt }) : text || t("chat.statusIndicator.working")
 
   return (
-    <View style={[s.bar, isDark && s.barDark]}>
+    <View style={[s.bar, ]}>
       <ActivityIndicator size="small" color="#1456F7" />
-      <Text style={[s.text, isDark && s.textDark]}>{label}</Text>
+      <Text style={[s.text, ]}>{label}</Text>
     </View>
   )
 }
 
-const s = StyleSheet.create({
-  bar: {
+const createStyles = (t: Theme) => StyleSheet.create({
+bar: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
     paddingHorizontal: 16,
     paddingVertical: 8,
-    backgroundColor: "#E8EEFF",
+    backgroundColor: t.surfaceInteractiveWeak,
     borderTopWidth: 1,
-    borderTopColor: "#e5e5e5",
+    borderTopColor: t.borderWeak,
   },
-  barDark: { backgroundColor: "#1C1C1C", borderTopColor: "#1C1C1C" },
-  text: { fontSize: 13, color: "#1456F7", fontWeight: "500" },
-  textDark: { color: "#8BA8FF" },
+text: { fontSize: 13, color: t.interactive, fontWeight: "500" },
 })

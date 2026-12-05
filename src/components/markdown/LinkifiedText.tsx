@@ -1,5 +1,6 @@
 import { Text, type StyleProp, type TextStyle } from "react-native"
 import { openLink, splitTextWithUrls } from "./links"
+import { useTheme } from "../../stores/theme"
 
 interface Props {
   text: string
@@ -11,7 +12,8 @@ interface Props {
 // Plain-text surfaces (user messages) have no markdown renderer, so a bare
 // URL in them was inert text. Same link treatment as Markdown (issue #284):
 // split the text on URLs and render each URL as a tappable link node.
-export function LinkifiedText({ text, style, selectable, isDark }: Props) {
+export function LinkifiedText({ text, style, selectable }: Props) {
+  const theme = useTheme()
   const segments = splitTextWithUrls(text)
   if (!segments.some((segment) => segment.url)) {
     return (
@@ -28,7 +30,7 @@ export function LinkifiedText({ text, style, selectable, isDark }: Props) {
         return (
           <Text
             key={index}
-            style={{ color: isDark ? "#8BA8FF" : "#1456F7" }}
+            style={{ color: theme.interactive }}
             accessibilityRole="link"
             accessibilityHint="Opens in a new window"
             onPress={() => openLink(url)}

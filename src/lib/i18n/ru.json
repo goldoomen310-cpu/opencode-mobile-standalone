@@ -11,6 +11,7 @@
   },
   "settings": {
     "sections": {
+      "appearance": "Внешний вид",
       "security": "Безопасность",
       "notifications": "Уведомления",
       "privacy": "Конфиденциальность",

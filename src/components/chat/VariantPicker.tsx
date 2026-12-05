@@ -1,3 +1,6 @@
+import { useMemo } from "react"
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import BottomSheet, { BottomSheetBackdrop, BottomSheetFlatList } from "@gorhom/bottom-sheet"
@@ -18,6 +21,8 @@ interface Props {
 }
 
 export function VariantPicker({ variants, selected, isDark, onSelect, sheetRef }: Props) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
 
   const effortDescriptions: Record<string, string> = {
@@ -54,8 +59,8 @@ export function VariantPicker({ variants, selected, isDark, onSelect, sheetRef }
       // static snapPoints (issue #104): without it the sheet can never open.
       enableDynamicSizing={false}
       enablePanDownToClose
-      backgroundStyle={isDark ? s.sheetDark : s.sheet}
-      handleIndicatorStyle={{ backgroundColor: isDark ? "#707070" : "#C7C7C7" }}
+      backgroundStyle={s.sheet}
+      handleIndicatorStyle={{ backgroundColor: isDark ? theme.textWeak : theme.textWeaker }}
       backdropComponent={(props) => (
         <BottomSheetBackdrop {...props} disappearsOnIndex={-1} appearsOnIndex={0} opacity={0.5} />
       )}
@@ -70,13 +75,13 @@ export function VariantPicker({ variants, selected, isDark, onSelect, sheetRef }
           const active = item.id === selected
           return (
             <TouchableOpacity
-              style={[s.row, isDark && s.rowDark, active && (isDark ? s.rowSelectedDark : s.rowSelected)]}
+              style={[s.row, active && s.rowSelected]}
               onPress={() => handleSelect(item.id)}
               testID={`variant-option-${item.id ?? "auto"}`}
             >
               <View style={s.rowText}>
                 <Text style={[s.rowName, isDark && s.textWhite]}>{item.label}</Text>
-                <Text style={[s.rowDesc, isDark && s.metaDark]}>{item.description}</Text>
+                <Text style={[s.rowDesc, ]}>{item.description}</Text>
               </View>
               {active && <Ionicons name="checkmark-circle" size={20} color="#1456F7" />}
             </TouchableOpacity>
@@ -88,26 +93,22 @@ export function VariantPicker({ variants, selected, isDark, onSelect, sheetRef }
   )
 }
 
-const s = StyleSheet.create({
-  sheet: { backgroundColor: "#ffffff" },
-  sheetDark: { backgroundColor: "#1C1C1C" },
-  header: { paddingHorizontal: 16, paddingBottom: 12 },
-  title: { fontSize: 18, fontWeight: "700", color: "#171717" },
-  textWhite: { color: "#ffffff" },
-  metaDark: { color: "#707070" },
-  content: { paddingBottom: 40 },
-  row: {
+const createStyles = (t: Theme) => StyleSheet.create({
+sheet: { backgroundColor: t.surfaceRaised },
+header: { paddingHorizontal: 16, paddingBottom: 12 },
+title: { fontSize: 18, fontWeight: "700", color: t.textStrong },
+textWhite: { color: t.buttonPrimaryText },
+content: { paddingBottom: 40 },
+row: {
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#e5e5e5",
+    borderBottomColor: t.borderWeak,
   },
-  rowDark: { borderBottomColor: "#1C1C1C" },
-  rowSelected: { backgroundColor: "#E8EEFF" },
-  rowSelectedDark: { backgroundColor: "#1C1C1C" },
-  rowText: { flex: 1 },
-  rowName: { fontSize: 15, fontWeight: "600", color: "#171717" },
-  rowDesc: { fontSize: 12, color: "#8F8F8F", marginTop: 2 },
+rowSelected: { backgroundColor: t.surfaceInteractiveWeak },
+rowText: { flex: 1 },
+rowName: { fontSize: 15, fontWeight: "600", color: t.textStrong },
+rowDesc: { fontSize: 12, color: t.textWeak, marginTop: 2 },
 })

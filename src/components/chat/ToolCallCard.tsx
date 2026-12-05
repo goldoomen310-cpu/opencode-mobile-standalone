@@ -1,4 +1,6 @@
-import { useState, useCallback } from "react"
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
+import { useMemo, useState, useCallback } from "react"
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, ScrollView, Platform } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { useTranslation } from "react-i18next"
@@ -35,21 +37,23 @@ function statusColor(status: string): string {
 // --- Tool-specific detail renderers ---
 
 function BashDetail({ input, output, isDark }: { input: unknown; output: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const cmd = typeof input === "object" && input !== null ? (input as Record<string, unknown>).command : undefined
   const out = typeof output === "string" ? output : undefined
   return (
     <View style={s.detailSection}>
       {typeof cmd === "string" && (
-        <View style={[s.codeBlock, isDark && s.codeBlockDark]}>
-          <Text style={[s.codePre, isDark && s.codePteDark]} selectable>
+        <View style={[s.codeBlock, ]}>
+          <Text style={[s.codePre, ]} selectable>
             <Text style={s.codePrompt}>$ </Text>
             {cmd}
           </Text>
         </View>
       )}
       {out !== undefined && out.length > 0 && (
-        <View style={[s.codeBlock, isDark && s.codeBlockDark, { marginTop: 6 }]}>
-          <Text style={[s.codePre, isDark && s.codePteDark]} selectable numberOfLines={80}>
+        <View style={[s.codeBlock,  { marginTop: 6 }]}>
+          <Text style={[s.codePre, ]} selectable numberOfLines={80}>
             {out}
           </Text>
         </View>
@@ -59,6 +63,8 @@ function BashDetail({ input, output, isDark }: { input: unknown; output: unknown
 }
 
 function ReadDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const file = typeof input === "object" && input !== null ? (input as Record<string, unknown>).filePath : undefined
   const offset = typeof input === "object" && input !== null ? (input as Record<string, unknown>).offset : undefined
   const limit = typeof input === "object" && input !== null ? (input as Record<string, unknown>).limit : undefined
@@ -66,7 +72,7 @@ function ReadDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
   return (
     <View style={s.detailSection}>
       {typeof file === "string" && (
-        <Text style={[s.detailFile, isDark && s.detailFileDark]} selectable numberOfLines={2}>
+        <Text style={[s.detailFile, ]} selectable numberOfLines={2}>
           {file}
           {range}
         </Text>
@@ -76,18 +82,20 @@ function ReadDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
 }
 
 function WriteDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const file = typeof input === "object" && input !== null ? (input as Record<string, unknown>).filePath : undefined
   const content = typeof input === "object" && input !== null ? (input as Record<string, unknown>).content : undefined
   return (
     <View style={s.detailSection}>
       {typeof file === "string" && (
-        <Text style={[s.detailFile, isDark && s.detailFileDark]} selectable numberOfLines={2}>
+        <Text style={[s.detailFile, ]} selectable numberOfLines={2}>
           {file}
         </Text>
       )}
       {typeof content === "string" && content.length > 0 && (
-        <View style={[s.codeBlock, isDark && s.codeBlockDark, { marginTop: 6 }]}>
-          <Text style={[s.codePre, isDark && s.codePteDark]} selectable numberOfLines={40}>
+        <View style={[s.codeBlock,  { marginTop: 6 }]}>
+          <Text style={[s.codePre, ]} selectable numberOfLines={40}>
             {content}
           </Text>
         </View>
@@ -97,6 +105,8 @@ function WriteDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
 }
 
 function EditDetail({ input, output, isDark }: { input: unknown; output: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const file = typeof input === "object" && input !== null ? (input as Record<string, unknown>).filePath : undefined
   const old = typeof input === "object" && input !== null ? (input as Record<string, unknown>).oldString : undefined
   const replacement =
@@ -107,7 +117,7 @@ function EditDetail({ input, output, isDark }: { input: unknown; output: unknown
     return (
       <View style={s.detailSection}>
         {typeof file === "string" && (
-          <Text style={[s.detailFile, isDark && s.detailFileDark]} selectable numberOfLines={2}>
+          <Text style={[s.detailFile, ]} selectable numberOfLines={2}>
             {file}
           </Text>
         )}
@@ -121,13 +131,13 @@ function EditDetail({ input, output, isDark }: { input: unknown; output: unknown
   return (
     <View style={s.detailSection}>
       {typeof file === "string" && (
-        <Text style={[s.detailFile, isDark && s.detailFileDark]} selectable numberOfLines={2}>
+        <Text style={[s.detailFile, ]} selectable numberOfLines={2}>
           {file}
         </Text>
       )}
       {text && (
-        <View style={[s.codeBlock, isDark && s.codeBlockDark, { marginTop: 6 }]}>
-          <Text style={[s.codePre, isDark && s.codePteDark]} selectable numberOfLines={40}>
+        <View style={[s.codeBlock,  { marginTop: 6 }]}>
+          <Text style={[s.codePre, ]} selectable numberOfLines={40}>
             {text}
           </Text>
         </View>
@@ -137,12 +147,14 @@ function EditDetail({ input, output, isDark }: { input: unknown; output: unknown
 }
 
 function PatchDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const patch = typeof input === "object" && input !== null ? (input as Record<string, unknown>).patch : undefined
   return (
     <View style={s.detailSection}>
       {typeof patch === "string" && patch.length > 0 && (
-        <View style={[s.codeBlock, isDark && s.codeBlockDark]}>
-          <Text style={[s.codePre, isDark && s.codePteDark]} selectable numberOfLines={60}>
+        <View style={[s.codeBlock, ]}>
+          <Text style={[s.codePre, ]} selectable numberOfLines={60}>
             {patch}
           </Text>
         </View>
@@ -152,6 +164,8 @@ function PatchDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
 }
 
 function GlobGrepDetail({ input, output, isDark }: { input: unknown; output: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const pattern = typeof input === "object" && input !== null ? (input as Record<string, unknown>).pattern : undefined
   const path = typeof input === "object" && input !== null ? (input as Record<string, unknown>).path : undefined
@@ -159,15 +173,15 @@ function GlobGrepDetail({ input, output, isDark }: { input: unknown; output: unk
   return (
     <View style={s.detailSection}>
       {typeof pattern === "string" && (
-        <Text style={[s.detailMeta, isDark && s.detailMetaDark]}>
+        <Text style={[s.detailMeta, ]}>
           {typeof path === "string"
             ? t("chat.toolCallCard.patternWithPath", { pattern, path })
             : t("chat.toolCallCard.patternOnly", { pattern })}
         </Text>
       )}
       {results && results.length > 0 && (
-        <View style={[s.codeBlock, isDark && s.codeBlockDark, { marginTop: 6 }]}>
-          <Text style={[s.codePre, isDark && s.codePteDark]} selectable numberOfLines={30}>
+        <View style={[s.codeBlock,  { marginTop: 6 }]}>
+          <Text style={[s.codePre, ]} selectable numberOfLines={30}>
             {results}
           </Text>
         </View>
@@ -177,11 +191,13 @@ function GlobGrepDetail({ input, output, isDark }: { input: unknown; output: unk
 }
 
 function WebfetchDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const url = typeof input === "object" && input !== null ? (input as Record<string, unknown>).url : undefined
   return (
     <View style={s.detailSection}>
       {typeof url === "string" && (
-        <Text style={[s.detailFile, isDark && s.detailFileDark, { color: "#1456F7" }]} selectable numberOfLines={3}>
+        <Text style={[s.detailFile,  { color: "#1456F7" }]} selectable numberOfLines={3}>
           {url}
         </Text>
       )}
@@ -190,15 +206,17 @@ function WebfetchDetail({ input, isDark }: { input: unknown; isDark: boolean }) 
 }
 
 function TaskDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const description =
     typeof input === "object" && input !== null ? (input as Record<string, unknown>).description : undefined
   const prompt = typeof input === "object" && input !== null ? (input as Record<string, unknown>).prompt : undefined
   return (
     <View style={s.detailSection}>
-      {typeof description === "string" && <Text style={[s.detailMeta, isDark && s.detailMetaDark]}>{description}</Text>}
+      {typeof description === "string" && <Text style={[s.detailMeta, ]}>{description}</Text>}
       {typeof prompt === "string" && prompt.length > 0 && (
-        <View style={[s.codeBlock, isDark && s.codeBlockDark, { marginTop: 6 }]}>
-          <Text style={[s.codePre, isDark && s.codePteDark]} selectable numberOfLines={20}>
+        <View style={[s.codeBlock,  { marginTop: 6 }]}>
+          <Text style={[s.codePre, ]} selectable numberOfLines={20}>
             {prompt}
           </Text>
         </View>
@@ -208,6 +226,8 @@ function TaskDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
 }
 
 function TodoDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const todos = typeof input === "object" && input !== null ? (input as Record<string, unknown>).todos : undefined
   if (!Array.isArray(todos)) return null
   return (
@@ -220,9 +240,9 @@ function TodoDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
             <Ionicons
               name={done ? "checkbox" : "square-outline"}
               size={16}
-              color={done ? "#22c55e" : isDark ? "#707070" : "#8F8F8F"}
+              color={done ? "#22c55e" : theme.textWeak}
             />
-            <Text style={[s.todoText, isDark && s.todoTextDark, done && s.todoDone]} numberOfLines={2}>
+            <Text style={[s.todoText,  done && s.todoDone]} numberOfLines={2}>
               {String(item.content || item.title || "")}
             </Text>
           </View>
@@ -233,6 +253,8 @@ function TodoDetail({ input, isDark }: { input: unknown; isDark: boolean }) {
 }
 
 function GenericDetail({ input, output, isDark }: { input: unknown; output: unknown; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const text =
     typeof output === "string"
       ? output
@@ -244,8 +266,8 @@ function GenericDetail({ input, output, isDark }: { input: unknown; output: unkn
   if (!text || text.length === 0) return null
   return (
     <View style={s.detailSection}>
-      <View style={[s.codeBlock, isDark && s.codeBlockDark]}>
-        <Text style={[s.codePre, isDark && s.codePteDark]} selectable numberOfLines={30}>
+      <View style={[s.codeBlock, ]}>
+        <Text style={[s.codePre, ]} selectable numberOfLines={30}>
           {text}
         </Text>
       </View>
@@ -288,8 +310,10 @@ function ToolDetail({ tool, isDark }: { tool: Part; isDark: boolean }) {
 
 // --- Error display ---
 function ErrorBanner({ message, isDark }: { message: string; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   return (
-    <View style={[s.errorBanner, isDark && s.errorBannerDark]}>
+    <View style={[s.errorBanner, ]}>
       <Ionicons name="alert-circle" size={14} color="#CB321C" />
       <Text style={s.errorText} numberOfLines={3} selectable>
         {message}
@@ -313,6 +337,8 @@ interface Props {
 }
 
 export function ToolCallCard({ tool, isDark }: Props) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const [expanded, setExpanded] = useState(false)
   const icon = (tool.tool && TOOL_ICONS[tool.tool]) || "extension-puzzle-outline"
@@ -330,9 +356,8 @@ export function ToolCallCard({ tool, isDark }: Props) {
     <TouchableOpacity
       style={[
         s.card,
-        isDark && s.cardDark,
+        
         status === "error" && s.cardError,
-        status === "error" && isDark && s.cardErrorDark,
       ]}
       onPress={toggle}
       activeOpacity={hasDetail ? 0.7 : 1}
@@ -341,10 +366,10 @@ export function ToolCallCard({ tool, isDark }: Props) {
       <View style={s.header}>
         <View style={s.headerLeft}>
           <Ionicons name={icon as any} size={16} color={color} />
-          <Text style={[s.name, isDark && s.nameDark]} numberOfLines={1}>
+          <Text style={[s.name, ]} numberOfLines={1}>
             {tool.state?.title || tool.tool || t("chat.toolCallCard.fallbackTitle")}
           </Text>
-          {elapsed && <Text style={[s.elapsed, isDark && s.elapsedDark]}>{elapsed}</Text>}
+          {elapsed && <Text style={[s.elapsed, ]}>{elapsed}</Text>}
         </View>
         <View style={s.headerRight}>
           {status === "running" && <ActivityIndicator size="small" color={color} />}
@@ -354,7 +379,7 @@ export function ToolCallCard({ tool, isDark }: Props) {
             <Ionicons
               name={expanded ? "chevron-up" : "chevron-down"}
               size={16}
-              color={isDark ? "#707070" : "#8F8F8F"}
+              color={theme.textWeak}
             />
           )}
         </View>
@@ -374,85 +399,66 @@ export function ToolCallCard({ tool, isDark }: Props) {
   )
 }
 
-const s = StyleSheet.create({
-  card: {
-    backgroundColor: "#ffffff",
+const createStyles = (t: Theme) => StyleSheet.create({
+card: {
+    backgroundColor: t.surfaceRaised,
     padding: 10,
     borderRadius: 8,
     marginTop: 8,
     borderWidth: 1,
-    borderColor: "#f0f0f0",
+    borderColor: t.borderWeaker,
   },
-  cardDark: { backgroundColor: "#1C1C1C", borderColor: "#3a3a3a" },
-  cardError: { borderColor: "#FCECEC" },
-  cardErrorDark: { borderColor: "#2A1414" },
-
-  header: {
+cardError: { borderColor: t.surfaceCritical },
+header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
-  headerLeft: { flexDirection: "row", alignItems: "center", gap: 8, flex: 1 },
-  headerRight: { flexDirection: "row", alignItems: "center", gap: 6 },
-  name: { fontSize: 13, fontWeight: "500", color: "#171717", flex: 1 },
-  nameDark: { color: "#e5e5e5" },
-  elapsed: { fontSize: 11, color: "#8F8F8F" },
-  elapsedDark: { color: "#707070" },
-
-  // Error
-  errorBanner: {
+headerLeft: { flexDirection: "row", alignItems: "center", gap: 8, flex: 1 },
+headerRight: { flexDirection: "row", alignItems: "center", gap: 6 },
+name: { fontSize: 13, fontWeight: "500", color: t.textStrong, flex: 1 },
+elapsed: { fontSize: 11, color: t.textWeak },
+errorBanner: {
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 6,
     marginTop: 8,
     padding: 8,
-    backgroundColor: "#FCECEC",
+    backgroundColor: t.surfaceCritical,
     borderRadius: 6,
   },
-  errorBannerDark: { backgroundColor: "#2A1414" },
-  errorText: { fontSize: 12, color: "#CB321C", flex: 1, lineHeight: 18 },
-
-  // Detail
-  detailScroll: { maxHeight: 300, marginTop: 8 },
-  detailSection: { gap: 4 },
-  detailFile: {
+errorText: { fontSize: 12, color: t.error, flex: 1, lineHeight: 18 },
+detailScroll: { maxHeight: 300, marginTop: 8 },
+detailSection: { gap: 4 },
+detailFile: {
     fontSize: 12,
     fontFamily: mono,
-    color: "#1456F7",
-    backgroundColor: "#E8EEFF",
+    color: t.interactive,
+    backgroundColor: t.surfaceInteractiveWeak,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
     overflow: "hidden",
   },
-  detailFileDark: { color: "#8BA8FF", backgroundColor: "#1C1C1C" },
-  detailMeta: { fontSize: 12, color: "#6F6F6F", lineHeight: 18 },
-  detailMetaDark: { color: "#A0A0A0" },
-
-  // Code block
-  codeBlock: {
-    backgroundColor: "#f8f8f8",
+detailMeta: { fontSize: 12, color: t.textBase, lineHeight: 18 },
+codeBlock: {
+    backgroundColor: t.background,
     borderRadius: 6,
     padding: 10,
   },
-  codeBlockDark: { backgroundColor: "#1C1C1C" },
-  codePre: {
+codePre: {
     fontSize: 12,
     fontFamily: mono,
-    color: "#171717",
+    color: t.textStrong,
     lineHeight: 18,
   },
-  codePteDark: { color: "#e5e5e5" },
-  codePrompt: { color: "#1456F7", fontWeight: "700" },
-
-  // Todo
-  todoRow: {
+codePrompt: { color: t.interactive, fontWeight: "700" },
+todoRow: {
     flexDirection: "row",
     alignItems: "flex-start",
     gap: 8,
     paddingVertical: 3,
   },
-  todoText: { fontSize: 13, color: "#171717", flex: 1, lineHeight: 20 },
-  todoTextDark: { color: "#e5e5e5" },
-  todoDone: { textDecorationLine: "line-through", color: "#8F8F8F" },
+todoText: { fontSize: 13, color: t.textStrong, flex: 1, lineHeight: 20 },
+todoDone: { textDecorationLine: "line-through", color: t.textWeak },
 })

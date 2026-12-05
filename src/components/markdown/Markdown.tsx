@@ -4,6 +4,8 @@ import { useMarkdown, Renderer } from "react-native-marked"
 import { CodeBlock } from "./CodeBlock"
 import { MarkdownImage } from "./MarkdownImage"
 import { extractSingleUrl, openLink, splitTextWithUrls } from "./links"
+import { getTheme, type Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
 
 // react-native-marked's base Renderer hardcodes `selectable` on every plain
 // text node it produces (text/strong/em/del/heading/codespan). On Android,
@@ -132,79 +134,59 @@ export class CustomRenderer extends Renderer {
 
 const mono = Platform.OS === "ios" ? "Menlo" : "monospace"
 
-// Exported so the regression tests assert the real shipped styles instead
-// of a hardcoded copy that drifts (issue #292).
-export const lightTheme = {
-  text: { color: "#171717", fontSize: 15, lineHeight: 22 },
-  paragraph: { marginTop: 0, marginBottom: 8 },
-  h1: { fontSize: 22, fontWeight: "700" as const, color: "#171717", marginBottom: 8, marginTop: 12 },
-  h2: { fontSize: 19, fontWeight: "600" as const, color: "#171717", marginBottom: 6, marginTop: 10 },
-  h3: { fontSize: 16, fontWeight: "600" as const, color: "#171717", marginBottom: 4, marginTop: 8 },
-  link: { color: "#1456F7" },
-  blockquote: {
-    backgroundColor: "transparent",
-    borderLeftWidth: 3,
-    borderLeftColor: "#E5E5E5",
-    paddingLeft: 12,
-    paddingVertical: 2,
-    marginVertical: 4,
-  },
-  code: {
-    backgroundColor: "#E8EEFF",
-    color: "#1456F7",
-    fontFamily: mono,
-    fontSize: 13,
-    paddingHorizontal: 5,
-    paddingVertical: 2,
-    borderRadius: 4,
-  },
-  codespan: {
-    // #292: subtle neutral gray fill, no outline — the previous pale
-    // lavender (#E8EEFF) read as a white box against the assistant bubble
-    // (#f0f0ff). No borderWidth is set by the library default either; the
-    // explicit 0 pins the no-outline requirement.
-    backgroundColor: "#e8e8e8",
-    color: "#1456F7",
-    fontFamily: mono,
-    fontSize: 13,
-    paddingHorizontal: 4,
-    paddingVertical: 1,
-    borderRadius: 3,
-    borderWidth: 0,
-  },
-  list: { marginBottom: 4 },
-  li: { marginBottom: 2 },
-  hr: { backgroundColor: "#e5e5e5", height: 1, marginVertical: 12 },
-  strong: { fontWeight: "700" as const },
-  em: { fontStyle: "italic" as const },
-  strikethrough: { textDecorationLine: "line-through" as const },
-  image: { borderRadius: 8 },
+// Marked styles built from the active theme preset (issue #292: exported
+// so regression tests assert the real shipped styles). Inline code fill is
+// the preset's translucent markdownCodeBg overlay, which reads correctly
+// on any bubble color; the explicit borderWidth 0 pins the no-outline
+// requirement from #292.
+export function createMarkedTheme(t: Theme) {
+  return {
+    text: { color: t.textStrong, fontSize: 15, lineHeight: 22 },
+    paragraph: { marginTop: 0, marginBottom: 8 },
+    h1: { fontSize: 22, fontWeight: "700" as const, color: t.textStrong, marginBottom: 8, marginTop: 12 },
+    h2: { fontSize: 19, fontWeight: "600" as const, color: t.markdownH2, marginBottom: 6, marginTop: 10 },
+    h3: { fontSize: 16, fontWeight: "600" as const, color: t.textStrong, marginBottom: 4, marginTop: 8 },
+    link: { color: t.interactive },
+    blockquote: {
+      backgroundColor: "transparent",
+      borderLeftWidth: 3,
+      borderLeftColor: t.borderWeak,
+      paddingLeft: 12,
+      paddingVertical: 2,
+      marginVertical: 4,
+    },
+    code: {
+      backgroundColor: t.markdownCodeBg,
+      color: t.interactive,
+      fontFamily: mono,
+      fontSize: 13,
+      paddingHorizontal: 5,
+      paddingVertical: 2,
+      borderRadius: 4,
+    },
+    codespan: {
+      backgroundColor: t.markdownCodeBg,
+      color: t.interactive,
+      fontFamily: mono,
+      fontSize: 13,
+      paddingHorizontal: 4,
+      paddingVertical: 1,
+      borderRadius: 3,
+      borderWidth: 0,
+    },
+    list: { marginBottom: 4 },
+    li: { marginBottom: 2 },
+    hr: { backgroundColor: t.borderWeak, height: 1, marginVertical: 12 },
+    strong: { fontWeight: "700" as const },
+    em: { fontStyle: "italic" as const },
+    strikethrough: { textDecorationLine: "line-through" as const },
+    image: { borderRadius: 8 },
+  }
 }
 
-export const darkTheme = {
-  ...lightTheme,
-  text: { ...lightTheme.text, color: "#e5e5e5" },
-  h1: { ...lightTheme.h1, color: "#ffffff" },
-  h2: { ...lightTheme.h2, color: "#ffffff" },
-  h3: { ...lightTheme.h3, color: "#ffffff" },
-  link: { color: "#8BA8FF" },
-  blockquote: {
-    ...lightTheme.blockquote,
-    borderLeftColor: "#505050",
-  },
-  code: {
-    ...lightTheme.code,
-    backgroundColor: "#2a2040",
-    color: "#c4b5fd",
-  },
-  codespan: {
-    ...lightTheme.codespan,
-    backgroundColor: "#333333",
-    color: "#c4b5fd",
-    borderWidth: 0,
-  },
-  hr: { ...lightTheme.hr, backgroundColor: "#2a2a2a" },
-}
+// Porcelain instances, kept for regression tests that assert shipped styles.
+export const lightTheme = createMarkedTheme(getTheme(false))
+export const darkTheme = createMarkedTheme(getTheme(true))
 
 interface Props {
   children: string
@@ -212,7 +194,8 @@ interface Props {
 
 export function Markdown({ children }: Props) {
   const isDark = useColorScheme() === "dark"
-  const theme = isDark ? darkTheme : lightTheme
+  const themeTokens = useTheme()
+  const theme = useMemo(() => createMarkedTheme(themeTokens), [themeTokens])
 
   // A module-scope singleton renderer would share one CustomRenderer across
   // every Markdown instance and every streamed token forever, so the emitted

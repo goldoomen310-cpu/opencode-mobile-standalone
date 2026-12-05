@@ -1,4 +1,6 @@
-import { useEffect, type ReactNode } from "react"
+import type { Theme } from "../lib/theme"
+import { useTheme } from "../stores/theme"
+import { useMemo, useEffect, type ReactNode } from "react"
 import { View, Text, TouchableOpacity, StyleSheet, useColorScheme } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { useTranslation } from "react-i18next"
@@ -9,6 +11,8 @@ interface Props {
 }
 
 export function AuthGate({ children }: Props) {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const colorScheme = useColorScheme()
   const isDark = colorScheme === "dark"
   const { t } = useTranslation()
@@ -44,79 +48,64 @@ export function AuthGate({ children }: Props) {
         : "lock-closed"
 
   return (
-    <View style={[styles.container, isDark && styles.containerDark]}>
+    <View style={[styles.container, ]}>
       <View style={styles.content}>
-        <Ionicons name={iconName} size={64} color={isDark ? "#EDEDED" : "#171717"} />
-        <Text style={[styles.title, isDark && styles.textDark]}>{t("authGate.title")}</Text>
-        <Text style={[styles.subtitle, isDark && styles.subtitleDark]}>{t("authGate.subtitle")}</Text>
+        <Ionicons name={iconName} size={64} color={theme.textStrong} />
+        <Text style={[styles.title, ]}>{t("authGate.title")}</Text>
+        <Text style={[styles.subtitle, ]}>{t("authGate.subtitle")}</Text>
 
         {error && <Text style={styles.error}>{error}</Text>}
 
-        <TouchableOpacity style={[styles.button, isDark && styles.buttonDark]} onPress={authenticate}>
-          <Ionicons name={iconName} size={24} color={isDark ? "#121212" : "#ffffff"} />
-          <Text style={[styles.buttonText, isDark && styles.buttonTextDark]}>{t("authGate.unlockButton")}</Text>
+        <TouchableOpacity style={[styles.button, ]} onPress={authenticate}>
+          <Ionicons name={iconName} size={24} color={theme.buttonPrimaryText} />
+          <Text style={[styles.buttonText, ]}>{t("authGate.unlockButton")}</Text>
         </TouchableOpacity>
       </View>
     </View>
   )
 }
 
-const styles = StyleSheet.create({
-  container: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: t.surfaceRaised,
     justifyContent: "center",
     alignItems: "center",
   },
-  containerDark: {
-    backgroundColor: "#121212",
-  },
-  content: {
+content: {
     alignItems: "center",
     padding: 32,
   },
-  title: {
+title: {
     fontSize: 24,
     fontWeight: "600",
     marginTop: 24,
-    color: "#171717",
+    color: t.textStrong,
   },
-  textDark: {
-    color: "#EDEDED",
-  },
-  subtitle: {
+subtitle: {
     fontSize: 16,
-    color: "#6F6F6F",
+    color: t.textBase,
     marginTop: 8,
     textAlign: "center",
   },
-  subtitleDark: {
-    color: "#A0A0A0",
-  },
-  error: {
-    color: "#CB321C",
+error: {
+    color: t.error,
     marginTop: 16,
     fontSize: 14,
   },
-  button: {
+button: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#171717",
+    backgroundColor: t.buttonPrimary,
     paddingHorizontal: 32,
     paddingVertical: 16,
     borderRadius: 12,
     marginTop: 32,
     gap: 12,
   },
-  buttonDark: {
-    backgroundColor: "#EDEDED",
-  },
-  buttonText: {
-    color: "#ffffff",
+buttonText: {
+    color: t.buttonPrimaryText,
     fontSize: 18,
     fontWeight: "600",
-  },
-  buttonTextDark: {
-    color: "#121212",
   },
 })

@@ -11,6 +11,7 @@
   },
   "settings": {
     "sections": {
+      "appearance": "Appearance",
       "security": "Security",
       "notifications": "Notifications",
       "privacy": "Privacy",

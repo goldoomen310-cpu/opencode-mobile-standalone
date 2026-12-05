@@ -1,3 +1,5 @@
+import type { Theme } from "../../src/lib/theme"
+import { useTheme } from "../../src/stores/theme"
 import { useEffect, useLayoutEffect, useRef, useState, useCallback, useMemo } from "react"
 import {
   View,
@@ -124,6 +126,8 @@ function messageKeyExtractor(item: Row): string {
 const MESSAGE_LIST_TOP_PADDING = 16
 
 export default function SessionScreen() {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { id, directory } = useLocalSearchParams<{ id: string; directory?: string }>()
   const router = useRouter()
   const colorScheme = useColorScheme()
@@ -1005,8 +1009,8 @@ export default function SessionScreen() {
     () =>
       loadingMore ? (
         <View style={s.loadingMore}>
-          <ActivityIndicator size="small" color={isDark ? "#A0A0A0" : "#6F6F6F"} />
-          <Text style={[s.loadingMoreText, isDark && s.metaDark]}>{t("session.loadingOlder")}</Text>
+          <ActivityIndicator size="small" color={theme.textBase} />
+          <Text style={[s.loadingMoreText, ]}>{t("session.loadingOlder")}</Text>
         </View>
       ) : null,
     [loadingMore, isDark, t],
@@ -1104,7 +1108,7 @@ export default function SessionScreen() {
 
   // Current agent display
   const currentAgent = agents.find((a) => a.name === agent)
-  const agentColor = currentAgent?.color || "#1456F7"
+  const agentColor = currentAgent?.color || theme.interactive
   const modelLabel = model?.modelID ? model.modelID.split("/").pop() || model.modelID : "default"
 
   // Variants for current model (for reasoning effort picker)
@@ -1220,16 +1224,16 @@ export default function SessionScreen() {
       headerRight: () => (
         <View style={s.headerRight}>
           <View
-            style={[s.dirBadge, deps.isDark && s.dirBadgeDark, !deps.shortDir && s.headerSlotHidden]}
+            style={[s.dirBadge, !deps.shortDir && s.headerSlotHidden]}
             accessibilityElementsHidden={!deps.shortDir}
             importantForAccessibility={deps.shortDir ? "auto" : "no-hide-descendants"}
           >
-            <Ionicons name="folder-outline" size={14} color={deps.isDark ? "#A0A0A0" : "#6F6F6F"} />
-            <Text style={[s.dirText, deps.isDark && s.dirTextDark]}>{deps.shortDir ?? " "}</Text>
+            <Ionicons name="folder-outline" size={14} color={theme.textBase} />
+            <Text style={[s.dirText]}>{deps.shortDir ?? " "}</Text>
           </View>
           <Text
             testID="session-cost"
-            style={[s.costText, deps.isDark && s.costTextDark, !deps.costText && s.headerSlotHidden]}
+            style={[s.costText, !deps.costText && s.headerSlotHidden]}
             accessibilityElementsHidden={!deps.costText}
             importantForAccessibility={deps.costText ? "auto" : "no-hide-descendants"}
           >
@@ -1239,7 +1243,7 @@ export default function SessionScreen() {
             <Ionicons
               name={deps.showInfo ? "stats-chart" : "stats-chart-outline"}
               size={20}
-              color={deps.showInfo ? "#3b82f6" : deps.isDark ? "#A0A0A0" : "#6F6F6F"}
+              color={deps.showInfo ? theme.interactive : theme.textBase}
             />
           </TouchableOpacity>
         </View>
@@ -1352,7 +1356,7 @@ export default function SessionScreen() {
       <KeyboardAvoidingView
         style={[
           s.container,
-          isDark && s.containerDark,
+          
           Platform.OS === "android" && { paddingBottom: jsKeyboardPadding },
         ]}
         // iOS keeps behavior="padding" with its established offset (90).
@@ -1466,7 +1470,7 @@ export default function SessionScreen() {
 
         {isLoading ? (
           <View style={s.loading}>
-            <ActivityIndicator size="large" color={isDark ? "#EDEDED" : "#171717"} />
+            <ActivityIndicator size="large" color={theme.textStrong} />
           </View>
         ) : (
           <View style={s.listWrap}>
@@ -1496,9 +1500,9 @@ export default function SessionScreen() {
                 inverted transform mirroring its text/icon (see #ui-mirror). */}
             {messageData.length === 0 && (
               <View style={s.emptyOverlay} pointerEvents="none">
-                <Ionicons name="chatbubble-outline" size={48} color={isDark ? "#505050" : "#C7C7C7"} />
-                <Text style={[s.emptyText, isDark && s.metaDark]}>{t("session.empty.title")}</Text>
-                <Text style={[s.emptyHint, isDark && s.metaDark]}>{t("session.empty.hint")}</Text>
+                <Ionicons name="chatbubble-outline" size={48} color={theme.textWeaker} />
+                <Text style={[s.emptyText, ]}>{t("session.empty.title")}</Text>
+                <Text style={[s.emptyHint, ]}>{t("session.empty.hint")}</Text>
               </View>
             )}
           </View>
@@ -1511,9 +1515,9 @@ export default function SessionScreen() {
             the keyboard. Below 360dp Previous/Next collapse to icon-only;
             the counter and Latest keep their labels. */}
         {navStripVisible && (
-          <View style={[s.navStrip, isDark && s.navStripDark]}>
+          <View style={[s.navStrip, ]}>
             <TouchableOpacity
-              style={[s.navPill, isDark && s.navPillDark, prevDisabled && s.navPillDisabled]}
+              style={[s.navPill,  prevDisabled && s.navPillDisabled]}
               onPress={() => moveMessage(1)}
               disabled={prevDisabled}
               accessibilityRole="button"
@@ -1522,18 +1526,18 @@ export default function SessionScreen() {
               testID="nav-previous"
             >
               {prevLoading ? (
-                <ActivityIndicator size="small" color={isDark ? "#A0A0A0" : "#6F6F6F"} />
+                <ActivityIndicator size="small" color={theme.textBase} />
               ) : (
                 <>
-                  <Ionicons name="chevron-up" size={18} color={isDark ? "#EDEDED" : "#171717"} />
+                  <Ionicons name="chevron-up" size={18} color={theme.textStrong} />
                   {!compactNav && (
-                    <Text style={[s.navPillText, isDark && s.navPillTextDark]}>{t("session.nav.previous")}</Text>
+                    <Text style={[s.navPillText, ]}>{t("session.nav.previous")}</Text>
                   )}
                 </>
               )}
             </TouchableOpacity>
             <Text
-              style={[s.navCounter, isDark && s.navCounterDark]}
+              style={[s.navCounter, ]}
               accessible
               accessibilityRole="text"
               accessibilityLabel={t("session.nav.counterLabel", { current: navCurrent, total: navTotal })}
@@ -1541,7 +1545,7 @@ export default function SessionScreen() {
               {t("session.nav.counter", { current: navCurrent, total: `${navTotal}${hasMore ? "+" : ""}` })}
             </Text>
             <TouchableOpacity
-              style={[s.navPill, isDark && s.navPillDark, nextDisabled && s.navPillDisabled]}
+              style={[s.navPill,  nextDisabled && s.navPillDisabled]}
               onPress={() => moveMessage(-1)}
               disabled={nextDisabled}
               accessibilityRole="button"
@@ -1550,12 +1554,12 @@ export default function SessionScreen() {
               testID="nav-next"
             >
               {!compactNav && (
-                <Text style={[s.navPillText, isDark && s.navPillTextDark]}>{t("session.nav.next")}</Text>
+                <Text style={[s.navPillText, ]}>{t("session.nav.next")}</Text>
               )}
-              <Ionicons name="chevron-down" size={18} color={isDark ? "#EDEDED" : "#171717"} />
+              <Ionicons name="chevron-down" size={18} color={theme.textStrong} />
             </TouchableOpacity>
             <TouchableOpacity
-              style={[s.navPill, s.navLatest, isDark && s.navLatestDark]}
+              style={[s.navPill, s.navLatest, ]}
               onPress={() => scrollToBottom(true)}
               accessibilityRole="button"
               accessibilityLabel={t("session.nav.latestLabel")}
@@ -1566,11 +1570,11 @@ export default function SessionScreen() {
                   name="chevron-down"
                   size={14}
                   style={{ marginBottom: -7 }}
-                  color={isDark ? "#121212" : "#ffffff"}
+                  color={theme.buttonPrimaryText}
                 />
-                <Ionicons name="chevron-down" size={14} color={isDark ? "#121212" : "#ffffff"} />
+                <Ionicons name="chevron-down" size={14} color={theme.buttonPrimaryText} />
               </View>
-              <Text style={[s.navPillText, s.navLatestText, isDark && s.navLatestTextDark]}>
+              <Text style={[s.navPillText, s.navLatestText, ]}>
                 {t("session.nav.latest")}
               </Text>
             </TouchableOpacity>
@@ -1607,7 +1611,7 @@ export default function SessionScreen() {
         )}
 
         {/* Agent/model toolbar */}
-        <View style={[s.toolbar, isDark && s.toolbarDark]}>
+        <View style={[s.toolbar, ]}>
           <TouchableOpacity
             style={[s.agentChip, { borderColor: agentColor }]}
             onPress={() => cycleAgent()}
@@ -1615,28 +1619,28 @@ export default function SessionScreen() {
           >
             <View style={[s.agentDot, { backgroundColor: agentColor }]} />
             <Text style={[s.agentLabel, isDark && s.textWhite]}>{agent || "build"}</Text>
-            <Ionicons name="swap-horizontal-outline" size={12} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
+            <Ionicons name="swap-horizontal-outline" size={12} color={theme.textBase} />
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[s.modelChip, isDark && s.modelChipDark]}
+            style={[s.modelChip, ]}
             onPress={() => modelSheetRef.current?.expand()}
             testID="model-chip"
           >
-            <Ionicons name="hardware-chip-outline" size={14} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
-            <Text style={[s.modelLabel, isDark && s.metaDark]} numberOfLines={1}>
+            <Ionicons name="hardware-chip-outline" size={14} color={theme.textBase} />
+            <Text style={[s.modelLabel, ]} numberOfLines={1}>
               {modelLabel}
             </Text>
           </TouchableOpacity>
 
           {currentModelVariants && Object.keys(currentModelVariants).length > 0 && (
             <TouchableOpacity
-              style={[s.variantChip, isDark && s.variantChipDark, variant && s.variantChipActive]}
+              style={[s.variantChip,  variant && s.variantChipActive]}
               onPress={() => variantSheetRef.current?.expand()}
               testID="variant-chip"
             >
-              <Ionicons name="flash-outline" size={14} color={variant ? (isDark ? "#8BA8FF" : "#1456F7") : isDark ? "#A0A0A0" : "#6F6F6F"} />
-              <Text style={[s.variantLabel, isDark && s.metaDark, variant && s.variantLabelActive]} numberOfLines={1}>
+              <Ionicons name="flash-outline" size={14} color={variant ? (theme.interactive) : theme.textBase} />
+              <Text style={[s.variantLabel,  variant && s.variantLabelActive]} numberOfLines={1}>
                 {variant ? variant.charAt(0).toUpperCase() + variant.slice(1) : t("session.toolbar.auto")}
               </Text>
             </TouchableOpacity>
@@ -1648,21 +1652,21 @@ export default function SessionScreen() {
 
         {/* Input */}
         <View
-          style={[s.inputContainer, isDark && s.inputContainerDark, { paddingBottom: Math.max(12, insets.bottom) }]}
+          style={[s.inputContainer,  { paddingBottom: Math.max(12, insets.bottom) }]}
         >
           <View style={s.inputRow}>
             {/* Attach button */}
             <TouchableOpacity style={s.attachBtn} onPress={pickFromLibrary} onLongPress={pickFromCamera}>
-              <Ionicons name="add-circle-outline" size={26} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
+              <Ionicons name="add-circle-outline" size={26} color={theme.textBase} />
             </TouchableOpacity>
 
             {/* Clipboard paste button */}
             <TouchableOpacity style={s.attachBtn} onPress={pasteFromClipboard}>
-              <Ionicons name="clipboard-outline" size={22} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
+              <Ionicons name="clipboard-outline" size={22} color={theme.textBase} />
             </TouchableOpacity>
 
             <TextInput
-              style={[s.input, isDark && s.inputDark, speech.listening && s.inputListening, { maxHeight: inputMaxHeight }]}
+              style={[s.input,  speech.listening && s.inputListening, { maxHeight: inputMaxHeight }]}
               placeholder={
                 speech.listening
                   ? t("session.input.placeholderListening")
@@ -1670,7 +1674,7 @@ export default function SessionScreen() {
                     ? t("session.input.placeholderFollowUp")
                     : t("session.input.placeholderDefault")
               }
-              placeholderTextColor={speech.listening ? (isDark ? "#E85A5A" : "#CB321C") : isDark ? "#707070" : "#8F8F8F"}
+              placeholderTextColor={speech.listening ? (theme.error) : theme.textWeak}
               value={speech.listening ? speech.transcript : input}
               onChangeText={speech.listening ? undefined : setInput}
               editable={!speech.listening}
@@ -1688,7 +1692,7 @@ export default function SessionScreen() {
             {/* Mic button: when no input, not sending, and not listening */}
             {!isSending && !input.trim() && attachments.length === 0 && !speech.listening && (
               <TouchableOpacity style={s.micBtn} onPress={speech.start}>
-                <Ionicons name="mic" size={22} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
+                <Ionicons name="mic" size={22} color={theme.textBase} />
               </TouchableOpacity>
             )}
             {/* Listening indicator: tap to stop */}
@@ -1699,8 +1703,8 @@ export default function SessionScreen() {
             )}
             {/* Send button: when there's input */}
             {!speech.listening && (input.trim() || attachments.length > 0) && (
-              <TouchableOpacity style={[s.sendBtn, isDark && s.sendBtnDark]} onPress={handleSend} testID="chat-send-button">
-                <Ionicons name="send" size={20} color={isDark ? "#121212" : "#ffffff"} />
+              <TouchableOpacity style={[s.sendBtn, ]} onPress={handleSend} testID="chat-send-button">
+                <Ionicons name="send" size={20} color={theme.buttonPrimaryText} />
               </TouchableOpacity>
             )}
           </View>
@@ -1728,19 +1732,12 @@ export default function SessionScreen() {
   )
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#ffffff" },
-  containerDark: { backgroundColor: "#121212" },
-  loading: { flex: 1, justifyContent: "center", alignItems: "center" },
-  listWrap: { flex: 1, position: "relative" },
-
-  // Messages
-  messageList: { padding: 16, paddingBottom: 8 },
-
-  // Message navigation strip (#214) — docked in-flow row below the list.
-  // In-flow by construction: it can never overlap message text, which is
-  // the defect that killed the floating controls in PR #215.
-  navStrip: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: { flex: 1, backgroundColor: t.surfaceRaised },
+loading: { flex: 1, justifyContent: "center", alignItems: "center" },
+listWrap: { flex: 1, position: "relative" },
+messageList: { padding: 16, paddingBottom: 8 },
+navStrip: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -1748,11 +1745,10 @@ const s = StyleSheet.create({
     height: 56,
     paddingHorizontal: 12,
     borderTopWidth: 1,
-    borderTopColor: "#e5e5e5",
-    backgroundColor: "#ffffff",
+    borderTopColor: t.borderWeak,
+    backgroundColor: t.surfaceRaised,
   },
-  navStripDark: { borderTopColor: "#1C1C1C", backgroundColor: "#121212" },
-  navPill: {
+navPill: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
@@ -1761,61 +1757,44 @@ const s = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderWidth: 1,
-    borderColor: "#d4d4d4",
+    borderColor: t.borderWeak,
     borderRadius: 22,
   },
-  navPillDark: { borderColor: "#505050" },
-  navPillDisabled: { opacity: 0.45 },
-  navPillText: { fontSize: 14, fontWeight: "600", color: "#171717" },
-  navPillTextDark: { color: "#EDEDED" },
-  navCounter: { fontSize: 14, fontWeight: "700", color: "#6F6F6F" },
-  navCounterDark: { color: "#A0A0A0" },
-  navLatest: { backgroundColor: "#171717", borderColor: "#171717" },
-  navLatestDark: { backgroundColor: "#EDEDED", borderColor: "#EDEDED" },
-  navLatestText: { color: "#ffffff" },
-  navLatestTextDark: { color: "#121212" },
-  // Two stacked chevrons form the double-down Latest caret.
-  navDoubleCaret: { flexDirection: "column", alignItems: "center" },
-
-  // Loading more (appears at top in inverted list = ListFooterComponent)
-  loadingMore: {
+navPillDisabled: { opacity: 0.45 },
+navPillText: { fontSize: 14, fontWeight: "600", color: t.textStrong },
+navCounter: { fontSize: 14, fontWeight: "700", color: t.textBase },
+navLatest: { backgroundColor: t.buttonPrimary, borderColor: t.textStrong },
+navLatestText: { color: t.buttonPrimaryText },
+navDoubleCaret: { flexDirection: "column", alignItems: "center" },
+loadingMore: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
     gap: 8,
     paddingVertical: 16,
   },
-  loadingMoreText: { fontSize: 13, color: "#8F8F8F" },
-
-  // Empty state overlay — sits on top of the (empty) inverted list, untransformed,
-  // so its text/icon render upright and un-mirrored on Android.
-  emptyOverlay: {
+loadingMoreText: { fontSize: 13, color: t.textWeak },
+emptyOverlay: {
     ...StyleSheet.absoluteFillObject,
     justifyContent: "center",
     alignItems: "center",
     paddingVertical: 64,
   },
-
-  // Empty
-  empty: { flex: 1, justifyContent: "center", alignItems: "center", paddingVertical: 64 },
-  emptyText: { fontSize: 16, color: "#8F8F8F", marginTop: 12 },
-  emptyHint: { fontSize: 13, color: "#bbbbbb", marginTop: 4 },
-  metaDark: { color: "#707070" },
-  textWhite: { color: "#ffffff" },
-
-  // Toolbar
-  toolbar: {
+empty: { flex: 1, justifyContent: "center", alignItems: "center", paddingVertical: 64 },
+emptyText: { fontSize: 16, color: t.textWeak, marginTop: 12 },
+emptyHint: { fontSize: 13, color: t.textWeaker, marginTop: 4 },
+textWhite: { color: t.buttonPrimaryText },
+toolbar: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderTopWidth: 1,
-    borderTopColor: "#e5e5e5",
-    backgroundColor: "#ffffff",
+    borderTopColor: t.borderWeak,
+    backgroundColor: t.surfaceRaised,
   },
-  toolbarDark: { borderTopColor: "#1C1C1C", backgroundColor: "#121212" },
-  agentChip: {
+agentChip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
@@ -1824,79 +1803,70 @@ const s = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  agentDot: { width: 8, height: 8, borderRadius: 4 },
-  agentLabel: { fontSize: 12, fontWeight: "600", color: "#171717" },
-  modelChip: {
+agentDot: { width: 8, height: 8, borderRadius: 4 },
+agentLabel: { fontSize: 12, fontWeight: "600", color: t.textStrong },
+modelChip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  modelChipDark: { backgroundColor: "#1C1C1C" },
-  modelLabel: { fontSize: 12, color: "#6F6F6F", maxWidth: 160 },
-
-  // Variant (reasoning effort) chip
-  variantChip: {
+modelLabel: { fontSize: 12, color: t.textBase, maxWidth: 160 },
+variantChip: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  variantChipDark: { backgroundColor: "#1C1C1C" },
-  variantChipActive: { backgroundColor: "#E8EEFF" },
-  variantLabel: { fontSize: 12, color: "#6F6F6F" },
-  variantLabelActive: { color: "#1456F7" },
-
-  // Input
-  inputContainer: {
+variantChipActive: { backgroundColor: t.surfaceInteractiveWeak },
+variantLabel: { fontSize: 12, color: t.textBase },
+variantLabelActive: { color: t.interactive },
+inputContainer: {
     padding: 12,
     borderTopWidth: 1,
-    borderTopColor: "#F0F0F0",
-    backgroundColor: "#F8F8F8",
+    borderTopColor: t.borderWeaker,
+    backgroundColor: t.background,
   },
-  inputContainerDark: { borderTopColor: "#282828", backgroundColor: "#121212" },
-  inputRow: {
+inputRow: {
     flexDirection: "row",
     alignItems: "flex-end",
   },
-  attachBtn: {
+attachBtn: {
     width: 36,
     height: 40,
     justifyContent: "center",
     alignItems: "center",
   },
-  input: {
+input: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: t.surfaceRaised,
     borderWidth: 1,
-    borderColor: "#E5E5E5",
+    borderColor: t.borderWeak,
     borderRadius: 24,
     paddingHorizontal: 16,
     paddingVertical: 10,
     fontSize: 16,
     maxHeight: 120,
-    color: "#171717",
+    color: t.textStrong,
   },
-  inputDark: { backgroundColor: "#1C1C1C", borderColor: "#282828", color: "#EDEDED" },
-  inputListening: { borderWidth: 1, borderColor: "#CB321C" },
-  sendBtn: {
+inputListening: { borderWidth: 1, borderColor: t.error },
+sendBtn: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#171717",
+    backgroundColor: t.buttonPrimary,
     justifyContent: "center",
     alignItems: "center",
     marginLeft: 8,
   },
-  sendBtnDark: { backgroundColor: "#EDEDED" },
-  sendBtnDisabled: { backgroundColor: "#C7C7C7" },
-  micBtn: {
+sendBtnDisabled: { backgroundColor: t.textWeaker },
+micBtn: {
     width: 40,
     height: 40,
     borderRadius: 20,
@@ -1904,89 +1874,74 @@ const s = StyleSheet.create({
     alignItems: "center",
     marginLeft: 8,
   },
-  micBtnActive: {
+micBtnActive: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#CB321C",
+    backgroundColor: t.error,
     justifyContent: "center",
     alignItems: "center",
     marginLeft: 8,
   },
-  stopBtn: {
+stopBtn: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#CB321C",
+    backgroundColor: t.error,
     justifyContent: "center",
     alignItems: "center",
     marginLeft: 8,
   },
-
-  // Header
-  headerRight: { flexDirection: "row", alignItems: "center", gap: 8 },
-  dirBadge: {
+headerRight: { flexDirection: "row", alignItems: "center", gap: 8 },
+dirBadge: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
   },
-  dirBadgeDark: { backgroundColor: "#1C1C1C" },
-  dirText: { fontSize: 12, color: "#6F6F6F", fontWeight: "500" },
-  dirTextDark: { color: "#A0A0A0" },
-  costText: { fontSize: 13, color: "#171717", fontWeight: "600", fontVariant: ["tabular-nums"] },
-  costTextDark: { color: "#e5e5e5" },
-  // Placeholder for an absent header slot (#325): keeps the headerRight
-  // child structure constant while reserving the slot's space.
-  headerSlotHidden: { opacity: 0 },
-
-  // SSE reconnect/connected banner
-  banner: {
+dirText: { fontSize: 12, color: t.textBase, fontWeight: "500" },
+costText: { fontSize: 13, color: t.textStrong, fontWeight: "600", fontVariant: ["tabular-nums"] },
+headerSlotHidden: { opacity: 0 },
+banner: {
     paddingHorizontal: 16,
     paddingVertical: 6,
     alignItems: "center",
   },
-  bannerReconnecting: { backgroundColor: "#C78B05" },
-  bannerConnected: { backgroundColor: "#065f46" },
-  bannerText: { color: "#ffffff", fontSize: 13, fontWeight: "500" },
-  // Reconnect banner with last-error line + Copy (#214 AF-4): text column
-  // left, Copy pill top-right.
-  bannerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 12 },
-  bannerTextCol: { flex: 1 },
-  bannerSubText: { fontSize: 12, color: "#F3E3B3" },
-  bannerCopyPill: {
-    backgroundColor: "#FBF3D9",
+bannerReconnecting: { backgroundColor: t.warning },
+bannerConnected: { backgroundColor: "#065f46" },
+bannerText: { color: t.buttonPrimaryText, fontSize: 13, fontWeight: "500" },
+bannerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 12 },
+bannerTextCol: { flex: 1 },
+bannerSubText: { fontSize: 12, color: "#F3E3B3" },
+bannerCopyPill: {
+    backgroundColor: t.markdownCodeBg,
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  bannerCopyText: { color: "#C78B05", fontSize: 13, fontWeight: "700" },
-
-  // Session error banner (agent run failed)
-  bannerError: {
-    backgroundColor: "#CB321C",
+bannerCopyText: { color: t.warning, fontSize: 13, fontWeight: "700" },
+bannerError: {
+    backgroundColor: t.error,
     flexDirection: "column",
     alignItems: "stretch",
     gap: 4,
   },
-  bannerErrorRow: {
+bannerErrorRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     gap: 12,
   },
-  bannerErrorNext: { flex: 1, color: "#FCECEC", fontSize: 12 },
-  bannerErrorActions: { flexDirection: "row", gap: 16 },
-  bannerErrorAction: { color: "#FCECEC", fontSize: 13, fontWeight: "700" },
-
-  // Pending revert (edit message) banner
-  bannerRevert: {
-    backgroundColor: "#1456F7",
+bannerErrorNext: { flex: 1, color: t.surfaceCritical, fontSize: 12 },
+bannerErrorActions: { flexDirection: "row", gap: 16 },
+bannerErrorAction: { color: t.surfaceCritical, fontSize: 13, fontWeight: "700" },
+bannerRevert: {
+    backgroundColor: t.interactive,
     flexDirection: "row",
     justifyContent: "space-between",
   },
-  bannerAction: { color: "#E8EEFF", fontSize: 13, fontWeight: "700" },
+bannerAction: { color: t.surfaceInteractiveWeak, fontSize: 13, fontWeight: "700" },
 })

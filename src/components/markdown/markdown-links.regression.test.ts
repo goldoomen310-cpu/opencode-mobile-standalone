@@ -237,10 +237,10 @@ test("markdown link still works", async () => {
 })
 
 test("non-URL codespan stays inert and code-styled", () => {
-  // #292: subtle gray fill, no outline — in both themes.
+  // #292: subtle translucent fill (preset markdownCodeBg), no outline — in both themes.
   const cases: Array<[MarkdownTheme, string]> = [
-    [lightTheme, "#e8e8e8"],
-    [darkTheme, "#333333"],
+    [lightTheme, "#00000014"],
+    [darkTheme, "#FFFFFF14"],
   ]
   for (const [theme, expectedBackground] of cases) {
     const { elements } = renderMarkdown("Run `npm install` now", theme)

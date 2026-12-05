@@ -1,3 +1,6 @@
+import { useMemo } from "react"
+import type { Theme } from "../lib/theme"
+import { useTheme } from "../stores/theme"
 /**
  * First-launch consent modal for crash reporting AND activation analytics.
  *
@@ -21,6 +24,8 @@ interface Props {
 }
 
 export function TelemetryConsentModal({ visible, onAllow, onDecline }: Props) {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const colorScheme = useColorScheme()
   const isDark = colorScheme === "dark"
   const { t } = useTranslation()
@@ -28,17 +33,17 @@ export function TelemetryConsentModal({ visible, onAllow, onDecline }: Props) {
   return (
     <Modal visible={visible} transparent animationType="fade" statusBarTranslucent onRequestClose={onDecline}>
       <View style={styles.overlay}>
-        <View style={[styles.card, isDark && styles.cardDark]} testID="telemetry-consent-card">
+        <View style={[styles.card, ]} testID="telemetry-consent-card">
           {/* Icon */}
-          <View style={[styles.iconWrap, isDark && styles.iconWrapDark]}>
+          <View style={[styles.iconWrap, ]}>
             <Ionicons name="bug-outline" size={40} color="#1456F7" />
           </View>
 
           {/* Title */}
-          <Text style={[styles.title, isDark && styles.textDark]}>{t("telemetryConsent.title")}</Text>
+          <Text style={[styles.title, ]}>{t("telemetryConsent.title")}</Text>
 
           {/* Body */}
-          <Text style={[styles.body, isDark && styles.bodyDark]}>{t("telemetryConsent.body")}</Text>
+          <Text style={[styles.body, ]}>{t("telemetryConsent.body")}</Text>
 
           {/* Detail bullets */}
           <View style={styles.bullets}>
@@ -77,12 +82,12 @@ export function TelemetryConsentModal({ visible, onAllow, onDecline }: Props) {
           {/* Actions */}
           <View style={styles.actions}>
             <TouchableOpacity
-              style={[styles.btn, styles.btnDecline, isDark && styles.btnDeclineDark]}
+              style={[styles.btn, styles.btnDecline, ]}
               onPress={onDecline}
               accessibilityLabel={t("telemetryConsent.declineA11yLabel")}
               testID="telemetry-decline-button"
             >
-              <Text style={[styles.btnDeclineText, isDark && styles.btnDeclineTextDark]}>
+              <Text style={[styles.btnDeclineText, ]}>
                 {t("telemetryConsent.declineButton")}
               </Text>
             </TouchableOpacity>
@@ -96,7 +101,7 @@ export function TelemetryConsentModal({ visible, onAllow, onDecline }: Props) {
             </TouchableOpacity>
           </View>
 
-          <Text style={[styles.footnote, isDark && styles.footnoteDark]}>{t("telemetryConsent.footnote")}</Text>
+          <Text style={[styles.footnote, ]}>{t("telemetryConsent.footnote")}</Text>
         </View>
       </View>
     </Modal>
@@ -114,6 +119,8 @@ function BulletRow({
   isDark: boolean
   positive: boolean
 }) {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   return (
     <View style={styles.bulletRow}>
       <Ionicons
@@ -122,133 +129,112 @@ function BulletRow({
         color={positive ? "#089B00" : "#CB321C"}
         style={styles.bulletIcon}
       />
-      <Text style={[styles.bulletText, isDark && styles.bodyDark]}>{text}</Text>
+      <Text style={[styles.bulletText, ]}>{text}</Text>
     </View>
   )
 }
 
-const styles = StyleSheet.create({
-  overlay: {
+const createStyles = (t: Theme) => StyleSheet.create({
+overlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.6)",
     justifyContent: "center",
     alignItems: "center",
     padding: 24,
   },
-  card: {
-    backgroundColor: "#ffffff",
+card: {
+    backgroundColor: t.surfaceRaised,
     borderRadius: 20,
     padding: 28,
     width: "100%",
     maxWidth: 440,
-    shadowColor: "#171717",
+    shadowColor: t.textStrong,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.24,
     shadowRadius: 16,
     elevation: 10,
   },
-  cardDark: {
-    backgroundColor: "#1C1C1C",
-  },
-  iconWrap: {
+iconWrap: {
     width: 72,
     height: 72,
     borderRadius: 18,
-    backgroundColor: "#E8EEFF",
+    backgroundColor: t.surfaceInteractiveWeak,
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
     marginBottom: 16,
   },
-  iconWrapDark: {
-    backgroundColor: "#1C1C1C",
-  },
-  title: {
+title: {
     fontSize: 22,
     fontWeight: "700",
-    color: "#171717",
+    color: t.textStrong,
     textAlign: "center",
     marginBottom: 12,
   },
-  textDark: {
-    color: "#f8fafc",
-  },
-  body: {
+body: {
     fontSize: 15,
     color: "#374151",
     textAlign: "center",
     lineHeight: 22,
     marginBottom: 20,
   },
-  bodyDark: {
-    color: "#94a3b8",
-  },
-  bullets: {
+bullets: {
     marginBottom: 16,
   },
-  bulletRow: {
+bulletRow: {
     flexDirection: "row",
     alignItems: "flex-start",
     marginBottom: 8,
   },
-  bulletIcon: {
+bulletIcon: {
     marginTop: 2,
     marginRight: 10,
     flexShrink: 0,
   },
-  bulletText: {
+bulletText: {
     fontSize: 14,
     color: "#374151",
     flex: 1,
     lineHeight: 20,
   },
-  privacyLink: {
-    color: "#1456F7",
+privacyLink: {
+    color: t.interactive,
     fontSize: 14,
     textAlign: "center",
     marginBottom: 24,
     textDecorationLine: "underline",
   },
-  actions: {
+actions: {
     flexDirection: "row",
     gap: 12,
     marginBottom: 16,
   },
-  btn: {
+btn: {
     flex: 1,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
   },
-  btnDecline: {
-    backgroundColor: "#F0F0F0",
+btnDecline: {
+    backgroundColor: t.borderWeaker,
   },
-  btnDeclineDark: {
-    backgroundColor: "#1C1C1C",
-  },
-  btnDeclineText: {
+btnDeclineText: {
     color: "#374151",
     fontWeight: "600",
     fontSize: 16,
   },
-  btnDeclineTextDark: {
-    color: "#94a3b8",
+btnAllow: {
+    backgroundColor: t.interactive,
   },
-  btnAllow: {
-    backgroundColor: "#1456F7",
-  },
-  btnAllowText: {
-    color: "#ffffff",
+btnAllowText: {
+    color: t.buttonPrimaryText,
     fontWeight: "700",
     fontSize: 16,
   },
-  footnote: {
+footnote: {
     fontSize: 12,
     color: "#9ca3af",
     textAlign: "center",
-  },
-  footnoteDark: {
-    color: "#64748b",
   },
 })

@@ -1,7 +1,10 @@
-import { useState } from "react"
+import type { Theme } from "../../lib/theme"
+import { useMemo, useState } from "react"
 import { View, Text, TouchableOpacity, StyleSheet, useColorScheme, Platform } from "react-native"
 import * as Clipboard from "expo-clipboard"
 import { wideTextSelection } from "../../lib/scroll-config"
+import { tokenizeLine } from "../../lib/syntax"
+import { useTheme } from "../../stores/theme"
 
 interface Props {
   code: string
@@ -10,6 +13,8 @@ interface Props {
 
 export function CodeBlock({ code, language }: Props) {
   const isDark = useColorScheme() === "dark"
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const [copied, setCopied] = useState(false)
   const sel = wideTextSelection(Platform.OS)
 
@@ -30,19 +35,29 @@ export function CodeBlock({ code, language }: Props) {
   }
 
   return (
-    <View style={[styles.container, isDark && styles.containerDark]}>
-      <View style={[styles.header, isDark && styles.headerDark]}>
-        <Text style={[styles.language, isDark && styles.languageDark]}>{language || "code"}</Text>
+    <View style={[styles.container, ]}>
+      <View style={[styles.header, ]}>
+        <Text style={[styles.language, ]}>{language || "code"}</Text>
         <TouchableOpacity onPress={copy} hitSlop={8}>
-          <Text style={[styles.copyBtn, isDark && styles.copyBtnDark]}>{copied ? "Copied!" : "Copy"}</Text>
+          <Text style={[styles.copyBtn, ]}>{copied ? "Copied!" : "Copy"}</Text>
         </TouchableOpacity>
       </View>
       <View style={styles.codeBody} testID="code-block-body">
         {lines.map((line, idx) => (
           // An empty Text collapses to zero height, which would eat blank lines
           // and make pasted-vs-displayed line counts disagree.
-          <Text key={idx} style={[styles.code, isDark && styles.codeDark]} selectable={sel.selectable}>
-            {line.length > 0 ? line : " "}
+          <Text key={idx} style={[styles.code, ]} selectable={sel.selectable}>
+            {line.length > 0
+              ? tokenizeLine(line, language).map((span, spanIdx) =>
+                  span.kind === "plain" ? (
+                    <Text key={spanIdx}>{span.text}</Text>
+                  ) : (
+                    <Text key={spanIdx} style={{ color: theme.syntax[span.kind] }}>
+                      {span.text}
+                    </Text>
+                  ),
+                )
+              : " "}
           </Text>
         ))}
       </View>
@@ -50,17 +65,14 @@ export function CodeBlock({ code, language }: Props) {
   )
 }
 
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: "#F0F0F0",
+const createStyles = (t: Theme) => StyleSheet.create({
+container: {
+    backgroundColor: t.borderWeaker,
     borderRadius: 8,
     marginVertical: 8,
     overflow: "hidden",
   },
-  containerDark: {
-    backgroundColor: "#1C1C1C",
-  },
-  header: {
+header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -68,36 +80,24 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     backgroundColor: "#e8e8e8",
   },
-  headerDark: {
-    backgroundColor: "#1C1C1C",
-  },
-  language: {
+language: {
     fontSize: 11,
     fontWeight: "600",
-    color: "#6F6F6F",
+    color: t.textBase,
     textTransform: "uppercase",
   },
-  languageDark: {
-    color: "#A0A0A0",
-  },
-  copyBtn: {
+copyBtn: {
     fontSize: 11,
-    color: "#1456F7",
+    color: t.interactive,
     fontWeight: "600",
   },
-  copyBtnDark: {
-    color: "#8BA8FF",
-  },
-  codeBody: {
+codeBody: {
     padding: 12,
   },
-  code: {
+code: {
     fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace",
     fontSize: 13,
     lineHeight: 20,
     color: "#1a1a1a",
-  },
-  codeDark: {
-    color: "#e5e5e5",
   },
 })

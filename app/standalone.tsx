@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react"
+import type { Theme } from "../src/lib/theme"
+import { useTheme } from "../src/stores/theme"
+import { useMemo, useEffect, useState } from "react"
 import {
   View,
   Text,
@@ -16,6 +18,8 @@ import { router } from "expo-router"
 import { useStandalone } from "../src/stores/standalone"
 
 export default function StandaloneScreen() {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const isDark = useColorScheme() === "dark"
   const {
     port,
@@ -138,7 +142,7 @@ export default function StandaloneScreen() {
   }
 
   return (
-    <ScrollView style={[styles.container, isDark && styles.containerDark]} contentContainerStyle={styles.content}>
+    <ScrollView style={[styles.container, ]} contentContainerStyle={styles.content}>
       {error ? (
         <View style={styles.errorBanner}>
           <Text style={styles.errorText}>{error}</Text>
@@ -146,27 +150,27 @@ export default function StandaloneScreen() {
       ) : null}
 
       {/* Section 1: Local OpenCode Server */}
-      <View style={[styles.card, isDark && styles.cardDark]}>
+      <View style={[styles.card, ]}>
         <View style={styles.cardHeader}>
-          <Ionicons name="terminal-outline" size={20} color={isDark ? "#EDEDED" : "#171717"} />
-          <Text style={[styles.cardTitle, isDark && styles.textDark]}>On-Device OpenCode Server</Text>
+          <Ionicons name="terminal-outline" size={20} color={theme.textStrong} />
+          <Text style={[styles.cardTitle, ]}>On-Device OpenCode Server</Text>
           <View style={[styles.badge, serverStatus?.running ? styles.badgeGreen : styles.badgeGray]}>
             <Text style={styles.badgeText}>{serverStatus?.running ? "RUNNING" : "STOPPED"}</Text>
           </View>
         </View>
 
-        <Text style={[styles.meta, isDark && styles.metaDark]}>
+        <Text style={[styles.meta, ]}>
           Binary: {runtimeInfo?.binaryFound ? `Found (${runtimeInfo.arch})` : "Missing libopencode.so (build via CI)"}
         </Text>
         {serverStatus?.url ? (
-          <Text style={[styles.meta, isDark && styles.metaDark]}>
+          <Text style={[styles.meta, ]}>
             URL: {serverStatus.url} {serverStatus.pid ? `(PID ${serverStatus.pid})` : ""}
           </Text>
         ) : null}
 
-        <Text style={[styles.label, isDark && styles.metaDark]}>Port</Text>
+        <Text style={[styles.label, ]}>Port</Text>
         <TextInput
-          style={[styles.input, isDark && styles.inputDark]}
+          style={[styles.input, ]}
           value={portInput}
           onChangeText={setPortInput}
           keyboardType="numeric"
@@ -174,9 +178,9 @@ export default function StandaloneScreen() {
           placeholderTextColor="#8F8F8F"
         />
 
-        <Text style={[styles.label, isDark && styles.metaDark]}>Workspace Directory</Text>
+        <Text style={[styles.label, ]}>Workspace Directory</Text>
         <TextInput
-          style={[styles.input, isDark && styles.inputDark]}
+          style={[styles.input, ]}
           value={workDirInput}
           onChangeText={setWorkDirInput}
           placeholder="/data/user/0/cc.agentlabs.opencode/files/workspace"
@@ -184,7 +188,7 @@ export default function StandaloneScreen() {
         />
 
         <View style={styles.switchRow}>
-          <Text style={[styles.switchLabel, isDark && styles.textDark]}>Run server via Shizuku (uid 2000)</Text>
+          <Text style={[styles.switchLabel, ]}>Run server via Shizuku (uid 2000)</Text>
           <Switch
             value={useAdbForServer}
             onValueChange={(v) => void updatePrefs({ useAdbForServer: v })}
@@ -210,16 +214,16 @@ export default function StandaloneScreen() {
       </View>
 
       {/* Section 2: Built-in Shizuku (Wireless ADB) */}
-      <View style={[styles.card, isDark && styles.cardDark]}>
+      <View style={[styles.card, ]}>
         <View style={styles.cardHeader}>
-          <Ionicons name="shield-checkmark-outline" size={20} color={isDark ? "#EDEDED" : "#171717"} />
-          <Text style={[styles.cardTitle, isDark && styles.textDark]}>Built-in Shizuku (Wireless ADB)</Text>
+          <Ionicons name="shield-checkmark-outline" size={20} color={theme.textStrong} />
+          <Text style={[styles.cardTitle, ]}>Built-in Shizuku (Wireless ADB)</Text>
           <View style={[styles.badge, adbStatus.connected ? styles.badgeGreen : styles.badgeGray]}>
             <Text style={styles.badgeText}>{adbStatus.connected ? "UID 2000" : "OFFLINE"}</Text>
           </View>
         </View>
 
-        <Text style={[styles.meta, isDark && styles.metaDark]}>
+        <Text style={[styles.meta, ]}>
           Enable Developer Options → Wireless debugging, then scan or enter the pairing/connect ports.
         </Text>
 
@@ -228,7 +232,7 @@ export default function StandaloneScreen() {
             style={styles.secondaryBtn}
             onPress={() => void (adbDiscovery.running ? stopAdbDiscovery() : startAdbDiscovery())}
           >
-            <Text style={[styles.secondaryBtnText, isDark && styles.textDark]}>
+            <Text style={[styles.secondaryBtnText, ]}>
               {adbDiscovery.running ? "Stop mDNS Scan" : "Scan Wireless Debugging"}
             </Text>
           </TouchableOpacity>
@@ -242,13 +246,13 @@ export default function StandaloneScreen() {
         {adbDiscovery.pairDevices.map((d) => (
           <TouchableOpacity
             key={`pair-${d.host}-${d.port}`}
-            style={[styles.endpointChip, isDark && styles.endpointChipDark]}
+            style={[styles.endpointChip, ]}
             onPress={() => {
               setAdbHost(d.host)
               setPairPort(String(d.port))
             }}
           >
-            <Text style={[styles.meta, isDark && styles.textDark]}>
+            <Text style={[styles.meta, ]}>
               Pair endpoint: {d.host}:{d.port} (tap to fill)
             </Text>
           </TouchableOpacity>
@@ -257,22 +261,22 @@ export default function StandaloneScreen() {
         {adbDiscovery.connectDevices.map((d) => (
           <TouchableOpacity
             key={`conn-${d.host}-${d.port}`}
-            style={[styles.endpointChip, isDark && styles.endpointChipDark]}
+            style={[styles.endpointChip, ]}
             onPress={() => {
               setAdbHost(d.host)
               setConnectPort(String(d.port))
               void handleConnectAdb(d.host, d.port)
             }}
           >
-            <Text style={[styles.meta, isDark && styles.textDark]}>
+            <Text style={[styles.meta, ]}>
               Connect endpoint: {d.host}:{d.port} (tap to connect)
             </Text>
           </TouchableOpacity>
         ))}
 
-        <Text style={[styles.label, isDark && styles.metaDark]}>Host</Text>
+        <Text style={[styles.label, ]}>Host</Text>
         <TextInput
-          style={[styles.input, isDark && styles.inputDark]}
+          style={[styles.input, ]}
           value={adbHost}
           onChangeText={setAdbHost}
           placeholder="127.0.0.1"
@@ -281,9 +285,9 @@ export default function StandaloneScreen() {
 
         <View style={styles.rowGap}>
           <View style={styles.flex1}>
-            <Text style={[styles.label, isDark && styles.metaDark]}>Pair Port</Text>
+            <Text style={[styles.label, ]}>Pair Port</Text>
             <TextInput
-              style={[styles.input, isDark && styles.inputDark]}
+              style={[styles.input, ]}
               value={pairPort}
               onChangeText={setPairPort}
               keyboardType="numeric"
@@ -292,9 +296,9 @@ export default function StandaloneScreen() {
             />
           </View>
           <View style={styles.flex1}>
-            <Text style={[styles.label, isDark && styles.metaDark]}>6-Digit Code</Text>
+            <Text style={[styles.label, ]}>6-Digit Code</Text>
             <TextInput
-              style={[styles.input, isDark && styles.inputDark]}
+              style={[styles.input, ]}
               value={pairCode}
               onChangeText={setPairCode}
               keyboardType="numeric"
@@ -304,13 +308,13 @@ export default function StandaloneScreen() {
           </View>
         </View>
         <TouchableOpacity style={styles.secondaryBtn} onPress={handlePair} disabled={busy}>
-          <Text style={[styles.secondaryBtnText, isDark && styles.textDark]}>Pair Device</Text>
+          <Text style={[styles.secondaryBtnText, ]}>Pair Device</Text>
         </TouchableOpacity>
 
-        <Text style={[styles.label, isDark && styles.metaDark]}>Connect Port</Text>
+        <Text style={[styles.label, ]}>Connect Port</Text>
         <View style={styles.rowGap}>
           <TextInput
-            style={[styles.input, styles.flex1, isDark && styles.inputDark]}
+            style={[styles.input, styles.flex1, ]}
             value={connectPort}
             onChangeText={setConnectPort}
             keyboardType="numeric"
@@ -322,53 +326,53 @@ export default function StandaloneScreen() {
           </TouchableOpacity>
         </View>
 
-        <Text style={[styles.label, isDark && styles.metaDark]}>Quick Shell (Shizuku / Sandbox)</Text>
+        <Text style={[styles.label, ]}>Quick Shell (Shizuku / Sandbox)</Text>
         <TextInput
-          style={[styles.input, isDark && styles.inputDark]}
+          style={[styles.input, ]}
           value={shellCmd}
           onChangeText={setShellCmd}
           placeholder="id && ls -la /sdcard"
           placeholderTextColor="#8F8F8F"
         />
         <View style={styles.switchRow}>
-          <Text style={[styles.switchLabel, isDark && styles.textDark]}>Execute as Shizuku (uid 2000)</Text>
+          <Text style={[styles.switchLabel, ]}>Execute as Shizuku (uid 2000)</Text>
           <Switch value={shellUseAdb} onValueChange={setShellUseAdb} />
         </View>
         <TouchableOpacity style={styles.secondaryBtn} onPress={handleRunShell}>
-          <Text style={[styles.secondaryBtnText, isDark && styles.textDark]}>Run Shell Command</Text>
+          <Text style={[styles.secondaryBtnText, ]}>Run Shell Command</Text>
         </TouchableOpacity>
         {shellOutput ? (
-          <View style={[styles.logBox, isDark && styles.logBoxDark]}>
+          <View style={[styles.logBox, ]}>
             <Text style={styles.logText}>{shellOutput}</Text>
           </View>
         ) : null}
       </View>
 
       {/* Section 3: OpenCode Infinite */}
-      <View style={[styles.card, isDark && styles.cardDark]}>
+      <View style={[styles.card, ]}>
         <View style={styles.cardHeader}>
-          <Ionicons name="infinite-outline" size={20} color={isDark ? "#EDEDED" : "#171717"} />
-          <Text style={[styles.cardTitle, isDark && styles.textDark]}>OpenCode Infinite Recovery</Text>
+          <Ionicons name="infinite-outline" size={20} color={theme.textStrong} />
+          <Text style={[styles.cardTitle, ]}>OpenCode Infinite Recovery</Text>
         </View>
 
         <View style={styles.switchRow}>
-          <Text style={[styles.switchLabel, isDark && styles.textDark]}>Auto-rotate proxy on quota/429</Text>
+          <Text style={[styles.switchLabel, ]}>Auto-rotate proxy on quota/429</Text>
           <Switch
             value={infiniteEnabled}
             onValueChange={(v) => void updatePrefs({ infiniteEnabled: v })}
           />
         </View>
 
-        <Text style={[styles.meta, isDark && styles.metaDark]}>
+        <Text style={[styles.meta, ]}>
           Active Proxy: {infiniteActiveProxy || "Direct"} | Rotations: {infiniteRotationsCount}
         </Text>
         {infiniteLastEvent ? (
-          <Text style={[styles.meta, isDark && styles.metaDark]}>{infiniteLastEvent}</Text>
+          <Text style={[styles.meta, ]}>{infiniteLastEvent}</Text>
         ) : null}
 
-        <Text style={[styles.label, isDark && styles.metaDark]}>Proxy List URL</Text>
+        <Text style={[styles.label, ]}>Proxy List URL</Text>
         <TextInput
-          style={[styles.input, isDark && styles.inputDark]}
+          style={[styles.input, ]}
           value={proxyUrlInput}
           onChangeText={setProxyUrlInput}
           onEndEditing={() => void updatePrefs({ infiniteProxyListUrl: proxyUrlInput })}
@@ -376,9 +380,9 @@ export default function StandaloneScreen() {
           placeholderTextColor="#8F8F8F"
         />
 
-        <Text style={[styles.label, isDark && styles.metaDark]}>Custom Proxies (one ip:port per line)</Text>
+        <Text style={[styles.label, ]}>Custom Proxies (one ip:port per line)</Text>
         <TextInput
-          style={[styles.input, styles.multiline, isDark && styles.inputDark]}
+          style={[styles.input, styles.multiline, ]}
           value={customProxiesInput}
           onChangeText={setCustomProxiesInput}
           onEndEditing={() => void updatePrefs({ infiniteCustomProxies: customProxiesInput })}
@@ -388,20 +392,20 @@ export default function StandaloneScreen() {
         />
 
         <TouchableOpacity style={styles.secondaryBtn} onPress={() => void rotateProxyAndRestart()} disabled={busy}>
-          <Text style={[styles.secondaryBtnText, isDark && styles.textDark]}>Rotate Exit Proxy Now</Text>
+          <Text style={[styles.secondaryBtnText, ]}>Rotate Exit Proxy Now</Text>
         </TouchableOpacity>
       </View>
 
       {/* Section 4: Server Logs */}
-      <View style={[styles.card, isDark && styles.cardDark]}>
+      <View style={[styles.card, ]}>
         <View style={styles.cardHeader}>
-          <Ionicons name="document-text-outline" size={20} color={isDark ? "#EDEDED" : "#171717"} />
-          <Text style={[styles.cardTitle, isDark && styles.textDark]}>Local Server Logs</Text>
+          <Ionicons name="document-text-outline" size={20} color={theme.textStrong} />
+          <Text style={[styles.cardTitle, ]}>Local Server Logs</Text>
           <TouchableOpacity onPress={() => void refreshStatus()}>
-            <Ionicons name="refresh" size={18} color={isDark ? "#EDEDED" : "#171717"} />
+            <Ionicons name="refresh" size={18} color={theme.textStrong} />
           </TouchableOpacity>
         </View>
-        <View style={[styles.logBox, isDark && styles.logBoxDark]}>
+        <View style={[styles.logBox, ]}>
           <Text style={styles.logText}>
             {serverLogs.length > 0 ? serverLogs.join("\n") : "No logs yet."}
           </Text>
@@ -411,49 +415,42 @@ export default function StandaloneScreen() {
   )
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F0F0F0" },
-  containerDark: { backgroundColor: "#121212" },
-  content: { padding: 16, gap: 16, paddingBottom: 40 },
-  errorBanner: { backgroundColor: "#CB321C", padding: 12, borderRadius: 10 },
-  errorText: { color: "#fff", fontSize: 13 },
-  card: { backgroundColor: "#fff", borderRadius: 12, padding: 16, borderWidth: 1, borderColor: "#e5e5e5", gap: 10 },
-  cardDark: { backgroundColor: "#141414", borderColor: "#282828" },
-  cardHeader: { flexDirection: "row", alignItems: "center", gap: 8 },
-  cardTitle: { fontSize: 16, fontWeight: "600", color: "#171717", flex: 1 },
-  textDark: { color: "#EDEDED" },
-  meta: { fontSize: 12, color: "#6F6F6F" },
-  metaDark: { color: "#A0A0A0" },
-  label: { fontSize: 12, fontWeight: "600", color: "#444", marginTop: 4 },
-  input: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: { flex: 1, backgroundColor: t.borderWeaker },
+content: { padding: 16, gap: 16, paddingBottom: 40 },
+errorBanner: { backgroundColor: t.error, padding: 12, borderRadius: 10 },
+errorText: { color: "#fff", fontSize: 13 },
+card: { backgroundColor: t.surfaceRaised, borderRadius: 12, padding: 16, borderWidth: 1, borderColor: t.borderWeak, gap: 10 },
+cardHeader: { flexDirection: "row", alignItems: "center", gap: 8 },
+cardTitle: { fontSize: 16, fontWeight: "600", color: t.textStrong, flex: 1 },
+meta: { fontSize: 12, color: t.textBase },
+label: { fontSize: 12, fontWeight: "600", color: t.textBase, marginTop: 4 },
+input: {
     borderWidth: 1,
-    borderColor: "#d4d4d4",
+    borderColor: t.borderWeak,
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
     fontSize: 14,
-    color: "#171717",
-    backgroundColor: "#F8F8F8",
+    color: t.textStrong,
+    backgroundColor: t.background,
   },
-  inputDark: { borderColor: "#333", backgroundColor: "#1C1C1C", color: "#EDEDED" },
-  multiline: { minHeight: 68, textAlignVertical: "top" },
-  switchRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 4 },
-  switchLabel: { fontSize: 14, color: "#171717", flex: 1 },
-  buttonRow: { flexDirection: "row", gap: 10, marginTop: 4 },
-  rowGap: { flexDirection: "row", gap: 10, alignItems: "center" },
-  flex1: { flex: 1 },
-  primaryBtn: { backgroundColor: "#2563eb", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: "center", flex: 1 },
-  dangerBtn: { backgroundColor: "#CB321C", paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: "center" },
-  primaryBtnText: { color: "#fff", fontWeight: "600", fontSize: 14 },
-  secondaryBtn: { borderWidth: 1, borderColor: "#d4d4d4", paddingVertical: 9, paddingHorizontal: 14, borderRadius: 8, alignItems: "center" },
-  secondaryBtnText: { color: "#171717", fontWeight: "600", fontSize: 13 },
-  badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-  badgeGreen: { backgroundColor: "#089B00" },
-  badgeGray: { backgroundColor: "#525252" },
-  badgeText: { color: "#fff", fontSize: 10, fontWeight: "700" },
-  endpointChip: { backgroundColor: "#E8EEFF", padding: 8, borderRadius: 8, borderWidth: 1, borderColor: "#E8EEFF" },
-  endpointChipDark: { backgroundColor: "#1C1C1C", borderColor: "#334155" },
-  logBox: { backgroundColor: "#111827", borderRadius: 8, padding: 10, maxHeight: 200 },
-  logBoxDark: { backgroundColor: "#000000" },
-  logText: { color: "#E5E5E5", fontFamily: "monospace", fontSize: 11 },
+multiline: { minHeight: 68, textAlignVertical: "top" },
+switchRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingVertical: 4 },
+switchLabel: { fontSize: 14, color: t.textStrong, flex: 1 },
+buttonRow: { flexDirection: "row", gap: 10, marginTop: 4 },
+rowGap: { flexDirection: "row", gap: 10, alignItems: "center" },
+flex1: { flex: 1 },
+primaryBtn: { backgroundColor: t.interactive, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: "center", flex: 1 },
+dangerBtn: { backgroundColor: t.error, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 8, alignItems: "center" },
+primaryBtnText: { color: "#fff", fontWeight: "600", fontSize: 14 },
+secondaryBtn: { borderWidth: 1, borderColor: t.borderWeak, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 8, alignItems: "center" },
+secondaryBtnText: { color: t.textStrong, fontWeight: "600", fontSize: 13 },
+badge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+badgeGreen: { backgroundColor: t.success },
+badgeGray: { backgroundColor: "#525252" },
+badgeText: { color: "#fff", fontSize: 10, fontWeight: "700" },
+endpointChip: { backgroundColor: t.surfaceInteractiveWeak, padding: 8, borderRadius: 8, borderWidth: 1, borderColor: t.surfaceInteractiveWeak },
+logBox: { backgroundColor: "#111827", borderRadius: 8, padding: 10, maxHeight: 200 },
+logText: { color: t.borderWeak, fontFamily: "monospace", fontSize: 11 },
 })

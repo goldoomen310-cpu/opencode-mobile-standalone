@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react"
+import type { Theme } from "../src/lib/theme"
+import { useTheme } from "../src/stores/theme"
+import { useMemo, useEffect, useState } from "react"
 import {
   View,
   Text,
@@ -14,6 +16,8 @@ import { Ionicons } from "@expo/vector-icons"
 import { useStandalone } from "../src/stores/standalone"
 
 export default function SetupScreen() {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const isDark = useColorScheme() === "dark"
   const {
     booting,
@@ -55,21 +59,21 @@ export default function SetupScreen() {
   }
 
   return (
-    <SafeAreaView style={[styles.container, isDark && styles.containerDark]}>
+    <SafeAreaView style={[styles.container, ]}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.hero}>
-          <View style={[styles.iconCircle, isDark && styles.iconCircleDark]}>
-            <Ionicons name="terminal" size={34} color={isDark ? "#8BA8FF" : "#2563eb"} />
+          <View style={[styles.iconCircle, ]}>
+            <Ionicons name="terminal" size={34} color={theme.interactive} />
           </View>
-          <Text style={[styles.title, isDark && styles.textDark]}>OpenCode Standalone</Text>
-          <Text style={[styles.subtitle, isDark && styles.metaDark]}>
+          <Text style={[styles.title, ]}>OpenCode Standalone</Text>
+          <Text style={[styles.subtitle, ]}>
             Your built-in AI coding engine runs directly on this phone—no PC or external Termux required.
           </Text>
         </View>
 
-        <View style={[styles.card, isDark && styles.cardDark]}>
+        <View style={[styles.card, ]}>
           <View style={styles.rowBetween}>
-            <Text style={[styles.cardTitle, isDark && styles.textDark]}>1. Built-in OpenCode Engine</Text>
+            <Text style={[styles.cardTitle, ]}>1. Built-in OpenCode Engine</Text>
             {booting ? (
               <ActivityIndicator size="small" color="#1456F7" />
             ) : serverStatus?.running ? (
@@ -82,7 +86,7 @@ export default function SetupScreen() {
               </View>
             )}
           </View>
-          <Text style={[styles.cardBody, isDark && styles.metaDark]}>
+          <Text style={[styles.cardBody, ]}>
             {serverStatus?.running
               ? `Running locally on 127.0.0.1:${serverStatus.port} with automatic credentials.`
               : "Starting the embedded Bionic ARM64 OpenCode server..."}
@@ -90,16 +94,16 @@ export default function SetupScreen() {
           {error ? <Text style={styles.errorText}>{error}</Text> : null}
         </View>
 
-        <View style={[styles.card, isDark && styles.cardDark]}>
+        <View style={[styles.card, ]}>
           <View style={styles.rowBetween}>
-            <Text style={[styles.cardTitle, isDark && styles.textDark]}>2. Shizuku-style ADB Shell (Optional)</Text>
+            <Text style={[styles.cardTitle, ]}>2. Shizuku-style ADB Shell (Optional)</Text>
             {adbStatus.connected ? (
               <View style={styles.badgeOk}>
                 <Text style={styles.badgeOkText}>uid 2000</Text>
               </View>
             ) : null}
           </View>
-          <Text style={[styles.cardBody, isDark && styles.metaDark]}>
+          <Text style={[styles.cardBody, ]}>
             Want elevated shell & full device file access (like Shizuku) without root? Tap below to open Developer
             Options—we'll keep a notification in your shade so you can enter your 6-digit Wireless Debugging pairing
             code right from there.
@@ -122,7 +126,7 @@ export default function SetupScreen() {
           )}
 
           {pairingStarted && !adbStatus.connected ? (
-            <Text style={[styles.hintText, isDark && styles.metaDark]}>
+            <Text style={[styles.hintText, ]}>
               In Developer Options: enable Wireless Debugging → tap "Pair device with pairing code" → pull down your
               notification shade and tap "Enter Pairing Code" on the OpenCode notification.
             </Text>
@@ -130,10 +134,10 @@ export default function SetupScreen() {
         </View>
 
         <TouchableOpacity
-          style={[styles.continueBtn, isDark && styles.continueBtnDark]}
+          style={[styles.continueBtn, ]}
           onPress={handleFinish}
         >
-          <Text style={[styles.continueBtnText, isDark && styles.continueBtnTextDark]}>
+          <Text style={[styles.continueBtnText, ]}>
             {adbStatus.connected ? "Continue to Sessions" : "Skip & Continue to Sessions"}
           </Text>
         </TouchableOpacity>
@@ -142,70 +146,63 @@ export default function SetupScreen() {
   )
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F8F8F8" },
-  containerDark: { backgroundColor: "#121212" },
-  content: { padding: 20, gap: 16, flexGrow: 1, justifyContent: "center" },
-  hero: { alignItems: "center", marginBottom: 8 },
-  iconCircle: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: { flex: 1, backgroundColor: t.background },
+content: { padding: 20, gap: 16, flexGrow: 1, justifyContent: "center" },
+hero: { alignItems: "center", marginBottom: 8 },
+iconCircle: {
     width: 68,
     height: 68,
     borderRadius: 34,
-    backgroundColor: "#E8EEFF",
+    backgroundColor: t.surfaceInteractiveWeak,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 14,
   },
-  iconCircleDark: { backgroundColor: "#161C2E" },
-  title: { fontSize: 24, fontWeight: "700", color: "#0f172a" },
-  subtitle: { fontSize: 14, color: "#475569", textAlign: "center", marginTop: 6, lineHeight: 20 },
-  textDark: { color: "#EDEDED" },
-  metaDark: { color: "#94a3b8" },
-  card: {
-    backgroundColor: "#ffffff",
+title: { fontSize: 24, fontWeight: "700", color: t.textStrong },
+subtitle: { fontSize: 14, color: t.textBase, textAlign: "center", marginTop: 6, lineHeight: 20 },
+card: {
+    backgroundColor: t.surfaceRaised,
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: "#E5E5E5",
+    borderColor: t.borderWeak,
     gap: 10,
   },
-  cardDark: { backgroundColor: "#141414", borderColor: "#282828" },
-  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  cardTitle: { fontSize: 16, fontWeight: "600", color: "#0f172a", flex: 1 },
-  cardBody: { fontSize: 13, color: "#475569", lineHeight: 19 },
-  badgeOk: { backgroundColor: "#E3F5EA", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-  badgeOkText: { color: "#089B00", fontSize: 12, fontWeight: "600" },
-  badgeWarn: { backgroundColor: "#FBF3D9", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-  badgeWarnText: { color: "#C78B05", fontSize: 12, fontWeight: "600" },
-  errorText: { color: "#CB321C", fontSize: 12 },
-  primaryBtn: {
+rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+cardTitle: { fontSize: 16, fontWeight: "600", color: t.textStrong, flex: 1 },
+cardBody: { fontSize: 13, color: t.textBase, lineHeight: 19 },
+badgeOk: { backgroundColor: t.surfaceSuccess, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+badgeOkText: { color: t.success, fontSize: 12, fontWeight: "600" },
+badgeWarn: { backgroundColor: t.markdownCodeBg, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+badgeWarnText: { color: t.warning, fontSize: 12, fontWeight: "600" },
+errorText: { color: t.error, fontSize: 12 },
+primaryBtn: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    backgroundColor: "#2563eb",
+    backgroundColor: t.interactive,
     paddingVertical: 12,
     borderRadius: 10,
   },
-  primaryBtnText: { color: "#ffffff", fontSize: 14, fontWeight: "600" },
-  hintText: { fontSize: 12, color: "#475569", lineHeight: 18 },
-  connectedBox: {
+primaryBtnText: { color: t.buttonPrimaryText, fontSize: 14, fontWeight: "600" },
+hintText: { fontSize: 12, color: t.textBase, lineHeight: 18 },
+connectedBox: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: "#E3F5EA",
+    backgroundColor: t.surfaceSuccess,
     padding: 10,
     borderRadius: 8,
   },
-  connectedText: { color: "#089B00", fontSize: 13, fontWeight: "600", flex: 1 },
-  continueBtn: {
-    backgroundColor: "#0f172a",
+connectedText: { color: t.success, fontSize: 13, fontWeight: "600", flex: 1 },
+continueBtn: {
+    backgroundColor: t.buttonPrimary,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: "center",
     marginTop: 4,
   },
-  continueBtnDark: { backgroundColor: "#EDEDED" },
-  continueBtnText: { color: "#ffffff", fontSize: 15, fontWeight: "600" },
-  continueBtnTextDark: { color: "#121212" },
+continueBtnText: { color: t.buttonPrimaryText, fontSize: 15, fontWeight: "600" },
 })

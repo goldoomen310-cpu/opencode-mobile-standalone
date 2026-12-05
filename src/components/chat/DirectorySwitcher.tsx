@@ -1,3 +1,5 @@
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
 import { useState, useCallback, useMemo } from "react"
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
@@ -17,6 +19,8 @@ interface Props {
 }
 
 export function DirectorySwitcher({ sheetRef, current, recents, serverHome, isDark, onSwitch, onBrowse }: Props) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const [custom, setCustom] = useState("")
 
@@ -62,8 +66,8 @@ export function DirectorySwitcher({ sheetRef, current, recents, serverHome, isDa
       keyboardBehavior="interactive"
       keyboardBlurBehavior="restore"
       android_keyboardInputMode="adjustResize"
-      backgroundStyle={isDark ? s.sheetDark : s.sheet}
-      handleIndicatorStyle={{ backgroundColor: isDark ? "#707070" : "#C7C7C7" }}
+      backgroundStyle={s.sheet}
+      handleIndicatorStyle={{ backgroundColor: isDark ? theme.textWeak : theme.textWeaker }}
       backdropComponent={(props) => (
         <BottomSheetBackdrop {...props} disappearsOnIndex={-1} appearsOnIndex={0} opacity={0.5} />
       )}
@@ -86,9 +90,9 @@ export function DirectorySwitcher({ sheetRef, current, recents, serverHome, isDa
       {/* Custom directory input */}
       <View style={s.inputWrap}>
         <BottomSheetTextInput
-          style={[s.input, isDark && s.inputDark]}
+          style={[s.input, ]}
           placeholder={serverHome ? `${serverHome}/...` : "/path/to/project"}
-          placeholderTextColor={isDark ? "#707070" : "#8F8F8F"}
+          placeholderTextColor={theme.textWeak}
           value={custom}
           onChangeText={(text) => {
             if (serverHome && text === "~") setCustom(serverHome)
@@ -101,8 +105,8 @@ export function DirectorySwitcher({ sheetRef, current, recents, serverHome, isDa
           autoCorrect={false}
         />
         {custom.trim() && (
-          <TouchableOpacity style={[s.goBtn, isDark && s.goBtnDark]} onPress={handleCustomSubmit}>
-            <Ionicons name="arrow-forward" size={18} color={isDark ? "#121212" : "#ffffff"} />
+          <TouchableOpacity style={[s.goBtn, ]} onPress={handleCustomSubmit}>
+            <Ionicons name="arrow-forward" size={18} color={theme.buttonPrimaryText} />
           </TouchableOpacity>
         )}
       </View>
@@ -112,24 +116,24 @@ export function DirectorySwitcher({ sheetRef, current, recents, serverHome, isDa
         <View style={s.chips}>
           {serverHome && (
             <>
-              <TouchableOpacity style={[s.chip, isDark && s.chipDark]} onPress={() => setCustom(serverHome)}>
-                <Text style={[s.chipText, isDark && s.chipTextDark]}>~</Text>
+              <TouchableOpacity style={[s.chip, ]} onPress={() => setCustom(serverHome)}>
+                <Text style={[s.chipText, ]}>~</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={[s.chip, isDark && s.chipDark]} onPress={() => setCustom(serverHome + "/")}>
-                <Text style={[s.chipText, isDark && s.chipTextDark]}>~/</Text>
+              <TouchableOpacity style={[s.chip, ]} onPress={() => setCustom(serverHome + "/")}>
+                <Text style={[s.chipText, ]}>~/</Text>
               </TouchableOpacity>
             </>
           )}
           {onBrowse && (
             <TouchableOpacity
-              style={[s.chip, s.chipBrowse, isDark && s.chipDark]}
+              style={[s.chip, s.chipBrowse, ]}
               onPress={() => {
                 sheetRef.current?.close()
                 onBrowse()
               }}
             >
-              <Ionicons name="folder-open-outline" size={14} color={isDark ? "#8BA8FF" : "#1456F7"} />
-              <Text style={[s.chipText, isDark && s.chipTextDark]}>{t("chat.directorySwitcher.browseLabel")}</Text>
+              <Ionicons name="folder-open-outline" size={14} color={theme.interactive} />
+              <Text style={[s.chipText, ]}>{t("chat.directorySwitcher.browseLabel")}</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -141,14 +145,14 @@ export function DirectorySwitcher({ sheetRef, current, recents, serverHome, isDa
         keyExtractor={(item: (typeof items)[number], i: number) => item.dir || `default-${i}`}
         renderItem={({ item }: { item: (typeof items)[number] }) => (
           <TouchableOpacity
-            style={[s.row, isDark && s.rowDark, item.active && s.rowActive]}
+            style={[s.row,  item.active && s.rowActive]}
             onPress={() => handleSelect(item.dir)}
           >
             <View style={s.rowIcon}>
               <Ionicons
                 name={item.dir ? "folder-outline" : "server-outline"}
                 size={20}
-                color={item.active ? (isDark ? "#8BA8FF" : "#1456F7") : isDark ? "#A0A0A0" : "#6F6F6F"}
+                color={item.active ? (theme.interactive) : theme.textBase}
               />
             </View>
             <View style={s.rowContent}>
@@ -156,12 +160,12 @@ export function DirectorySwitcher({ sheetRef, current, recents, serverHome, isDa
                 {item.label}
               </Text>
               {item.dir && (
-                <Text style={[s.rowPath, isDark && s.dimDark]} numberOfLines={1}>
+                <Text style={[s.rowPath, ]} numberOfLines={1}>
                   {item.dir}
                 </Text>
               )}
               {!item.dir && (
-                <Text style={[s.rowPath, isDark && s.dimDark]}>{t("chat.directorySwitcher.usesServerDir")}</Text>
+                <Text style={[s.rowPath, ]}>{t("chat.directorySwitcher.usesServerDir")}</Text>
               )}
             </View>
             {item.active && <Ionicons name="checkmark-circle" size={20} color="#1456F7" />}
@@ -170,7 +174,7 @@ export function DirectorySwitcher({ sheetRef, current, recents, serverHome, isDa
         contentContainerStyle={s.list}
         ListHeaderComponent={
           items.length > 1 ? (
-            <Text style={[s.section, isDark && s.dimDark]}>{t("chat.directorySwitcher.recentProjectsLabel")}</Text>
+            <Text style={[s.section, ]}>{t("chat.directorySwitcher.recentProjectsLabel")}</Text>
           ) : null
         }
       />
@@ -178,102 +182,91 @@ export function DirectorySwitcher({ sheetRef, current, recents, serverHome, isDa
   )
 }
 
-const s = StyleSheet.create({
-  sheet: { backgroundColor: "#ffffff" },
-  sheetDark: { backgroundColor: "#1C1C1C" },
-  header: { paddingHorizontal: 16, paddingBottom: 8, gap: 6 },
-  title: { fontSize: 18, fontWeight: "700", color: "#171717" },
-  white: { color: "#ffffff" },
-  current: {
+const createStyles = (t: Theme) => StyleSheet.create({
+sheet: { backgroundColor: t.surfaceRaised },
+header: { paddingHorizontal: 16, paddingBottom: 8, gap: 6 },
+title: { fontSize: 18, fontWeight: "700", color: t.textStrong },
+white: { color: t.buttonPrimaryText },
+current: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
   },
-  currentText: {
+currentText: {
     fontSize: 13,
-    color: "#1456F7",
+    color: t.interactive,
     fontWeight: "500",
   },
-  inputWrap: {
+inputWrap: {
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 16,
     paddingBottom: 8,
     gap: 8,
   },
-  chips: {
+chips: {
     flexDirection: "row",
     gap: 8,
     paddingHorizontal: 16,
     paddingBottom: 12,
   },
-  chip: {
+chip: {
     paddingHorizontal: 12,
     paddingVertical: 6,
-    backgroundColor: "#E8EEFF",
+    backgroundColor: t.surfaceInteractiveWeak,
     borderRadius: 16,
   },
-  chipDark: {
-    backgroundColor: "#161C2E",
-  },
-  chipBrowse: {
+chipBrowse: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
   },
-  chipText: {
+chipText: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#1456F7",
+    color: t.interactive,
   },
-  chipTextDark: {
-    color: "#C0D4FB",
-  },
-  input: {
+input: {
     flex: 1,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 15,
-    color: "#171717",
+    color: t.textStrong,
   },
-  inputDark: { backgroundColor: "#1C1C1C", color: "#EDEDED" },
-  goBtn: {
+goBtn: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: "#171717",
+    backgroundColor: t.buttonPrimary,
     justifyContent: "center",
     alignItems: "center",
   },
-  goBtnDark: { backgroundColor: "#EDEDED" },
-  list: { paddingBottom: 40 },
-  section: {
+list: { paddingBottom: 40 },
+section: {
     fontSize: 12,
     fontWeight: "700",
-    color: "#8F8F8F",
+    color: t.textWeak,
     textTransform: "uppercase",
     letterSpacing: 0.5,
     paddingHorizontal: 16,
     paddingTop: 4,
     paddingBottom: 8,
   },
-  dimDark: { color: "#707070" },
-  row: {
+row: {
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#e5e5e5",
+    borderBottomColor: t.borderWeak,
     gap: 12,
   },
-  rowDark: { borderBottomColor: "#1C1C1C" },
-  rowActive: { backgroundColor: "#E8EEFF" },
-  rowIcon: { width: 28, alignItems: "center" },
-  rowContent: { flex: 1 },
-  rowLabel: { fontSize: 15, fontWeight: "500", color: "#171717" },
-  rowLabelActive: { color: "#1456F7" },
-  rowPath: { fontSize: 12, color: "#8F8F8F", marginTop: 1 },
+rowActive: { backgroundColor: t.surfaceInteractiveWeak },
+rowIcon: { width: 28, alignItems: "center" },
+rowContent: { flex: 1 },
+rowLabel: { fontSize: 15, fontWeight: "500", color: t.textStrong },
+rowLabelActive: { color: t.interactive },
+rowPath: { fontSize: 12, color: t.textWeak, marginTop: 1 },
 })

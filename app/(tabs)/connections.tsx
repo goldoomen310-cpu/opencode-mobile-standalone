@@ -1,3 +1,6 @@
+import { useMemo } from "react"
+import type { Theme } from "../../src/lib/theme"
+import { useTheme } from "../../src/stores/theme"
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, useColorScheme, Alert } from "react-native"
 import { router } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
@@ -23,6 +26,8 @@ function ConnectionItem({
   onEdit: () => void
   onDelete: () => void
 }) {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const typeIcon = connection.type === "local" ? "wifi" : connection.type === "tunnel" ? "globe" : "cloud"
 
@@ -38,56 +43,58 @@ function ConnectionItem({
     <TouchableOpacity
       style={[
         styles.connectionItem,
-        isDark && styles.connectionItemDark,
+        
         isActive && styles.connectionItemActive,
-        isActive && isDark && styles.connectionItemActiveDark,
+        
       ]}
       onPress={onSelect}
       onLongPress={handleLongPress}
     >
       <View style={styles.connectionIcon}>
-        <Ionicons name={typeIcon} size={24} color={isActive ? "#22c55e" : isDark ? "#A0A0A0" : "#6F6F6F"} />
+        <Ionicons name={typeIcon} size={24} color={isActive ? "#22c55e" : theme.textBase} />
       </View>
       <View style={styles.connectionContent}>
         <View style={styles.connectionHeader}>
           <Text
             style={[
               styles.connectionName,
-              isDark && styles.textDark,
+              
               isActive && styles.connectionNameActive,
-              isActive && isDark && styles.connectionNameActiveDark,
+              
             ]}
           >
             {connection.name}
           </Text>
           {isActive && (
-            <View style={[styles.activeBadge, isDark && styles.activeBadgeDark]}>
-              <Text style={[styles.activeBadgeText, isDark && styles.activeBadgeTextDark]}>
+            <View style={[styles.activeBadge, ]}>
+              <Text style={[styles.activeBadgeText, ]}>
                 {t("connectionsList.activeBadge")}
               </Text>
             </View>
           )}
         </View>
         <Text
-          style={[styles.connectionUrl, isDark && styles.metaDark, isActive && styles.connectionUrlActive]}
+          style={[styles.connectionUrl,  isActive && styles.connectionUrlActive]}
           numberOfLines={1}
         >
           {connection.url}
         </Text>
         {connection.lastConnected && (
-          <Text style={[styles.connectionMeta, isDark && styles.metaDark]}>
+          <Text style={[styles.connectionMeta, ]}>
             {t("connectionsList.lastConnected", { date: new Date(connection.lastConnected).toLocaleDateString() })}
           </Text>
         )}
       </View>
       <TouchableOpacity onPress={onEdit} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-        <Ionicons name="ellipsis-vertical" size={20} color={isDark ? "#707070" : "#8F8F8F"} />
+        <Ionicons name="ellipsis-vertical" size={20} color={theme.textWeak} />
       </TouchableOpacity>
     </TouchableOpacity>
   )
 }
 
 export default function ConnectionsScreen() {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const colorScheme = useColorScheme()
   const isDark = colorScheme === "dark"
   const { t } = useTranslation()
@@ -115,7 +122,7 @@ export default function ConnectionsScreen() {
   }
 
   return (
-    <View style={[styles.container, isDark && styles.containerDark]}>
+    <View style={[styles.container, ]}>
       <FlatList
         data={connections}
         keyExtractor={(item) => item.id}
@@ -131,27 +138,27 @@ export default function ConnectionsScreen() {
         )}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Ionicons name="server-outline" size={64} color={isDark ? "#505050" : "#C7C7C7"} />
-            <Text style={[styles.emptyTitle, isDark && styles.textDark]}>{t("connectionsList.empty.title")}</Text>
-            <Text style={[styles.emptySubtitle, isDark && styles.metaDark]}>
+            <Ionicons name="server-outline" size={64} color={theme.textWeaker} />
+            <Text style={[styles.emptyTitle, ]}>{t("connectionsList.empty.title")}</Text>
+            <Text style={[styles.emptySubtitle, ]}>
               {t("connectionsList.empty.subtitle")}
             </Text>
           </View>
         }
         ListHeaderComponent={
-          <View style={[styles.header, isDark && styles.headerDark]}>
-            <Text style={[styles.headerText, isDark && styles.metaDark]}>{t("connectionsList.header")}</Text>
+          <View style={[styles.header, ]}>
+            <Text style={[styles.headerText, ]}>{t("connectionsList.header")}</Text>
           </View>
         }
         ListFooterComponent={
-          <View style={[styles.settingsSection, isDark && styles.settingsSectionDark]}>
-            <Text style={[styles.settingsTitle, isDark && styles.textDark]}>
+          <View style={[styles.settingsSection, ]}>
+            <Text style={[styles.settingsTitle, ]}>
               {t("connectionsList.preferences.title")}
             </Text>
             <View style={styles.settingRow}>
               <View style={styles.settingLabel}>
-                <Ionicons name="layers-outline" size={18} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
-                <Text style={[styles.settingText, isDark && styles.textDark]}>
+                <Ionicons name="layers-outline" size={18} color={theme.textBase} />
+                <Text style={[styles.settingText, ]}>
                   {t("connectionsList.preferences.pageSizeLabel")}
                 </Text>
               </View>
@@ -161,16 +168,16 @@ export default function ConnectionsScreen() {
                     key={size}
                     style={[
                       styles.pageOption,
-                      isDark && styles.pageOptionDark,
+                      
                       pageSize === size && styles.pageOptionActive,
-                      pageSize === size && isDark && styles.pageOptionActiveDark,
+                      
                     ]}
                     onPress={() => setPageSize(size)}
                   >
                     <Text
                       style={[
                         styles.pageOptionText,
-                        isDark && styles.metaDark,
+                        
                         pageSize === size && styles.pageOptionTextActive,
                       ]}
                     >
@@ -180,7 +187,7 @@ export default function ConnectionsScreen() {
                 ))}
               </View>
             </View>
-            <Text style={[styles.settingHint, isDark && styles.metaDark]}>
+            <Text style={[styles.settingHint, ]}>
               {t("connectionsList.preferences.pageSizeHint")}
             </Text>
           </View>
@@ -189,216 +196,175 @@ export default function ConnectionsScreen() {
       />
 
       {/* FAB to add connection */}
-      <TouchableOpacity style={[styles.fab, isDark && styles.fabDark]} onPress={() => router.push("/connection/add")}>
-        <Ionicons name="add" size={28} color={isDark ? "#121212" : "#ffffff"} />
+      <TouchableOpacity style={[styles.fab, ]} onPress={() => router.push("/connection/add")}>
+        <Ionicons name="add" size={28} color={theme.buttonPrimaryText} />
       </TouchableOpacity>
     </View>
   )
 }
 
-const styles = StyleSheet.create({
-  container: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: t.surfaceRaised,
   },
-  containerDark: {
-    backgroundColor: "#121212",
-  },
-  header: {
+header: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "#e5e5e5",
+    borderBottomColor: t.borderWeak,
   },
-  headerDark: {
-    borderBottomColor: "#1C1C1C",
-  },
-  headerText: {
+headerText: {
     fontSize: 13,
-    color: "#6F6F6F",
+    color: t.textBase,
   },
-  connectionItem: {
+connectionItem: {
     flexDirection: "row",
     alignItems: "center",
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "#e5e5e5",
+    borderBottomColor: t.borderWeak,
   },
-  connectionItemDark: {
-    borderBottomColor: "#1C1C1C",
+connectionItemActive: {
+    backgroundColor: t.surfaceSuccess,
   },
-  connectionItemActive: {
-    backgroundColor: "#E3F5EA",
-  },
-  connectionItemActiveDark: {
-    backgroundColor: "#12261A",
-  },
-  connectionIcon: {
+connectionIcon: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
     justifyContent: "center",
     alignItems: "center",
     marginRight: 12,
   },
-  connectionContent: {
+connectionContent: {
     flex: 1,
   },
-  connectionHeader: {
+connectionHeader: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
   },
-  connectionName: {
+connectionName: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#171717",
+    color: t.textStrong,
   },
-  connectionNameActive: {
-    color: "#171717",
+connectionNameActive: {
+    color: t.textStrong,
   },
-  connectionNameActiveDark: {
-    color: "#EDEDED",
-  },
-  textDark: {
-    color: "#EDEDED",
-  },
-  activeBadge: {
-    backgroundColor: "#089B00",
+activeBadge: {
+    backgroundColor: t.success,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 4,
   },
-  activeBadgeDark: {
-    backgroundColor: "#4EC97A",
-  },
-  activeBadgeText: {
-    color: "#ffffff",
+activeBadgeText: {
+    color: t.buttonPrimaryText,
     fontSize: 11,
     fontWeight: "600",
   },
-  activeBadgeTextDark: {
-    color: "#EDEDED",
-  },
-  connectionUrl: {
+connectionUrl: {
     fontSize: 13,
-    color: "#6F6F6F",
+    color: t.textBase,
     marginTop: 2,
   },
-  connectionUrlActive: {
-    color: "#8F8F8F",
+connectionUrlActive: {
+    color: t.textWeak,
   },
-  connectionMeta: {
+connectionMeta: {
     fontSize: 12,
-    color: "#8F8F8F",
+    color: t.textWeak,
     marginTop: 4,
   },
-  metaDark: {
-    color: "#A0A0A0",
-  },
-  emptyContainer: {
+emptyContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     padding: 32,
   },
-  emptyTitle: {
+emptyTitle: {
     fontSize: 20,
     fontWeight: "600",
     marginTop: 16,
-    color: "#171717",
+    color: t.textStrong,
   },
-  emptySubtitle: {
+emptySubtitle: {
     fontSize: 14,
-    color: "#6F6F6F",
+    color: t.textBase,
     marginTop: 8,
     textAlign: "center",
   },
-  emptyContent: {
+emptyContent: {
     flex: 1,
   },
-  fab: {
+fab: {
     position: "absolute",
     right: 16,
     bottom: 16,
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: "#171717",
+    backgroundColor: t.buttonPrimary,
     justifyContent: "center",
     alignItems: "center",
-    shadowColor: "#171717",
+    shadowColor: t.textStrong,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 5,
   },
-  fabDark: {
-    backgroundColor: "#EDEDED",
-  },
-  settingsSection: {
+settingsSection: {
     padding: 16,
     borderTopWidth: 1,
-    borderTopColor: "#e5e5e5",
+    borderTopColor: t.borderWeak,
     marginTop: 16,
     gap: 10,
   },
-  settingsSectionDark: {
-    borderTopColor: "#1C1C1C",
-  },
-  settingsTitle: {
+settingsTitle: {
     fontSize: 15,
     fontWeight: "700",
-    color: "#171717",
+    color: t.textStrong,
   },
-  settingRow: {
+settingRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
-  settingLabel: {
+settingLabel: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
   },
-  settingText: {
+settingText: {
     fontSize: 14,
-    color: "#171717",
+    color: t.textStrong,
   },
-  pagePicker: {
+pagePicker: {
     flexDirection: "row",
     gap: 6,
   },
-  pageOption: {
+pageOption: {
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "#e5e5e5",
-    backgroundColor: "#F0F0F0",
+    borderColor: t.borderWeak,
+    backgroundColor: t.borderWeaker,
   },
-  pageOptionDark: {
-    borderColor: "#1C1C1C",
-    backgroundColor: "#1C1C1C",
+pageOptionActive: {
+    backgroundColor: t.buttonPrimary,
+    borderColor: t.textStrong,
   },
-  pageOptionActive: {
-    backgroundColor: "#171717",
-    borderColor: "#171717",
-  },
-  pageOptionActiveDark: {
-    backgroundColor: "#8BA8FF",
-    borderColor: "#8BA8FF",
-  },
-  pageOptionText: {
+pageOptionText: {
     fontSize: 13,
     fontWeight: "500",
-    color: "#6F6F6F",
+    color: t.textBase,
   },
-  pageOptionTextActive: {
-    color: "#ffffff",
+pageOptionTextActive: {
+    color: t.buttonPrimaryText,
   },
-  settingHint: {
+settingHint: {
     fontSize: 12,
-    color: "#8F8F8F",
+    color: t.textWeak,
   },
 })

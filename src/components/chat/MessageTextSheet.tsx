@@ -1,4 +1,6 @@
-import { useState } from "react"
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
+import { useMemo, useState } from "react"
 import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View, useColorScheme } from "react-native"
 import * as Clipboard from "expo-clipboard"
 import { useTranslation } from "react-i18next"
@@ -19,6 +21,8 @@ interface Props {
 // (long-press → handles → copy) work reliably on both platforms, and gives a
 // "copy all" fallback for whole-message copying.
 export function MessageTextSheet({ visible, text, onClose }: Props) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   const isDark = useColorScheme() === "dark"
   const [copied, setCopied] = useState(false)
@@ -31,14 +35,14 @@ export function MessageTextSheet({ visible, text, onClose }: Props) {
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <View style={[s.container, isDark && s.containerDark]}>
-        <View style={[s.header, isDark && s.headerDark]}>
+      <View style={[s.container, ]}>
+        <View style={[s.header, ]}>
           <Text style={[s.title, isDark && s.textWhite]}>{t("session.actions.selectText")}</Text>
-          <TouchableOpacity onPress={copyAll} style={[s.copyBtn, isDark && s.copyBtnDark]} testID="text-sheet-copy">
-            <Text style={[s.copyText, isDark && s.copyTextDark]}>{copied ? t("session.actions.copied") : t("session.actions.copyAll")}</Text>
+          <TouchableOpacity onPress={copyAll} style={[s.copyBtn, ]} testID="text-sheet-copy">
+            <Text style={[s.copyText, ]}>{copied ? t("session.actions.copied") : t("session.actions.copyAll")}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={onClose} style={s.closeBtn} testID="text-sheet-close">
-            <Text style={[s.closeText, isDark && s.closeTextDark]}>{t("common.close")}</Text>
+            <Text style={[s.closeText, ]}>{t("common.close")}</Text>
           </TouchableOpacity>
         </View>
         <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator>
@@ -51,10 +55,9 @@ export function MessageTextSheet({ visible, text, onClose }: Props) {
   )
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#F8F8F8" },
-  containerDark: { backgroundColor: "#121212" },
-  header: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: { flex: 1, backgroundColor: t.background },
+header: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
@@ -62,18 +65,14 @@ const s = StyleSheet.create({
     paddingTop: 60,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#e5e5e5",
+    borderBottomColor: t.borderWeak,
   },
-  headerDark: { borderBottomColor: "#1C1C1C" },
-  title: { flex: 1, fontSize: 16, fontWeight: "600", color: "#171717" },
-  textWhite: { color: "#ffffff" },
-  copyBtn: { paddingHorizontal: 10, paddingVertical: 6, backgroundColor: "#E8EEFF", borderRadius: 8 },
-  copyBtnDark: { backgroundColor: "#161C2E" },
-  copyText: { color: "#1456F7", fontSize: 13, fontWeight: "600" },
-  copyTextDark: { color: "#C0D4FB" },
-  closeBtn: { paddingHorizontal: 10, paddingVertical: 6 },
-  closeText: { color: "#6F6F6F", fontSize: 13 },
-  closeTextDark: { color: "#A0A0A0" },
-  scroll: { padding: 16 },
-  body: { fontSize: 15, lineHeight: 23, color: "#171717" },
+title: { flex: 1, fontSize: 16, fontWeight: "600", color: t.textStrong },
+textWhite: { color: t.buttonPrimaryText },
+copyBtn: { paddingHorizontal: 10, paddingVertical: 6, backgroundColor: t.surfaceInteractiveWeak, borderRadius: 8 },
+copyText: { color: t.interactive, fontSize: 13, fontWeight: "600" },
+closeBtn: { paddingHorizontal: 10, paddingVertical: 6 },
+closeText: { color: t.textBase, fontSize: 13 },
+scroll: { padding: 16 },
+body: { fontSize: 15, lineHeight: 23, color: t.textStrong },
 })

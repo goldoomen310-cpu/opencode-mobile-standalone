@@ -1,3 +1,6 @@
+import { useMemo } from "react"
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
 import { View, Text, StyleSheet, Platform } from "react-native"
 import { wideTextSelection } from "../../lib/scroll-config"
 import { computeDiff } from "./diff-compute"
@@ -11,23 +14,25 @@ interface Props {
 }
 
 export function DiffView({ before, after, isDark }: Props) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const lines = computeDiff(before, after)
   const sel = wideTextSelection(Platform.OS)
 
   if (lines.length === 0) return null
 
   return (
-    <View style={[s.container, isDark && s.containerDark]} testID="diff-view">
+    <View style={[s.container, ]} testID="diff-view">
       {lines.map((line, idx) => (
         <View
           key={idx}
           style={[
             s.line,
-            line.type === "add" && (isDark ? s.addDark : s.add),
-            line.type === "remove" && (isDark ? s.removeDark : s.remove),
+            line.type === "add" && s.add,
+            line.type === "remove" && s.remove,
           ]}
         >
-          <Text style={[s.prefix, isDark && s.prefixDark]}>
+          <Text style={[s.prefix, ]}>
             {line.type === "add" ? "+" : line.type === "remove" ? "-" : " "}
           </Text>
           {/* s.text is flex:1 with no numberOfLines, so a long diff line folds
@@ -37,7 +42,7 @@ export function DiffView({ before, after, isDark }: Props) {
           <Text
             style={[
               s.text,
-              isDark && s.textDark,
+              
               line.type === "add" && s.addText,
               line.type === "remove" && s.removeText,
             ]}
@@ -51,44 +56,36 @@ export function DiffView({ before, after, isDark }: Props) {
   )
 }
 
-const s = StyleSheet.create({
-  container: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: {
     borderRadius: 6,
     overflow: "hidden",
-    backgroundColor: "#f8f8f8",
+    backgroundColor: t.background,
     marginTop: 6,
   },
-  containerDark: { backgroundColor: "#1C1C1C" },
-
-  line: {
+line: {
     flexDirection: "row",
     paddingHorizontal: 8,
     paddingVertical: 1,
   },
-  add: { backgroundColor: "#E3F5EA" },
-  addDark: { backgroundColor: "#12261A" },
-  remove: { backgroundColor: "#FCECEC" },
-  removeDark: { backgroundColor: "#2A1414" },
-
-  prefix: {
+add: { backgroundColor: t.surfaceSuccess },
+remove: { backgroundColor: t.surfaceCritical },
+prefix: {
     width: 16,
     fontSize: 12,
     fontFamily: mono,
-    color: "#8F8F8F",
+    color: t.textWeak,
     lineHeight: 20,
   },
-  prefixDark: { color: "#707070" },
-
-  text: {
+text: {
     // flex:1 is what makes the fold happen inside the row instead of pushing the
     // row wider than the screen.
     flex: 1,
     fontSize: 12,
     fontFamily: mono,
-    color: "#171717",
+    color: t.textStrong,
     lineHeight: 20,
   },
-  textDark: { color: "#e5e5e5" },
-  addText: { color: "#089B00" },
-  removeText: { color: "#CB321C" },
+addText: { color: t.success },
+removeText: { color: t.error },
 })

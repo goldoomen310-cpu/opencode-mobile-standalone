@@ -1,3 +1,5 @@
+import type { Theme } from "../../lib/theme"
+import { useTheme } from "../../stores/theme"
 import { useMemo } from "react"
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
@@ -49,6 +51,8 @@ export function SessionInfo({
   onScrollToTop,
   onClose,
 }: Props) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const { t } = useTranslation()
   // Match TUI: last assistant message tokens (context window), cumulative cost
   const stats = useMemo(() => {
@@ -90,30 +94,30 @@ export function SessionInfo({
   const updated = session?.time.updated
 
   return (
-    <View style={[s.container, isDark && s.containerDark]}>
+    <View style={[s.container, ]}>
       {/* Top row: tokens + context % + cost — matches TUI header */}
       <View style={s.row}>
         <View style={s.costRow}>
-          <Ionicons name="stats-chart-outline" size={14} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
+          <Ionicons name="stats-chart-outline" size={14} color={theme.textBase} />
           {hasTokens && (
-            <Text style={[s.tokens, isDark && s.textDark]}>
+            <Text style={[s.tokens, ]}>
               {stats.total.toLocaleString()}
-              {stats.percent > 0 && <Text style={[s.percent, isDark && s.dimDark]}>{`  ${stats.percent}%`}</Text>}
+              {stats.percent > 0 && <Text style={[s.percent, ]}>{`  ${stats.percent}%`}</Text>}
             </Text>
           )}
-          {hasCost && <Text style={[s.cost, isDark && s.dimDark]}>({formatSessionCost(stats.cost)})</Text>}
+          {hasCost && <Text style={[s.cost, ]}>({formatSessionCost(stats.cost)})</Text>}
           {!hasTokens && !hasCost && (
-            <Text style={[s.cost, isDark && s.dimDark]}>{t("chat.sessionInfo.noUsageData")}</Text>
+            <Text style={[s.cost, ]}>{t("chat.sessionInfo.noUsageData")}</Text>
           )}
         </View>
         <TouchableOpacity onPress={onClose} hitSlop={8}>
-          <Ionicons name="close" size={16} color={isDark ? "#707070" : "#8F8F8F"} />
+          <Ionicons name="close" size={16} color={theme.textWeak} />
         </TouchableOpacity>
       </View>
 
       {/* Context bar */}
       {stats.percent > 0 && (
-        <View style={[s.bar, isDark && s.barDark]}>
+        <View style={[s.bar, ]}>
           <View
             style={[
               s.barFill,
@@ -176,21 +180,21 @@ export function SessionInfo({
       {/* Navigation actions */}
       <View style={s.actions}>
         {hasMore && (
-          <TouchableOpacity style={[s.action, isDark && s.actionDark]} onPress={onLoadAll} disabled={loadingAll}>
+          <TouchableOpacity style={[s.action, ]} onPress={onLoadAll} disabled={loadingAll}>
             {loadingAll ? (
-              <ActivityIndicator size="small" color={isDark ? "#A0A0A0" : "#6F6F6F"} />
+              <ActivityIndicator size="small" color={theme.textBase} />
             ) : (
-              <Ionicons name="download-outline" size={14} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
+              <Ionicons name="download-outline" size={14} color={theme.textBase} />
             )}
-            <Text style={[s.actionText, isDark && s.dimDark]}>
+            <Text style={[s.actionText, ]}>
               {loadingAll ? t("chat.sessionInfo.loading") : t("chat.sessionInfo.loadOlderMessages")}
             </Text>
           </TouchableOpacity>
         )}
         {messages.length > 0 && (
-          <TouchableOpacity style={[s.action, isDark && s.actionDark]} onPress={onScrollToTop}>
-            <Ionicons name="arrow-up-outline" size={14} color={isDark ? "#A0A0A0" : "#6F6F6F"} />
-            <Text style={[s.actionText, isDark && s.dimDark]}>{t("chat.sessionInfo.jumpToBeginning")}</Text>
+          <TouchableOpacity style={[s.action, ]} onPress={onScrollToTop}>
+            <Ionicons name="arrow-up-outline" size={14} color={theme.textBase} />
+            <Text style={[s.actionText, ]}>{t("chat.sessionInfo.jumpToBeginning")}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -199,85 +203,82 @@ export function SessionInfo({
 }
 
 function MetaItem({ icon, label, value, isDark }: { icon: string; label: string; value: string; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   return (
     <View style={s.metaItem}>
-      <Ionicons name={icon as any} size={12} color={isDark ? "#707070" : "#8F8F8F"} />
-      <Text style={[s.metaLabel, isDark && s.dimDark]}>{label}</Text>
-      <Text style={[s.metaValue, isDark && s.metaValueDark]}>{value}</Text>
+      <Ionicons name={icon as any} size={12} color={theme.textWeak} />
+      <Text style={[s.metaLabel, ]}>{label}</Text>
+      <Text style={[s.metaValue, ]}>{value}</Text>
     </View>
   )
 }
 
 function TokenPill({ label, value, color, isDark }: { label: string; value: number; color: string; isDark: boolean }) {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   return (
     <View style={[s.pill, { borderColor: color + "40" }, isDark && { backgroundColor: color + "15" }]}>
       <View style={[s.dot, { backgroundColor: color }]} />
-      <Text style={[s.pillLabel, isDark && s.dimDark]}>{label}</Text>
-      <Text style={[s.pillValue, isDark && s.textDark]}>{compact(value)}</Text>
+      <Text style={[s.pillLabel, ]}>{label}</Text>
+      <Text style={[s.pillValue, ]}>{compact(value)}</Text>
     </View>
   )
 }
 
-const s = StyleSheet.create({
-  container: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: {
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: "#e5e5e5",
-    backgroundColor: "#F8F8F8",
+    borderBottomColor: t.borderWeak,
+    backgroundColor: t.background,
     gap: 8,
   },
-  containerDark: {
-    borderBottomColor: "#1C1C1C",
-    backgroundColor: "#121212",
-  },
-  row: {
+row: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
-  costRow: {
+costRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
   },
-  tokens: {
+tokens: {
     fontSize: 14,
     fontWeight: "700",
-    color: "#171717",
+    color: t.textStrong,
     fontVariant: ["tabular-nums"],
   },
-  percent: {
+percent: {
     fontSize: 13,
     fontWeight: "500",
   },
-  cost: {
+cost: {
     fontSize: 13,
-    color: "#8F8F8F",
+    color: t.textWeak,
     fontVariant: ["tabular-nums"],
   },
-  bar: {
+bar: {
     height: 4,
     borderRadius: 2,
-    backgroundColor: "#e5e5e5",
+    backgroundColor: t.borderWeak,
     overflow: "hidden",
   },
-  barDark: {
-    backgroundColor: "#1C1C1C",
-  },
-  barFill: {
+barFill: {
     height: "100%",
     borderRadius: 2,
   },
-  barOk: { backgroundColor: "#1456F7" },
-  barMid: { backgroundColor: "#C78B05" },
-  barWarn: { backgroundColor: "#CB321C" },
-  breakdown: {
+barOk: { backgroundColor: t.interactive },
+barMid: { backgroundColor: t.warning },
+barWarn: { backgroundColor: t.error },
+breakdown: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 6,
   },
-  pill: {
+pill: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
@@ -285,69 +286,60 @@ const s = StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 3,
-    backgroundColor: "#ffffff",
+    backgroundColor: t.surfaceRaised,
   },
-  dot: {
+dot: {
     width: 6,
     height: 6,
     borderRadius: 3,
   },
-  pillLabel: {
+pillLabel: {
     fontSize: 11,
-    color: "#6F6F6F",
+    color: t.textBase,
   },
-  pillValue: {
+pillValue: {
     fontSize: 11,
     fontWeight: "600",
-    color: "#171717",
+    color: t.textStrong,
     fontVariant: ["tabular-nums"],
   },
-  meta: {
+meta: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 12,
   },
-  metaItem: {
+metaItem: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
   },
-  metaLabel: {
+metaLabel: {
     fontSize: 11,
-    color: "#8F8F8F",
+    color: t.textWeak,
   },
-  metaValue: {
+metaValue: {
     fontSize: 11,
     fontWeight: "600",
-    color: "#6F6F6F",
+    color: t.textBase,
   },
-  metaValueDark: {
-    color: "#A0A0A0",
-  },
-  actions: {
+actions: {
     flexDirection: "row",
     gap: 8,
   },
-  action: {
+action: {
     flexDirection: "row",
     alignItems: "center",
     gap: 5,
-    backgroundColor: "#ffffff",
+    backgroundColor: t.surfaceRaised,
     borderWidth: 1,
-    borderColor: "#e5e5e5",
+    borderColor: t.borderWeak,
     borderRadius: 8,
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
-  actionDark: {
-    backgroundColor: "#1C1C1C",
-    borderColor: "#1C1C1C",
-  },
-  actionText: {
+actionText: {
     fontSize: 12,
-    color: "#6F6F6F",
+    color: t.textBase,
     fontWeight: "500",
   },
-  textDark: { color: "#e5e5e5" },
-  dimDark: { color: "#707070" },
 })

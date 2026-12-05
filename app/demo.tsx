@@ -1,3 +1,5 @@
+import type { Theme } from "../src/lib/theme"
+import { useTheme } from "../src/stores/theme"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, useColorScheme, Linking } from "react-native"
 import { Stack, useRouter } from "expo-router"
@@ -22,6 +24,8 @@ import {
 // permission "reply" only flips local component state (below); it never
 // calls sessionClient.permission.reply the way app/session/[id].tsx does.
 export default function DemoScreen() {
+  const theme = useTheme()
+  const s = useMemo(() => createStyles(theme), [theme])
   const router = useRouter()
   const colorScheme = useColorScheme()
   const isDark = colorScheme === "dark"
@@ -59,8 +63,8 @@ export default function DemoScreen() {
   return (
     <>
       <Stack.Screen options={{ title: t("demo.title"), presentation: "card" }} />
-      <View style={[s.container, isDark && s.containerDark]} testID="demo-screen">
-        <View style={[s.banner, isDark && s.bannerDark]} testID="demo-banner">
+      <View style={[s.container, ]} testID="demo-screen">
+        <View style={[s.banner, ]} testID="demo-banner">
           <Ionicons name="play-circle-outline" size={16} color="#1456F7" />
           <Text style={s.bannerText}>{t("demo.banner")}</Text>
         </View>
@@ -75,9 +79,9 @@ export default function DemoScreen() {
             <MessageBubble message={completion.message} parts={completion.parts} isDark={isDark} />
           )}
 
-          <View style={[s.ctaCard, isDark && s.ctaCardDark]} testID="demo-cta-card">
+          <View style={[s.ctaCard, ]} testID="demo-cta-card">
             <Text style={[s.ctaTitle, isDark && s.textWhite]}>{t("demo.ctaTitle")}</Text>
-            <Text style={[s.ctaSubtitle, isDark && s.metaDark]}>{t("demo.ctaSubtitle")}</Text>
+            <Text style={[s.ctaSubtitle, ]}>{t("demo.ctaSubtitle")}</Text>
             <TouchableOpacity
               style={s.connectButton}
               onPress={handleConnectPress}
@@ -106,49 +110,42 @@ export default function DemoScreen() {
   )
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#ffffff" },
-  containerDark: { backgroundColor: "#121212" },
-  textWhite: { color: "#ffffff" },
-  metaDark: { color: "#A0A0A0" },
-
-  banner: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: { flex: 1, backgroundColor: t.surfaceRaised },
+textWhite: { color: t.buttonPrimaryText },
+banner: {
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    backgroundColor: "#E8EEFF",
+    backgroundColor: t.surfaceInteractiveWeak,
     borderBottomWidth: 1,
-    borderBottomColor: "#E8EEFF",
+    borderBottomColor: t.surfaceInteractiveWeak,
   },
-  bannerDark: { backgroundColor: "#161C2E", borderBottomColor: "#2a1a4a" },
-  bannerText: { fontSize: 13, fontWeight: "600", color: "#1456F7", flex: 1 },
-
-  scrollContent: { padding: 16, paddingBottom: 40 },
-
-  ctaCard: {
+bannerText: { fontSize: 13, fontWeight: "600", color: t.interactive, flex: 1 },
+scrollContent: { padding: 16, paddingBottom: 40 },
+ctaCard: {
     marginTop: 8,
     padding: 20,
     borderRadius: 16,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
     alignItems: "center",
   },
-  ctaCardDark: { backgroundColor: "#1C1C1C" },
-  ctaTitle: { fontSize: 17, fontWeight: "700", color: "#171717", textAlign: "center" },
-  ctaSubtitle: { fontSize: 13, color: "#6F6F6F", marginTop: 6, textAlign: "center", lineHeight: 18 },
-  connectButton: {
+ctaTitle: { fontSize: 17, fontWeight: "700", color: t.textStrong, textAlign: "center" },
+ctaSubtitle: { fontSize: 13, color: t.textBase, marginTop: 6, textAlign: "center", lineHeight: 18 },
+connectButton: {
     marginTop: 16,
-    backgroundColor: "#171717",
+    backgroundColor: t.buttonPrimary,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 8,
     width: "100%",
     alignItems: "center",
   },
-  connectButtonText: { color: "#ffffff", fontWeight: "600", fontSize: 15 },
-  hostedCtaLink: { marginTop: 14 },
-  hostedCtaLinkText: { fontSize: 14, fontWeight: "600", color: "#1456F7", textAlign: "center" },
-  setupGuideLink: { marginTop: 14 },
-  setupGuideLinkText: { fontSize: 14, fontWeight: "600", color: "#1456F7" },
+connectButtonText: { color: t.buttonPrimaryText, fontWeight: "600", fontSize: 15 },
+hostedCtaLink: { marginTop: 14 },
+hostedCtaLinkText: { fontSize: 14, fontWeight: "600", color: t.interactive, textAlign: "center" },
+setupGuideLink: { marginTop: 14 },
+setupGuideLinkText: { fontSize: 14, fontWeight: "600", color: t.interactive },
 })

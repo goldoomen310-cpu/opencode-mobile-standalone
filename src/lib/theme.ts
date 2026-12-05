@@ -1,9 +1,11 @@
-// Design tokens mirroring the upstream opencode-mobile "Porcelain" preset
-// (android/app/src/main/assets/theme-presets/porcelain.json in
-// opencode-mobile/opencode-mobile) and its radius scale
-// (theme/Radius.kt: small 8 / medium 12 / large 18 / pill). Values are
-// copied verbatim so a theme-presets sync upstream stays a diff-able change.
+import { PRESET_IDS, THEME_PRESETS, type PresetId } from "./theme-presets.ts"
 
+export type { PresetId } from "./theme-presets"
+export { PRESET_IDS, PRESET_META } from "./theme-presets.ts"
+
+// Token shape mirrors upstream opencode-mobile theme presets
+// (theme-presets/*.json overrides, camelCased). Data lives in
+// theme-presets.ts; this module resolves preset + scheme to a Theme.
 export interface Theme {
   background: string
   surface: string
@@ -16,11 +18,11 @@ export interface Theme {
   textWeak: string
   textWeaker: string
   textInteractive: string
-  iconBase: string
-  iconStrong: string
   iconInvert: string
   borderWeak: string
   borderWeaker: string
+  iconBase: string
+  iconStrong: string
   buttonPrimary: string
   buttonPrimaryText: string
   interactive: string
@@ -30,66 +32,35 @@ export interface Theme {
   info: string
   diffAdd: string
   diffDelete: string
+  markdownCodeBg: string
+  markdownH2: string
+  markdownLinkText: string
+  markdownListMarker: string
+  syntax: {
+    comment: string
+    keyword: string
+    string: string
+    property: string
+    type: string
+    constant: string
+    variable: string
+    operator: string
+    punctuation: string
+    number: string
+    function: string
+    attribute: string
+  }
 }
 
-export const lightTheme: Theme = {
-  background: "#F8F8F8",
-  surface: "#F8F8F8",
-  surfaceRaised: "#FFFFFF",
-  surfaceInteractiveWeak: "#E8EEFF",
-  surfaceSuccess: "#E3F5EA",
-  surfaceCritical: "#FCECEC",
-  textStrong: "#171717",
-  textBase: "#6F6F6F",
-  textWeak: "#8F8F8F",
-  textWeaker: "#C7C7C7",
-  textInteractive: "#1456F7",
-  iconBase: "#8F8F8F",
-  iconStrong: "#171717",
-  iconInvert: "#FFFFFF",
-  borderWeak: "#E5E5E5",
-  borderWeaker: "#F0F0F0",
-  buttonPrimary: "#171717",
-  buttonPrimaryText: "#FFFFFF",
-  interactive: "#1456F7",
-  success: "#089B00",
-  warning: "#C78B05",
-  error: "#CB321C",
-  info: "#5A5A8A",
-  diffAdd: "#089B00",
-  diffDelete: "#CB321C",
+export const DEFAULT_PRESET: PresetId = "porcelain"
+
+export function isPresetId(value: unknown): value is PresetId {
+  return typeof value === "string" && (PRESET_IDS as string[]).includes(value)
 }
 
-export const darkTheme: Theme = {
-  background: "#121212",
-  surface: "#121212",
-  surfaceRaised: "#1C1C1C",
-  surfaceInteractiveWeak: "#161C2E",
-  surfaceSuccess: "#12261A",
-  surfaceCritical: "#2A1414",
-  textStrong: "#EDEDED",
-  textBase: "#A0A0A0",
-  textWeak: "#707070",
-  textWeaker: "#505050",
-  textInteractive: "#C0D4FB",
-  iconBase: "#7E7E7E",
-  iconStrong: "#EDEDED",
-  iconInvert: "#121212",
-  borderWeak: "#282828",
-  borderWeaker: "#232323",
-  buttonPrimary: "#EDEDED",
-  buttonPrimaryText: "#121212",
-  interactive: "#8BA8FF",
-  success: "#4EC97A",
-  warning: "#E0B04A",
-  error: "#E85A5A",
-  info: "#B4A6E0",
-  diffAdd: "#7AE0A0",
-  diffDelete: "#E85A5A",
-}
-
-export function getTheme(isDark: boolean): Theme {
-  return isDark ? darkTheme : lightTheme
+export function getTheme(isDark: boolean, presetId: PresetId = DEFAULT_PRESET): Theme {
+  const preset = THEME_PRESETS[presetId] ?? THEME_PRESETS[DEFAULT_PRESET]
+  return isDark ? preset.dark : preset.light
 }
 
 // Upstream OpenCodeRadius (dp values identical in RN points).

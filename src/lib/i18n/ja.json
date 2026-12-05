@@ -11,6 +11,7 @@
   },
   "settings": {
     "sections": {
+      "appearance": "外観",
       "security": "セキュリティ",
       "notifications": "通知",
       "privacy": "プライバシー",

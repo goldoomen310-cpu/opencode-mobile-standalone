@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from "react"
+import type { Theme } from "../../src/lib/theme"
+import { useTheme } from "../../src/stores/theme"
+import { useMemo, useCallback, useEffect, useState } from "react"
 import {
   View,
   Text,
@@ -26,6 +28,7 @@ import { hasTelemetryConsent, setTelemetryConsent } from "../../src/lib/telemetr
 import { PRIVACY_POLICY_URL } from "../../src/lib/links"
 import { CURRENT_VERSION, checkForUpdate, type AvailableUpdate } from "../../src/lib/update-check"
 import type { LocalePreference } from "../../src/lib/i18n/locale-resolve"
+import { PRESET_IDS, PRESET_META, getTheme } from "../../src/lib/theme"
 
 function SettingRow({
   icon,
@@ -34,6 +37,7 @@ function SettingRow({
   isDark,
   right,
   onPress,
+  testID,
 }: {
   icon: keyof typeof Ionicons.glyphMap
   label: string
@@ -41,43 +45,54 @@ function SettingRow({
   isDark: boolean
   right?: React.ReactNode
   onPress?: () => void
+  testID?: string
 }) {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const content = (
-    <View style={[styles.settingRow, isDark && styles.settingRowDark]}>
-      <View style={[styles.settingIcon, isDark && styles.settingIconDark]}>
-        <Ionicons name={icon} size={22} color={isDark ? "#EDEDED" : "#171717"} />
+    <View style={[styles.settingRow, ]}>
+      <View style={[styles.settingIcon, ]}>
+        <Ionicons name={icon} size={22} color={theme.textStrong} />
       </View>
       <View style={styles.settingContent}>
-        <Text style={[styles.settingLabel, isDark && styles.textDark]}>{label}</Text>
-        {description && <Text style={[styles.settingDescription, isDark && styles.metaDark]}>{description}</Text>}
+        <Text style={[styles.settingLabel, ]}>{label}</Text>
+        {description && <Text style={[styles.settingDescription, ]}>{description}</Text>}
       </View>
       {right}
     </View>
   )
 
   if (onPress) {
-    return <TouchableOpacity onPress={onPress}>{content}</TouchableOpacity>
+    return (
+      <TouchableOpacity onPress={onPress} testID={testID}>
+        {content}
+      </TouchableOpacity>
+    )
   }
 
   return content
 }
 
 function SettingSection({ title, children, isDark }: { title: string; children: React.ReactNode; isDark: boolean }) {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   return (
     <View style={styles.section}>
-      <Text style={[styles.sectionTitle, isDark && styles.sectionTitleDark]}>{title}</Text>
-      <View style={[styles.sectionContent, isDark && styles.sectionContentDark]}>{children}</View>
+      <Text style={[styles.sectionTitle, ]}>{title}</Text>
+      <View style={[styles.sectionContent, ]}>{children}</View>
     </View>
   )
 }
 
 export default function SettingsScreen() {
+  const theme = useTheme()
+  const styles = useMemo(() => createStyles(theme), [theme])
   const colorScheme = useColorScheme()
   const isDark = colorScheme === "dark"
   const { t } = useTranslation()
 
   const { settings, hasBiometrics, updateSettings, lock } = useAuth()
-  const { notifications, setNotification, locale, setLocale } = useSettings()
+  const { notifications, setNotification, locale, setLocale, themePreset, setThemePreset } = useSettings()
   const [osGranted, setOsGranted] = useState<boolean | null>(null)
   const [telemetryUpdating, setTelemetryUpdating] = useState(false)
 
@@ -161,7 +176,7 @@ export default function SettingsScreen() {
   }, [t, setLocale, localeLabels])
 
   return (
-    <ScrollView style={[styles.container, isDark && styles.containerDark]} contentContainerStyle={styles.content}>
+    <ScrollView style={[styles.container, ]} contentContainerStyle={styles.content}>
       <SettingSection title="Standalone & Shizuku" isDark={isDark}>
         <SettingRow
           icon="terminal-outline"
@@ -169,8 +184,39 @@ export default function SettingsScreen() {
           description="Manage local opencode, Wireless ADB (uid 2000), and proxy rotation"
           isDark={isDark}
           onPress={() => router.push("/standalone")}
-          right={<Ionicons name="chevron-forward" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
+          right={<Ionicons name="chevron-forward" size={20} color={theme.textWeak} />}
         />
+      </SettingSection>
+
+      <SettingSection title={t("settings.sections.appearance")} isDark={isDark}>
+        {PRESET_IDS.map((id) => {
+          const meta = PRESET_META[id]
+          const selected = themePreset === id
+          return (
+            <SettingRow
+              key={id}
+              icon="color-palette-outline"
+              label={meta.name}
+              description={meta.blurb}
+              isDark={isDark}
+              onPress={() => setThemePreset(id)}
+              testID={`theme-preset-${id}`}
+              right={
+                <View style={styles.presetRight}>
+                  <View
+                    style={[
+                      styles.presetSwatch,
+                      { backgroundColor: getTheme(isDark, id).interactive, borderColor: getTheme(isDark, id).borderWeak },
+                    ]}
+                  />
+                  {selected && (
+                    <Ionicons name="checkmark" size={20} color={getTheme(isDark).interactive} />
+                  )}
+                </View>
+              }
+            />
+          )
+        })}
       </SettingSection>
 
       <SettingSection title={t("settings.sections.security")} isDark={isDark}>
@@ -213,7 +259,7 @@ export default function SettingsScreen() {
             description={t("settings.security.lockNow.description")}
             isDark={isDark}
             onPress={lock}
-            right={<Ionicons name="chevron-forward" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
+            right={<Ionicons name="chevron-forward" size={20} color={theme.textWeak} />}
           />
         )}
       </SettingSection>
@@ -239,7 +285,7 @@ export default function SettingsScreen() {
           )
         })}
         {osGranted === false && (
-          <View style={[styles.settingRow, isDark && styles.settingRowDark]}>
+          <View style={[styles.settingRow, ]}>
             <Text style={[styles.settingDescription, { color: "#CB321C", paddingLeft: 48 }]}>
               {t("settings.notifications.disabledNotice")}
             </Text>
@@ -268,7 +314,7 @@ export default function SettingsScreen() {
           description={t("settings.privacy.privacyPolicy.description")}
           isDark={isDark}
           onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
-          right={<Ionicons name="open-outline" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
+          right={<Ionicons name="open-outline" size={20} color={theme.textWeak} />}
         />
       </SettingSection>
 
@@ -279,7 +325,7 @@ export default function SettingsScreen() {
           description={localeLabels[locale]}
           isDark={isDark}
           onPress={handleLanguagePress}
-          right={<Ionicons name="chevron-forward" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
+          right={<Ionicons name="chevron-forward" size={20} color={theme.textWeak} />}
         />
         <SettingRow
           icon="information-circle"
@@ -296,7 +342,7 @@ export default function SettingsScreen() {
           onPress={updateAvailable ? () => Linking.openURL(updateAvailable.url) : undefined}
           right={
             updateAvailable ? (
-              <Ionicons name="arrow-up-circle" size={20} color={isDark ? "#8BA8FF" : "#0369a1"} />
+              <Ionicons name="arrow-up-circle" size={20} color={theme.interactive} />
             ) : undefined
           }
         />
@@ -306,7 +352,7 @@ export default function SettingsScreen() {
           description={t("settings.about.github.description")}
           isDark={isDark}
           onPress={() => Linking.openURL("https://github.com/anomalyco/opencode")}
-          right={<Ionicons name="open-outline" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
+          right={<Ionicons name="open-outline" size={20} color={theme.textWeak} />}
         />
         <SettingRow
           icon="document-text"
@@ -314,101 +360,90 @@ export default function SettingsScreen() {
           description={t("settings.about.docs.description")}
           isDark={isDark}
           onPress={() => Linking.openURL("https://opencode.ai/docs")}
-          right={<Ionicons name="open-outline" size={20} color={isDark ? "#707070" : "#8F8F8F"} />}
+          right={<Ionicons name="open-outline" size={20} color={theme.textWeak} />}
         />
       </SettingSection>
 
       <View style={styles.footer}>
-        <Text style={[styles.footerText, isDark && styles.metaDark]}>{t("settings.footer.appName")}</Text>
-        <Text style={[styles.footerText, isDark && styles.metaDark]}>{t("settings.footer.tagline")}</Text>
+        <Text style={[styles.footerText, ]}>{t("settings.footer.appName")}</Text>
+        <Text style={[styles.footerText, ]}>{t("settings.footer.tagline")}</Text>
       </View>
     </ScrollView>
   )
 }
 
-const styles = StyleSheet.create({
-  container: {
+const createStyles = (t: Theme) => StyleSheet.create({
+container: {
     flex: 1,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
   },
-  containerDark: {
-    backgroundColor: "#121212",
-  },
-  content: {
+content: {
     paddingBottom: 32,
   },
-  section: {
+section: {
     marginTop: 24,
   },
-  sectionTitle: {
+sectionTitle: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#6F6F6F",
+    color: t.textBase,
     marginLeft: 16,
     marginBottom: 8,
     textTransform: "uppercase",
   },
-  sectionTitleDark: {
-    color: "#A0A0A0",
-  },
-  sectionContent: {
-    backgroundColor: "#ffffff",
+sectionContent: {
+    backgroundColor: t.surfaceRaised,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: "#e5e5e5",
+    borderColor: t.borderWeak,
   },
-  sectionContentDark: {
-    backgroundColor: "#1C1C1C",
-    borderColor: "#1C1C1C",
-  },
-  settingRow: {
+settingRow: {
     flexDirection: "row",
     alignItems: "center",
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: "#e5e5e5",
+    borderBottomColor: t.borderWeak,
   },
-  settingRowDark: {
-    borderBottomColor: "#1C1C1C",
-  },
-  settingIcon: {
+settingIcon: {
     width: 36,
     height: 36,
     borderRadius: 8,
-    backgroundColor: "#F0F0F0",
+    backgroundColor: t.borderWeaker,
     justifyContent: "center",
     alignItems: "center",
     marginRight: 12,
   },
-  settingIconDark: {
-    backgroundColor: "#1C1C1C",
-  },
-  settingContent: {
+settingContent: {
     flex: 1,
   },
-  settingLabel: {
+settingLabel: {
     fontSize: 16,
-    color: "#171717",
+    color: t.textStrong,
   },
-  textDark: {
-    color: "#EDEDED",
-  },
-  settingDescription: {
+settingDescription: {
     fontSize: 13,
-    color: "#6F6F6F",
+    color: t.textBase,
     marginTop: 2,
   },
-  metaDark: {
-    color: "#A0A0A0",
-  },
-  footer: {
+footer: {
     alignItems: "center",
     padding: 32,
   },
-  footerText: {
+footerText: {
     fontSize: 13,
-    color: "#8F8F8F",
+    color: t.textWeak,
     textAlign: "center",
+  },
+presetRight: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+presetSwatch: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 1,
   },
 })
