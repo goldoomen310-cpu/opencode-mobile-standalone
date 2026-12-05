@@ -1,0 +1,27 @@
+{
+  "unit": "sentry-noise.ts",
+  "files": 1,
+  "fingerprint": "65309002c1c07bf7",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 3060,
+  "cases_hash": "feae0554c8d2a0c4",
+  "coverage": {
+    "lines": 235,
+    "reached": 173,
+    "files": [
+      {
+        "file": "sentry-noise.ts",
+        "lines": 235,
+        "reached": 173,
+        "missed": "172-178, 180-182, 185-189, 191-192, 194-200, 202, 204, 206-215, 217-222, 226-228, 231-233, 236-241, 244-251"
+      }
+    ]
+  },
+  "generated": 3060,
+  "dropped": 0,
+  "inapplicable": 0
+}

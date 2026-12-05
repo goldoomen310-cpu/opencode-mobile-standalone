@@ -1,0 +1,128 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "sentry-noise.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "sentry-noise-rs",
+  "exports": [
+    {
+      "name": "eventText",
+      "file": "sentry-noise.ts",
+      "line": 112,
+      "params": [
+        {
+          "name": "event",
+          "ts_type": "{\r\n  level?: string\r\n  message?: string\r\n  exception?: { values?: Array<{ type?: string; value?: string; mechanism?: { handled?: boolean } }> }\r\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isFatalEvent",
+      "file": "sentry-noise.ts",
+      "line": 125,
+      "params": [
+        {
+          "name": "event",
+          "ts_type": "{\r\n  level?: string\r\n  message?: string\r\n  exception?: { values?: Array<{ type?: string; value?: string; mechanism?: { handled?: boolean } }> }\r\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isTransportNoise",
+      "file": "sentry-noise.ts",
+      "line": 130,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isAlwaysSend",
+      "file": "sentry-noise.ts",
+      "line": 135,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "fingerprint",
+      "file": "sentry-noise.ts",
+      "line": 146,
+      "params": [
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizeDsn",
+      "file": "sentry-noise.ts",
+      "line": 259,
+      "params": [
+        {
+          "name": "dsn",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string | undefined",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "NoiseGate",
+      "file": "sentry-noise.ts",
+      "line": 170,
+      "reason": "class: `NoiseGate constructor`: uses `NoiseGateLimits`, which mentions `Per`, a class or library type"
+    }
+  ],
+  "end_state": "replace"
+}
