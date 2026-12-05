@@ -1,0 +1,21 @@
+{"fn":"buildAuth","args":["user","pass"],"ok":{"username":"user","password":"pass"},"post":true}
+{"fn":"buildAuth","args":[null,"pass"],"ok":{"username":"opencode","password":"pass"},"post":true}
+{"fn":"buildAuth","args":["","pass"],"ok":{"username":"opencode","password":"pass"},"post":true}
+{"fn":"buildAuth","args":["  bob  ","pass"],"ok":{"username":"bob","password":"pass"},"post":true}
+{"fn":"buildAuth","args":["   ","pass"],"ok":{"username":"opencode","password":"pass"},"post":true}
+{"fn":"buildAuth","args":["user",""],"ok":{"$undefined":true},"post":true}
+{"fn":"buildAuth","args":["user",null],"ok":{"$undefined":true},"post":true}
+{"fn":"buildAuth","args":[null,null],"ok":{"$undefined":true},"post":true}
+{"fn":"buildAuth","args":[{"$undefined":true},"pass"],"ok":{"username":"opencode","password":"pass"},"post":true}
+{"fn":"buildAuth","args":["\tuser\n","p"],"ok":{"username":"user","password":"p"},"post":true}
+{"fn":"buildAuth","args":["opencode","secret"],"ok":{"username":"opencode","password":"secret"},"post":true}
+{"fn":"buildAuth","args":["user"],"ok":{"$undefined":true},"post":true}
+{"fn":"buildAuth","args":[],"ok":{"$undefined":true},"post":true}
+{"fn":"buildAuth","args":["opencode",{"$undefined":true}],"ok":{"$undefined":true},"post":true}
+{"fn":"buildAuth","args":["opencode",null],"ok":{"$undefined":true},"post":true}
+{"fn":"buildAuth","args":["opencode",""],"ok":{"$undefined":true},"post":true}
+{"fn":"buildAuth","args":[{"$undefined":true},"secret"],"ok":{"username":"opencode","password":"secret"},"post":true}
+{"fn":"buildAuth","args":["","secret"],"ok":{"username":"opencode","password":"secret"},"post":true}
+{"fn":"buildAuth","args":["   ","secret"],"ok":{"username":"opencode","password":"secret"},"post":true}
+{"fn":"buildAuth","args":["alice","secret"],"ok":{"username":"alice","password":"secret"},"post":true}
+{"fn":"buildAuth","args":["  alice  ","secret"],"ok":{"username":"alice","password":"secret"},"post":true}

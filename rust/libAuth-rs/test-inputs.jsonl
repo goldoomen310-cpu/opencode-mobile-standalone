@@ -1,0 +1,8 @@
+{"fn":"buildAuth","args":["opencode",{"$undefined":true}]}
+{"fn":"buildAuth","args":["opencode",null]}
+{"fn":"buildAuth","args":["opencode",""]}
+{"fn":"buildAuth","args":[{"$undefined":true},"secret"]}
+{"fn":"buildAuth","args":["","secret"]}
+{"fn":"buildAuth","args":["   ","secret"]}
+{"fn":"buildAuth","args":["alice","secret"]}
+{"fn":"buildAuth","args":["  alice  ","secret"]}
