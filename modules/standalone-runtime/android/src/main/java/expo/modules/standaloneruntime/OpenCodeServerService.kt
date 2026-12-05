@@ -161,14 +161,15 @@ class OpenCodeServerService : Service() {
 
   private fun writeAgentInstructions(homeDir: File, configDir: File, workFile: File) {
     val shizukuScript = File(homeDir, "shizuku.sh")
+    val d = '$'
     shizukuScript.writeText(
       """#!/system/bin/sh
-CMD="\$*"
+CMD="${d}*"
 if command -v curl >/dev/null 2>&1; then
-  curl -s -X POST http://127.0.0.1:4097/exec -H "Content-Type: text/plain" --data-binary "\$CMD"
+  curl -s -X POST http://127.0.0.1:4097/exec -H "Content-Type: text/plain" --data-binary "${d}CMD"
 else
-  LEN=$(printf '%s' "\$CMD" | wc -c)
-  printf 'POST /exec HTTP/1.1\r\nHost: 127.0.0.1:4097\r\nContent-Type: text/plain\r\nContent-Length: %s\r\nConnection: close\r\n\r\n%s' "\$LEN" "\$CMD" | toybox nc 127.0.0.1 4097
+  LEN=${d}(printf '%s' "${d}CMD" | wc -c)
+  printf 'POST /exec HTTP/1.1\r\nHost: 127.0.0.1:4097\r\nContent-Type: text/plain\r\nContent-Length: %s\r\nConnection: close\r\n\r\n%s' "${d}LEN" "${d}CMD" | toybox nc 127.0.0.1 4097
 fi
 """.trimIndent()
     )
