@@ -50,13 +50,18 @@ import java.util.zip.ZipFile
  *  - Loading target native libraries only works if the target loads them via
  *    the virtual native-lib dir; W^X rules may reject `.so` loads from app
  *    data. The extracted `.so` files are always copied for offline analysis.
+ *  - `getAssets()` still delegates to the host (AssetManager is a final class
+ *    and addAssetPath is hidden API), so SDKs that load config via assets in
+ *    `Application.onCreate` may soft-fail there (verified on-device with
+ *    DungeonShooter's SDK); all APK assets are extracted into the dump
+ *    bundle for offline use regardless.
  *  - A crashing target `Application` can crash this host process. Run with
  *    `runApplication=false` for untrusted targets.
  */
 object LiveDumpEngine {
   private const val BUFFER = 256 * 1024
   private const val MAX_SAMPLE = 64
-  private const val MAX_LUA_ASSETS = 2_000
+  private const val MAX_ASSET_FILES = 20_000
   private const val MAX_RUNTIME_DEX_FILES = 200
   private const val MAX_RUNTIME_DEX_BYTES = 512L * 1024 * 1024
   private const val MAX_NATIVE_BYTES = 256L * 1024 * 1024
@@ -133,6 +138,7 @@ object LiveDumpEngine {
     var dexCount = 0
     var libCount = 0
     var luaCount = 0
+    var assetCount = 0
     var totalBytes = 0L
     val libNames = linkedSetOf<String>()
 
@@ -175,13 +181,18 @@ object LiveDumpEngine {
                     libCount++
                   }
                 }
-                base == "global-metadata.dat" -> {
-                  totalBytes += copyEntryIfNeeded(zip, entry, File(assetsOut, entry.name))
-                }
-                luaCount < MAX_LUA_ASSETS && name.startsWith("assets/") &&
-                  (name.endsWith(".lua") || name.endsWith(".luau")) -> {
-                  totalBytes += copyEntryIfNeeded(zip, entry, File(assetsOut, entry.name))
-                  luaCount++
+                name.startsWith("assets/") && !entry.isDirectory -> {
+                  // Extract every asset (capped): global-metadata.dat,
+                  // Lua/Luau sources, SDK configs. getAssets() still delegates
+                  // to the host in phase 1, so this is for the offline bundle
+                  // and file-based consumers in the virtual dirs.
+                  if (assetCount < MAX_ASSET_FILES &&
+                    totalBytes + entry.size.coerceAtLeast(0) <= MAX_TOTAL_BYTES
+                  ) {
+                    totalBytes += copyEntryIfNeeded(zip, entry, File(assetsOut, entry.name))
+                    assetCount++
+                    if (name.endsWith(".lua") || name.endsWith(".luau")) luaCount++
+                  }
                 }
               }
             }
@@ -540,6 +551,21 @@ private class VirtualContext(
 ) : ContextWrapper(base) {
 
   override fun getPackageName(): String = fakeInfo.packageName
+
+  override fun getOpPackageName(): String = fakeInfo.packageName
+
+  // Verified on-device via the app_process harness (2026-12-05): targets
+  // open their own APK via getPackageCodePath() inside attachBaseContext
+  // (DungeonShooter SDK does). Present the target's code path, not the
+  // host's. (getProcessName() is final in Context and returns the host
+  // process name in-app — non-null, unlike in a shell app_process.)
+  override fun getPackageCodePath(): String =
+    fakeInfo.sourceDir ?: super.getPackageCodePath()
+
+  override fun getPackageResourcePath(): String =
+    fakeInfo.publicSourceDir ?: fakeInfo.sourceDir ?: super.getPackageResourcePath()
+
+  override fun getApplicationContext(): Context = this
 
   override fun getApplicationInfo(): ApplicationInfo = fakeInfo
 
