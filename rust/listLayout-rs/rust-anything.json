@@ -1,0 +1,185 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "list-layout.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "list-layout-rs",
+  "exports": [
+    {
+      "name": "recordMeasuredHeight",
+      "file": "list-layout.ts",
+      "line": 96,
+      "params": [
+        {
+          "name": "cache",
+          "ts_type": "Map<string, number>",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "id",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "height",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "epsilon",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "mutates": [
+        "cache"
+      ]
+    },
+    {
+      "name": "buildLayoutTable",
+      "file": "list-layout.ts",
+      "line": 135,
+      "params": [
+        {
+          "name": "ids",
+          "ts_type": "readonly string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "heights",
+          "ts_type": "ReadonlyMap<string, number>",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "leadingOffset",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "fallbackEstimate",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "LayoutTable",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "layoutForIndex",
+      "file": "list-layout.ts",
+      "line": 156,
+      "params": [
+        {
+          "name": "table",
+          "ts_type": "LayoutTable",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "index",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ length: number; offset: number; index: number }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "indexAtOffset",
+      "file": "list-layout.ts",
+      "line": 180,
+      "params": [
+        {
+          "name": "table",
+          "ts_type": "LayoutTable",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "offset",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "anchorOffsetDelta",
+      "file": "list-layout.ts",
+      "line": 206,
+      "params": [
+        {
+          "name": "prevIds",
+          "ts_type": "readonly string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "prevTable",
+          "ts_type": "LayoutTable",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "nextIds",
+          "ts_type": "readonly string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "nextTable",
+          "ts_type": "LayoutTable",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "anchorId",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "buildMessageRows",
+      "file": "list-layout.ts",
+      "line": 57,
+      "reason": "takes or returns a function"
+    }
+  ],
+  "end_state": "replace"
+}
