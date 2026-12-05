@@ -1,0 +1,87 @@
+{"fn":"isPreApiSignupTag","args":["v0.4.7"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.4.8"],"ok":false,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.4.14"],"ok":false,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.3.9"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v1.0.0"],"ok":false,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.5.0"],"ok":false,"post":true}
+{"fn":"isPreApiSignupTag","args":["0.4.7"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.4"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v2"],"ok":false,"post":true}
+{"fn":"isPreApiSignupTag","args":[""],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.4.x"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.4.07"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["vv0.4.7"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["V0.4.7"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.4.7.9"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.4.8-beta"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":[" v0.4.7"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":["v0.4.8 "],"ok":false,"post":true}
+{"fn":"isPreApiSignupTag","args":["v-1.2.3"],"ok":true,"post":true}
+{"fn":"isPreApiSignupTag","args":[42],"error":"tag.replace is not a function","error_type":"TypeError","post":true}
+{"fn":"isPreApiSignupTag","args":[null],"error":"Cannot read properties of null (reading 'replace')","error_type":"TypeError","post":true}
+{"fn":"latestDailyDate","args":[{"freshnessInfo":{"freshnesses":[{"aggregationPeriod":"WEEKLY","latestEndTime":{"year":2026,"month":8,"day":1}},{"aggregationPeriod":"DAILY","latestEndTime":{"year":2026,"month":8,"day":14}}]}}],"ok":{"year":2026,"month":8,"day":14},"post":true}
+{"fn":"latestDailyDate","args":[{"freshnessInfo":{"freshnesses":[{"aggregationPeriod":"WEEKLY","latestEndTime":{"year":2026,"month":8,"day":1}}]}}],"ok":null,"post":true}
+{"fn":"latestDailyDate","args":[{}],"ok":null,"post":true}
+{"fn":"latestDailyDate","args":[null],"error":"Cannot read properties of null (reading 'freshnessInfo')","error_type":"TypeError","post":true}
+{"fn":"latestDailyDate","args":[{"freshnessInfo":null}],"ok":null,"post":true}
+{"fn":"latestDailyDate","args":[{"freshnessInfo":{"freshnesses":null}}],"ok":null,"post":true}
+{"fn":"latestDailyDate","args":[{"freshnessInfo":{"freshnesses":"x"}}],"error":"((intermediate value) || []).find is not a function","error_type":"TypeError","post":true}
+{"fn":"latestDailyDate","args":[{"freshnessInfo":{"freshnesses":[null]}}],"error":"Cannot read properties of null (reading 'aggregationPeriod')","error_type":"TypeError","post":true}
+{"fn":"latestDailyDate","args":[{"freshnessInfo":{"freshnesses":[{"aggregationPeriod":"DAILY"}]}}],"ok":null,"post":true}
+{"fn":"latestDailyDate","args":[{"freshnessInfo":{"freshnesses":[{"aggregationPeriod":"DAILY","latestEndTime":{"year":2026}}]}}],"ok":{"year":2026,"month":{"$undefined":true},"day":{"$undefined":true}},"post":true}
+{"fn":"latestDailyDate","args":[{"freshnessInfo":{"freshnesses":[{"aggregationPeriod":"DAILY","latestEndTime":{"year":"2026","month":null,"day":14}},{"aggregationPeriod":"DAILY","latestEndTime":{"year":2027,"month":1,"day":1}}]}}],"ok":{"year":"2026","month":null,"day":14},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":8,"day":14},0],"ok":{"year":2026,"month":8,"day":14},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":8,"day":14},-6],"ok":{"year":2026,"month":8,"day":8},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":8,"day":14},30],"ok":{"year":2026,"month":9,"day":13},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":1,"day":31},1],"ok":{"year":2026,"month":2,"day":1},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":12,"day":31},1],"ok":{"year":2027,"month":1,"day":1},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":3,"day":1},-1],"ok":{"year":2026,"month":2,"day":28},"post":true}
+{"fn":"addDays","args":[{"year":2024,"month":3,"day":1},-1],"ok":{"year":2024,"month":2,"day":29},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":13,"day":1},0],"ok":{"year":2027,"month":1,"day":1},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":8,"day":0},0],"ok":{"year":2026,"month":7,"day":31},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":8,"day":32},0],"ok":{"year":2026,"month":9,"day":1},"post":true}
+{"fn":"addDays","args":[{"year":26,"month":1,"day":15},0],"ok":{"year":1926,"month":1,"day":15},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":8,"day":14},1.9],"ok":{"year":2026,"month":8,"day":15},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":8,"day":14},"3"],"ok":{"year":2026,"month":12,"day":21},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":8,"day":14},{"$num":"NaN"}],"ok":{"year":{"$num":"NaN"},"month":{"$num":"NaN"},"day":{"$num":"NaN"}},"post":true}
+{"fn":"addDays","args":[{},1],"ok":{"year":{"$num":"NaN"},"month":{"$num":"NaN"},"day":{"$num":"NaN"}},"post":true}
+{"fn":"addDays","args":[null,1],"error":"Cannot destructure property 'year' of 'object null' as it is null.","error_type":"TypeError","post":true}
+{"fn":"addDays","args":[{"year":"2026","month":"8","day":"14"},2],"ok":{"year":2026,"month":8,"day":16},"post":true}
+{"fn":"addDays","args":[{"year":2026,"month":8,"day":14},100000],"ok":{"year":2300,"month":5,"day":30},"post":true}
+{"fn":"addDays","args":[{"year":0,"month":1,"day":1},0],"ok":{"year":1900,"month":1,"day":1},"post":true}
+{"fn":"addDays","args":[{"year":99,"month":12,"day":31},1],"ok":{"year":2000,"month":1,"day":1},"post":true}
+{"fn":"fmtDate","args":[{"year":2026,"month":8,"day":4}],"ok":"2026-08-04","post":true}
+{"fn":"fmtDate","args":[{"year":2026,"month":12,"day":31}],"ok":"2026-12-31","post":true}
+{"fn":"fmtDate","args":[{"year":99,"month":1,"day":2}],"ok":"99-01-02","post":true}
+{"fn":"fmtDate","args":[{"year":2026,"month":123,"day":4}],"ok":"2026-123-04","post":true}
+{"fn":"fmtDate","args":[{"year":2026,"month":-5,"day":4}],"ok":"2026--5-04","post":true}
+{"fn":"fmtDate","args":[{"year":2026,"month":"8","day":"4"}],"ok":"2026-08-04","post":true}
+{"fn":"fmtDate","args":[{"year":2026}],"ok":"2026-undefined-undefined","post":true}
+{"fn":"fmtDate","args":[{"year":2026,"month":null,"day":null}],"ok":"2026-null-null","post":true}
+{"fn":"fmtDate","args":[null],"error":"Cannot read properties of null (reading 'year')","error_type":"TypeError","post":true}
+{"fn":"fmtDate","args":[{"year":-44,"month":3,"day":15}],"ok":"-44-03-15","post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":"100"}}]},{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":"150"}}]},{"dimensions":[{"dimension":"versionCode","stringValue":"149"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":"80"}}]},{"dimensions":[{"dimension":"versionCode","stringValue":"139"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":"10"}}]}]],"ok":{"versions":[{"versionCode":151,"version":"0.4.14","users":150,"canSignUpInApp":true},{"versionCode":149,"version":"0.4.13","users":80,"canSignUpInApp":true},{"versionCode":139,"version":"0.4.8","users":10,"canSignUpInApp":true}],"totalUsers":240,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"130"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":50}}]},{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":50}}]}]],"ok":{"versions":[{"versionCode":130,"version":"0.4.3","users":50,"canSignUpInApp":false},{"versionCode":151,"version":"0.4.14","users":50,"canSignUpInApp":true}],"totalUsers":100,"staleUsers":50,"staleShare":0.5},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","int64Value":"999"}],"metrics":[]}]],"ok":{"versions":[{"versionCode":999,"version":"unknown","users":0,"canSignUpInApp":true}],"totalUsers":0,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":null,"int64Value":152}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]}]],"ok":{"versions":[{"versionCode":152,"version":"unknown","users":7,"canSignUpInApp":true}],"totalUsers":7,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"other","stringValue":"151"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]},{"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]},{"dimensions":[{"dimension":"versionCode","stringValue":"abc"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]},{"dimensions":[{"dimension":"versionCode","stringValue":"Infinity"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]}]],"ok":{"versions":[],"totalUsers":0,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"151.5"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":3}}]}]],"ok":{"versions":[{"versionCode":151.5,"version":"unknown","users":3,"canSignUpInApp":true}],"totalUsers":3,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":"abc"}}]}]],"ok":{"versions":[{"versionCode":151,"version":"0.4.14","users":{"$num":"NaN"},"canSignUpInApp":true}],"totalUsers":{"$num":"NaN"},"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"130"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":-5}}]}]],"ok":{"versions":[{"versionCode":130,"version":"0.4.3","users":0,"canSignUpInApp":false}],"totalUsers":0,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[]],"ok":{"versions":[],"totalUsers":0,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":["ab"],"ok":{"versions":[],"totalUsers":0,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[null],"error":"rows is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeVersions","args":[42],"error":"rows is not iterable","error_type":"TypeError","post":true}
+{"fn":"summarizeVersions","args":[[null]],"error":"Cannot read properties of null (reading 'dimensions')","error_type":"TypeError","post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":"x","metrics":[]}]],"error":"row.dimensions?.find is not a function","error_type":"TypeError","post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":null,"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]}]],"ok":{"versions":[],"totalUsers":0,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":"x"}]],"error":"row.metrics?.find is not a function","error_type":"TypeError","post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[null],"metrics":[]}]],"error":"Cannot read properties of null (reading 'dimension')","error_type":"TypeError","post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":[null]}]],"error":"Cannot read properties of null (reading 'metric')","error_type":"TypeError","post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]}],152],"ok":{"versions":[{"versionCode":151,"version":"0.4.14","users":7,"canSignUpInApp":false}],"totalUsers":7,"staleUsers":7,"staleShare":1},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]}],null],"ok":{"versions":[{"versionCode":151,"version":"0.4.14","users":7,"canSignUpInApp":true}],"totalUsers":7,"staleUsers":0,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]}],"200"],"ok":{"versions":[{"versionCode":151,"version":"0.4.14","users":7,"canSignUpInApp":false}],"totalUsers":7,"staleUsers":7,"staleShare":1},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"-0"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":7}}]}]],"ok":{"versions":[{"versionCode":0,"version":"unknown","users":7,"canSignUpInApp":false}],"totalUsers":7,"staleUsers":7,"staleShare":1},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"130"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":10}}]},{"dimensions":[{"dimension":"versionCode","stringValue":"151"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":"abc"}}]},{"dimensions":[{"dimension":"versionCode","stringValue":"149"}],"metrics":[{"metric":"distinctUsers","decimalValue":{"value":5}}]}]],"ok":{"versions":[{"versionCode":130,"version":"0.4.3","users":10,"canSignUpInApp":false},{"versionCode":151,"version":"0.4.14","users":{"$num":"NaN"},"canSignUpInApp":true},{"versionCode":149,"version":"0.4.13","users":5,"canSignUpInApp":true}],"totalUsers":{"$num":"NaN"},"staleUsers":10,"staleShare":0},"post":true}
+{"fn":"summarizeVersions","args":[[{"dimensions":[{"dimension":"versionCode","stringValue":"151"},{"dimension":"versionCode","stringValue":"130"}],"metrics":[{"metric":"other","decimalValue":{"value":999}},{"metric":"distinctUsers","decimalValue":{"value":7}}]}]],"ok":{"versions":[{"versionCode":151,"version":"0.4.14","users":7,"canSignUpInApp":true}],"totalUsers":7,"staleUsers":0,"staleShare":0},"post":true}

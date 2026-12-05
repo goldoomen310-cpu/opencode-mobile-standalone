@@ -49,6 +49,7 @@
 
 import { createSign } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 const PACKAGE_NAME = process.env.PLAY_PACKAGE_NAME || "cc.agentlabs.opencode";
 /**
@@ -101,7 +102,7 @@ const withGithub = args.includes("--github");
 const days = Number(args[args.indexOf("--days") + 1]) || 7;
 
 /** Semver compare limited to what our tags use (`vX.Y.Z`). */
-function isPreApiSignupTag(tag) {
+export function isPreApiSignupTag(tag) {
   const parts = tag.replace(/^v/, "").split(".").map(Number);
   const [major, minor, patch] = [parts[0] || 0, parts[1] || 0, parts[2] || 0];
   if (major !== 0) return major < 0;
@@ -187,20 +188,58 @@ async function api(path, token, init = {}) {
 }
 
 /** Play publishes vitals with a lag; ask the API how fresh DAILY data actually is. */
-function latestDailyDate(metricSet) {
+export function latestDailyDate(metricSet) {
   const daily = (metricSet.freshnessInfo?.freshnesses || []).find((f) => f.aggregationPeriod === "DAILY");
   const d = daily?.latestEndTime;
   if (!d) return null;
   return { year: d.year, month: d.month, day: d.day };
 }
 
-function addDays({ year, month, day }, delta) {
+export function addDays({ year, month, day }, delta) {
   const dt = new Date(Date.UTC(year, month - 1, day));
   dt.setUTCDate(dt.getUTCDate() + delta);
   return { year: dt.getUTCFullYear(), month: dt.getUTCMonth() + 1, day: dt.getUTCDate() };
 }
 
-const fmt = (d) => `${d.year}-${String(d.month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`;
+export function fmtDate(d) {
+  return `${d.year}-${String(d.month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`;
+}
+
+/**
+ * Per versionCode, take the PEAK daily distinct users in the window. Summing
+ * across days would double-count the same person opening the app on several
+ * days; the peak is the closest honest read of "how many humans are on this
+ * build".
+ */
+export function summarizeVersions(rows, firstApiSignupVersionCode = FIRST_API_SIGNUP_VERSION_CODE) {
+  const peak = new Map();
+  for (const row of rows) {
+    // Play returns the versionCode as `stringValue` even though it is numeric.
+    const dim = row.dimensions?.find((d) => d.dimension === "versionCode");
+    const code = Number(dim?.stringValue ?? dim?.int64Value);
+    const users = Number(row.metrics?.find((m) => m.metric === "distinctUsers")?.decimalValue?.value ?? 0);
+    if (!Number.isFinite(code)) continue;
+    peak.set(code, Math.max(peak.get(code) ?? 0, users));
+  }
+
+  const versions = [...peak.entries()]
+    .map(([versionCode, users]) => ({
+      versionCode,
+      version: VERSION_NAMES[versionCode] || "unknown",
+      users,
+      canSignUpInApp: versionCode >= firstApiSignupVersionCode,
+    }))
+    .sort((a, b) => b.users - a.users);
+
+  const total = versions.reduce((sum, v) => sum + v.users, 0);
+  const stale = versions.filter((v) => !v.canSignUpInApp).reduce((sum, v) => sum + v.users, 0);
+  return {
+    versions,
+    totalUsers: total,
+    staleUsers: stale,
+    staleShare: total > 0 ? stale / total : 0,
+  };
+}
 
 async function main() {
   const token = await getAccessToken(loadServiceAccount());
@@ -234,39 +273,16 @@ async function main() {
 
   if (rows.length === 0) throw new Error("Play returned zero rows — no vitals data for this app/window");
 
-  // Per version, take the PEAK daily distinct users in the window. Summing across
-  // days would double-count the same person opening the app on several days; the
-  // peak is the closest honest read of "how many humans are on this build".
-  const peak = new Map();
-  for (const row of rows) {
-    // Play returns the versionCode as `stringValue` even though it is numeric.
-    const dim = row.dimensions?.find((d) => d.dimension === "versionCode");
-    const code = Number(dim?.stringValue ?? dim?.int64Value);
-    const users = Number(row.metrics?.find((m) => m.metric === "distinctUsers")?.decimalValue?.value ?? 0);
-    if (!Number.isFinite(code)) continue;
-    peak.set(code, Math.max(peak.get(code) ?? 0, users));
-  }
-
-  const versions = [...peak.entries()]
-    .map(([versionCode, users]) => ({
-      versionCode,
-      version: VERSION_NAMES[versionCode] || "unknown",
-      users,
-      canSignUpInApp: versionCode >= FIRST_API_SIGNUP_VERSION_CODE,
-    }))
-    .sort((a, b) => b.users - a.users);
-
-  const total = versions.reduce((sum, v) => sum + v.users, 0);
-  const stale = versions.filter((v) => !v.canSignUpInApp).reduce((sum, v) => sum + v.users, 0);
+  const { versions, totalUsers: total, staleUsers: stale, staleShare } = summarizeVersions(rows);
   const result = {
     packageName: PACKAGE_NAME,
-    window: { start: fmt(start), end: fmt(end), days },
+    window: { start: fmtDate(start), end: fmtDate(end), days },
     firstApiSignupVersionCode: FIRST_API_SIGNUP_VERSION_CODE,
     metric: "crashRateMetricSet/distinctUsers (peak day per versionCode)",
     versions,
     totalUsers: total,
     staleUsers: stale,
-    staleShare: total > 0 ? stale / total : 0,
+    staleShare,
   };
 
   if (withGithub) result.sideload = await githubSideloadShare();
@@ -275,7 +291,7 @@ async function main() {
     console.log(JSON.stringify(result, null, 2));
     return;
   }
-  console.log(`Play version share — ${PACKAGE_NAME}  (${fmt(start)} → ${fmt(end)}, peak daily distinct users)`);
+  console.log(`Play version share — ${PACKAGE_NAME}  (${fmtDate(start)} → ${fmtDate(end)}, peak daily distinct users)`);
   console.log("");
   console.log("| versionCode | version | users | in-app signup works |");
   console.log("| --- | --- | --- | --- |");
@@ -309,7 +325,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(`play-version-share: ${err.message}`);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(`play-version-share: ${err.message}`);
+    process.exit(1);
+  });
+}

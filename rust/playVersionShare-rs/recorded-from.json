@@ -1,0 +1,27 @@
+{
+  "unit": "play-version-share.mjs",
+  "files": 1,
+  "fingerprint": "4fba2e8986f231da",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 87,
+  "cases_hash": "b003b3b758240309",
+  "coverage": {
+    "lines": 312,
+    "reached": 162,
+    "files": [
+      {
+        "file": "play-version-share.mjs",
+        "lines": 312,
+        "reached": 162,
+        "missed": "118-136, 138-152, 155-178, 180-188, 244-249, 251-272, 274, 276-286, 288, 290-326, 329-333"
+      }
+    ]
+  },
+  "generated": 87,
+  "dropped": 0,
+  "inapplicable": 0
+}
