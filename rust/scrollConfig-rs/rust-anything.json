@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "scroll-config.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "scroll-config-rs",
+  "exports": [
+    {
+      "name": "wideTextSelection",
+      "file": "scroll-config.ts",
+      "line": 32,
+      "params": [
+        {
+          "name": "platform",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "WideTextSelection",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

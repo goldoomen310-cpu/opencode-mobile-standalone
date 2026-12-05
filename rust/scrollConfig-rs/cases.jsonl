@@ -1,0 +1,11 @@
+{"fn":"wideTextSelection","args":["ios"],"ok":{"selectable":true},"post":true}
+{"fn":"wideTextSelection","args":["android"],"ok":{"selectable":false},"post":true}
+{"fn":"wideTextSelection","args":["web"],"ok":{"selectable":false},"post":true}
+{"fn":"wideTextSelection","args":["iOS"],"ok":{"selectable":false},"post":true}
+{"fn":"wideTextSelection","args":[""],"ok":{"selectable":false},"post":true}
+{"fn":"wideTextSelection","args":["android"],"ok":{"selectable":false},"post":true}
+{"fn":"wideTextSelection","args":["ios"],"ok":{"selectable":true},"post":true}
+{"fn":"wideTextSelection","args":["web"],"ok":{"selectable":false},"post":true}
+{"fn":"wideTextSelection","args":["windows"],"ok":{"selectable":false},"post":true}
+{"fn":"wideTextSelection","args":["macos"],"ok":{"selectable":false},"post":true}
+{"fn":"wideTextSelection","args":["unknown"],"ok":{"selectable":false},"post":true}
