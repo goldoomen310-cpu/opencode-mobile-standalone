@@ -1,0 +1,27 @@
+{
+  "unit": "session-layout.ts",
+  "files": 1,
+  "fingerprint": "d2b9869c0cd90342",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 19,
+  "cases_hash": "768d647670652a40",
+  "coverage": {
+    "lines": 28,
+    "reached": 28,
+    "files": [
+      {
+        "file": "session-layout.ts",
+        "lines": 28,
+        "reached": 28,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 19,
+  "dropped": 0,
+  "inapplicable": 0
+}
