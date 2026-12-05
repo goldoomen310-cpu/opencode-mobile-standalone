@@ -1,0 +1,27 @@
+{
+  "unit": "api-error.ts",
+  "files": 1,
+  "fingerprint": "c7b7a2dc85461c42",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 22,
+  "cases_hash": "3e06b535f0b65f81",
+  "coverage": {
+    "lines": 34,
+    "reached": 32,
+    "files": [
+      {
+        "file": "api-error.ts",
+        "lines": 34,
+        "reached": 32,
+        "missed": "37-38"
+      }
+    ]
+  },
+  "generated": 22,
+  "dropped": 0,
+  "inapplicable": 0
+}

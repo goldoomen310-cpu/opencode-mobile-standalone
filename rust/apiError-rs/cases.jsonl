@@ -1,0 +1,22 @@
+{"fn":"isAuthStatus","args":[401],"ok":true,"post":true}
+{"fn":"isAuthStatus","args":[403],"ok":true,"post":true}
+{"fn":"isAuthStatus","args":[200],"ok":false,"post":true}
+{"fn":"isAuthStatus","args":[404],"ok":false,"post":true}
+{"fn":"isAuthStatus","args":[0],"ok":false,"post":true}
+{"fn":"isAuthStatus","args":[{"$num":"NaN"}],"ok":false,"post":true}
+{"fn":"isAuthStatus","args":[-401],"ok":false,"post":true}
+{"fn":"apiErrorFor","args":[401,"bad credentials"],"ok":{"$error":"bad credentials"},"post":true}
+{"fn":"apiErrorFor","args":[403,"forbidden"],"ok":{"$error":"forbidden"},"post":true}
+{"fn":"apiErrorFor","args":[500,"boom"],"ok":{"$error":"boom"},"post":true}
+{"fn":"apiErrorFor","args":[404,"not found"],"ok":{"$error":"not found"},"post":true}
+{"fn":"apiErrorFor","args":[200,"ok"],"ok":{"$error":"ok"},"post":true}
+{"fn":"apiErrorFor","args":[401,"API Error: 401 - Unauthorized"],"ok":{"$error":"API Error: 401 - Unauthorized"},"post":true}
+{"fn":"apiErrorFor","args":[403,"API Error: 403 - Forbidden"],"ok":{"$error":"API Error: 403 - Forbidden"},"post":true}
+{"fn":"apiErrorFor","args":[500,"API Error: 500 - Internal Server Error"],"ok":{"$error":"API Error: 500 - Internal Server Error"},"post":true}
+{"fn":"isAuthStatus","args":[401],"ok":true,"post":true}
+{"fn":"isAuthStatus","args":[403],"ok":true,"post":true}
+{"fn":"isAuthStatus","args":[200],"ok":false,"post":true}
+{"fn":"isAuthStatus","args":[404],"ok":false,"post":true}
+{"fn":"isAuthStatus","args":[500],"ok":false,"post":true}
+{"fn":"isAuthStatus","args":[503],"ok":false,"post":true}
+{"fn":"isAuthStatus","args":[0],"ok":false,"post":true}

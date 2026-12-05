@@ -1,0 +1,10 @@
+{"fn":"apiErrorFor","args":[401,"API Error: 401 - Unauthorized"]}
+{"fn":"apiErrorFor","args":[403,"API Error: 403 - Forbidden"]}
+{"fn":"apiErrorFor","args":[500,"API Error: 500 - Internal Server Error"]}
+{"fn":"isAuthStatus","args":[401]}
+{"fn":"isAuthStatus","args":[403]}
+{"fn":"isAuthStatus","args":[200]}
+{"fn":"isAuthStatus","args":[404]}
+{"fn":"isAuthStatus","args":[500]}
+{"fn":"isAuthStatus","args":[503]}
+{"fn":"isAuthStatus","args":[0]}

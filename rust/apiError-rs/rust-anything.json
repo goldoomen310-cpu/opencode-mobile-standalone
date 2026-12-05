@@ -1,0 +1,68 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "api-error.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "api-error-rs",
+  "exports": [
+    {
+      "name": "isAuthStatus",
+      "file": "api-error.ts",
+      "line": 25,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "apiErrorFor",
+      "file": "api-error.ts",
+      "line": 30,
+      "params": [
+        {
+          "name": "status",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "message",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Error",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "ApiAuthError",
+      "file": "api-error.ts",
+      "line": 14,
+      "reason": "class: extends another class, public field `status`"
+    },
+    {
+      "name": "isAuthError",
+      "file": "api-error.ts",
+      "line": 36,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    }
+  ],
+  "end_state": "replace"
+}
