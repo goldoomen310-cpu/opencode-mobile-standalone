@@ -1,0 +1,86 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "demo-script.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "demo-script-rs",
+  "exports": [
+    {
+      "name": "buildDemoScriptValue",
+      "file": "demo-script.ts",
+      "line": 40,
+      "params": [
+        {
+          "name": "now",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildDemoCompletionMessageValue",
+      "file": "demo-script.ts",
+      "line": 136,
+      "params": [
+        {
+          "name": "now",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "buildDemoDenialMessageValue",
+      "file": "demo-script.ts",
+      "line": 163,
+      "params": [
+        {
+          "name": "now",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "buildDemoScript",
+      "file": "demo-script.ts",
+      "line": 35,
+      "reason": "uses `DemoScript`, which mentions `User`, a class or library type"
+    },
+    {
+      "name": "buildDemoCompletionMessage",
+      "file": "demo-script.ts",
+      "line": 131,
+      "reason": "uses `Message`, which mentions `User`, a class or library type"
+    },
+    {
+      "name": "buildDemoDenialMessage",
+      "file": "demo-script.ts",
+      "line": 158,
+      "reason": "uses `Message`, which mentions `User`, a class or library type"
+    }
+  ],
+  "end_state": "replace"
+}

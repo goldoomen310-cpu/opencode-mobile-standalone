@@ -33,6 +33,11 @@ export interface DemoScript {
  * DiffView once expanded. `now` is injectable for deterministic tests.
  */
 export function buildDemoScript(now: number = Date.now()): DemoScript {
+  return buildDemoScriptValue(now) as DemoScript
+}
+
+/** Untyped core of buildDemoScript, split out for the Rust port. */
+export function buildDemoScriptValue(now: number): unknown {
   const userMessage: Message = {
     id: USER_MESSAGE_ID,
     sessionID: DEMO_SESSION_ID,
@@ -124,6 +129,11 @@ export function buildDemoScript(now: number = Date.now()): DemoScript {
 
 /** Follow-up assistant message shown after the demo permission is allowed. */
 export function buildDemoCompletionMessage(now: number = Date.now()): { message: Message; parts: Part[] } {
+  return buildDemoCompletionMessageValue(now) as { message: Message; parts: Part[] }
+}
+
+/** Untyped core of buildDemoCompletionMessage, split out for the Rust port. */
+export function buildDemoCompletionMessageValue(now: number): unknown {
   return {
     message: {
       id: COMPLETION_MESSAGE_ID,
@@ -146,6 +156,11 @@ export function buildDemoCompletionMessage(now: number = Date.now()): { message:
 
 /** Follow-up assistant message shown after the demo permission is denied. */
 export function buildDemoDenialMessage(now: number = Date.now()): { message: Message; parts: Part[] } {
+  return buildDemoDenialMessageValue(now) as { message: Message; parts: Part[] }
+}
+
+/** Untyped core of buildDemoDenialMessage, split out for the Rust port. */
+export function buildDemoDenialMessageValue(now: number): unknown {
   return {
     message: {
       id: DENIAL_MESSAGE_ID,

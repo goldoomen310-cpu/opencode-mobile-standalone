@@ -1,0 +1,27 @@
+{
+  "unit": "demo-script.ts",
+  "files": 1,
+  "fingerprint": "9c816045e46ebbc3",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 11,
+  "cases_hash": "d8a92701b3e050e9",
+  "coverage": {
+    "lines": 168,
+    "reached": 162,
+    "files": [
+      {
+        "file": "demo-script.ts",
+        "lines": 168,
+        "reached": 162,
+        "missed": "36-37, 132-133, 159-160"
+      }
+    ]
+  },
+  "generated": 11,
+  "dropped": 0,
+  "inapplicable": 0
+}
