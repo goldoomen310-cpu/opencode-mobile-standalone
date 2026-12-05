@@ -1,0 +1,29 @@
+{"fn":"normalizeRoots","args":[[{"path":"/","label":"/"},{"path":"/home/user","label":"Home"}]],"ok":[{"path":"/","label":"/"},{"path":"/home/user","label":"Home"}],"post":true}
+{"fn":"normalizeRoots","args":[null],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":[{"$undefined":true}],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":["not an array"],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":[{"path":"/"}],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":[42],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":[true],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":[[{"label":"No path"},{"path":"","label":"Empty path"},{"path":"/valid"}]],"ok":[{"path":"/valid","label":"/valid"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":42,"label":"Bad type"},{"path":"/ok","label":"ok"}]],"ok":[{"path":"/ok","label":"ok"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":"/mnt/data"},{"path":"/mnt/other","label":"   "}]],"ok":[{"path":"/mnt/data","label":"/mnt/data"},{"path":"/mnt/other","label":"/mnt/other"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":"/mnt/data","label":"First"},{"path":"/mnt/data","label":"Second"}]],"ok":[{"path":"/mnt/data","label":"First"}],"post":true}
+{"fn":"normalizeRoots","args":[[null,"string",42,{"path":"/ok"}]],"ok":[{"path":"/ok","label":"/ok"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":" ","label":"blank path"}]],"ok":[{"path":" ","label":"blank path"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":"/a","label":" Home "},{"path":"/b","label":42},{"path":"/c","label":null},{"path":"/d","label":true},{"path":"/e","label":{"x":1}},{"path":"/f","label":""}]],"ok":[{"path":"/a","label":" Home "},{"path":"/b","label":"/b"},{"path":"/c","label":"/c"},{"path":"/d","label":"/d"},{"path":"/e","label":"/e"},{"path":"/f","label":"/f"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":"/ünïcode/📁","label":"emoji 📁"},{"path":"/ünïcode/📁","label":"dup"}]],"ok":[{"path":"/ünïcode/📁","label":"emoji 📁"}],"post":true}
+{"fn":"normalizeRoots","args":[[[],{"path":"/after-array"}]],"ok":[{"path":"/after-array","label":"/after-array"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":""},{"path":"/a","label":"A"},{"path":"/a","label":"B"}]],"ok":[{"path":"/a","label":"A"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":"/x","label":"\t\n "},{"path":"/y","label":" nbsp "}]],"ok":[{"path":"/x","label":"/x"},{"path":"/y","label":" nbsp "}],"post":true}
+{"fn":"normalizeRoots","args":[[]],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":"/","label":"/"},{"path":"/home/user","label":"Home"}]],"ok":[{"path":"/","label":"/"},{"path":"/home/user","label":"Home"}],"post":true}
+{"fn":"normalizeRoots","args":[null],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":[{"$undefined":true}],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":["not an array"],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":[{"path":"/"}],"ok":[],"post":true}
+{"fn":"normalizeRoots","args":[[{"label":"No path"},{"path":"","label":"Empty path"},{"path":"/valid"}]],"ok":[{"path":"/valid","label":"/valid"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":42,"label":"Bad type"},{"path":"/ok","label":"ok"}]],"ok":[{"path":"/ok","label":"ok"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":"/mnt/data"},{"path":"/mnt/other","label":"   "}]],"ok":[{"path":"/mnt/data","label":"/mnt/data"},{"path":"/mnt/other","label":"/mnt/other"}],"post":true}
+{"fn":"normalizeRoots","args":[[{"path":"/mnt/data","label":"First"},{"path":"/mnt/data","label":"Second"}]],"ok":[{"path":"/mnt/data","label":"First"}],"post":true}
+{"fn":"normalizeRoots","args":[[null,"string",42,{"path":"/ok"}]],"ok":[{"path":"/ok","label":"/ok"}],"post":true}

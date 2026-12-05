@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "file-roots.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "file-roots-rs",
+  "exports": [
+    {
+      "name": "normalizeRoots",
+      "file": "file-roots.ts",
+      "line": 28,
+      "params": [
+        {
+          "name": "raw",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "FileRoot[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

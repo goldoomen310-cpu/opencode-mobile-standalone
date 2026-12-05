@@ -1,0 +1,10 @@
+{"fn":"normalizeRoots","args":[[{"path":"/","label":"/"},{"path":"/home/user","label":"Home"}]]}
+{"fn":"normalizeRoots","args":[null]}
+{"fn":"normalizeRoots","args":[{"$undefined":true}]}
+{"fn":"normalizeRoots","args":["not an array"]}
+{"fn":"normalizeRoots","args":[{"path":"/"}]}
+{"fn":"normalizeRoots","args":[[{"label":"No path"},{"path":"","label":"Empty path"},{"path":"/valid"}]]}
+{"fn":"normalizeRoots","args":[[{"path":42,"label":"Bad type"},{"path":"/ok","label":"ok"}]]}
+{"fn":"normalizeRoots","args":[[{"path":"/mnt/data"},{"path":"/mnt/other","label":"   "}]]}
+{"fn":"normalizeRoots","args":[[{"path":"/mnt/data","label":"First"},{"path":"/mnt/data","label":"Second"}]]}
+{"fn":"normalizeRoots","args":[[null,"string",42,{"path":"/ok"}]]}
