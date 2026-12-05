@@ -1,0 +1,27 @@
+{
+  "unit": "sentry-volume-report.mjs",
+  "files": 1,
+  "fingerprint": "9dcb047434871787",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 70,
+  "cases_hash": "68316a440eec49bf",
+  "coverage": {
+    "lines": 356,
+    "reached": 107,
+    "files": [
+      {
+        "file": "sentry-volume-report.mjs",
+        "lines": 356,
+        "reached": 107,
+        "missed": "63-78, 131-143, 145-159, 161-168, 170-173, 175-199, 201-203, 205-212, 214-226, 228-233, 235-240, 242-288, 290-293, 295-306, 308-335, 337-355, 357-373, 376-380"
+      }
+    ]
+  },
+  "generated": 70,
+  "dropped": 0,
+  "inapplicable": 0
+}
