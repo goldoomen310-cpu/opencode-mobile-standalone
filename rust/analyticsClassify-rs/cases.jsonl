@@ -1,0 +1,41 @@
+{"fn":"classifyConnectionError","args":["HTTP 401 Unauthorized"],"ok":"unauthorized","post":true}
+{"fn":"classifyConnectionError","args":["SSL handshake failed"],"ok":"tls-error","post":true}
+{"fn":"classifyConnectionError","args":["certificate expired"],"ok":"tls-error","post":true}
+{"fn":"classifyConnectionError","args":["request timeout"],"ok":"timeout","post":true}
+{"fn":"classifyConnectionError","args":["timed out waiting for server"],"ok":"timeout","post":true}
+{"fn":"classifyConnectionError","args":["Network request failed"],"ok":"server-unreachable","post":true}
+{"fn":"classifyConnectionError","args":["host unreachable"],"ok":"server-unreachable","post":true}
+{"fn":"classifyConnectionError","args":["connect ECONNREFUSED 127.0.0.1"],"ok":"server-unreachable","post":true}
+{"fn":"classifyConnectionError","args":["fetch failed"],"ok":"server-unreachable","post":true}
+{"fn":"classifyConnectionError","args":["malformed URL"],"ok":"malformed-url","post":true}
+{"fn":"classifyConnectionError","args":["Invalid URL string"],"ok":"malformed-url","post":true}
+{"fn":"classifyConnectionError","args":["something else entirely"],"ok":"unknown","post":true}
+{"fn":"classifyConnectionError","args":[null],"ok":"unknown","post":true}
+{"fn":"classifyConnectionError","args":[""],"ok":"unknown","post":true}
+{"fn":"classifyConnectionError","args":[{"$undefined":true}],"ok":"unknown","post":true}
+{"fn":"classifyConnectionError","args":["TLS certificate verify failed, timeout, 401"],"ok":"unauthorized","post":true}
+{"fn":"classifyConnectionError","args":["timeout during ssl handshake"],"ok":"tls-error","post":true}
+{"fn":"classifyConnectionError","args":["UNREACHABLE and MALFORMED"],"ok":"server-unreachable","post":true}
+{"fn":"classifyConnectionError","args":["error code 4010 occurred"],"ok":"unauthorized","post":true}
+{"fn":"classifyConnectionError","args":[],"ok":"unknown","post":true}
+{"fn":"classifyConnectionError","args":["API Error: 401 - Unauthorized"],"ok":"unauthorized","post":true}
+{"fn":"classifyConnectionError","args":["401"],"ok":"unauthorized","post":true}
+{"fn":"classifyConnectionError","args":["Request failed: unauthorized"],"ok":"unauthorized","post":true}
+{"fn":"classifyConnectionError","args":["HTTP 401 Unauthorised"],"ok":"unauthorized","post":true}
+{"fn":"classifyConnectionError","args":["SSL handshake failed"],"ok":"tls-error","post":true}
+{"fn":"classifyConnectionError","args":["certificate verify failed"],"ok":"tls-error","post":true}
+{"fn":"classifyConnectionError","args":["TLS connection error"],"ok":"tls-error","post":true}
+{"fn":"classifyConnectionError","args":["timeout after 8000ms"],"ok":"timeout","post":true}
+{"fn":"classifyConnectionError","args":["Connection timed out"],"ok":"timeout","post":true}
+{"fn":"classifyConnectionError","args":["Network request failed"],"ok":"server-unreachable","post":true}
+{"fn":"classifyConnectionError","args":["connect ECONNREFUSED 192.0.2.1:4096"],"ok":"server-unreachable","post":true}
+{"fn":"classifyConnectionError","args":["host unreachable"],"ok":"server-unreachable","post":true}
+{"fn":"classifyConnectionError","args":["fetch failed"],"ok":"server-unreachable","post":true}
+{"fn":"classifyConnectionError","args":["Malformed URL"],"ok":"malformed-url","post":true}
+{"fn":"classifyConnectionError","args":["Invalid URL: htp:/oops"],"ok":"malformed-url","post":true}
+{"fn":"classifyConnectionError","args":["some new error"],"ok":"unknown","post":true}
+{"fn":"classifyConnectionError","args":[""],"ok":"unknown","post":true}
+{"fn":"classifyConnectionError","args":[{"$undefined":true}],"ok":"unknown","post":true}
+{"fn":"classifyConnectionError","args":["UNAUTHORIZED"],"ok":"unauthorized","post":true}
+{"fn":"classifyConnectionError","args":["TIMEOUT"],"ok":"timeout","post":true}
+{"fn":"classifyConnectionError","args":["401 Unauthorized (tls terminated)"],"ok":"unauthorized","post":true}

@@ -1,0 +1,27 @@
+{
+  "unit": "analytics-classify.ts",
+  "files": 1,
+  "fingerprint": "8f2c448aa0d26b33",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 41,
+  "cases_hash": "bac69af52884d2cc",
+  "coverage": {
+    "lines": 26,
+    "reached": 26,
+    "files": [
+      {
+        "file": "analytics-classify.ts",
+        "lines": 26,
+        "reached": 26,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 41,
+  "dropped": 0,
+  "inapplicable": 0
+}

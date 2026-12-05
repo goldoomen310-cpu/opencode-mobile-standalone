@@ -1,0 +1,21 @@
+{"fn":"classifyConnectionError","args":["API Error: 401 - Unauthorized"]}
+{"fn":"classifyConnectionError","args":["401"]}
+{"fn":"classifyConnectionError","args":["Request failed: unauthorized"]}
+{"fn":"classifyConnectionError","args":["HTTP 401 Unauthorised"]}
+{"fn":"classifyConnectionError","args":["SSL handshake failed"]}
+{"fn":"classifyConnectionError","args":["certificate verify failed"]}
+{"fn":"classifyConnectionError","args":["TLS connection error"]}
+{"fn":"classifyConnectionError","args":["timeout after 8000ms"]}
+{"fn":"classifyConnectionError","args":["Connection timed out"]}
+{"fn":"classifyConnectionError","args":["Network request failed"]}
+{"fn":"classifyConnectionError","args":["connect ECONNREFUSED 192.0.2.1:4096"]}
+{"fn":"classifyConnectionError","args":["host unreachable"]}
+{"fn":"classifyConnectionError","args":["fetch failed"]}
+{"fn":"classifyConnectionError","args":["Malformed URL"]}
+{"fn":"classifyConnectionError","args":["Invalid URL: htp:/oops"]}
+{"fn":"classifyConnectionError","args":["some new error"]}
+{"fn":"classifyConnectionError","args":[""]}
+{"fn":"classifyConnectionError","args":[{"$undefined":true}]}
+{"fn":"classifyConnectionError","args":["UNAUTHORIZED"]}
+{"fn":"classifyConnectionError","args":["TIMEOUT"]}
+{"fn":"classifyConnectionError","args":["401 Unauthorized (tls terminated)"]}
