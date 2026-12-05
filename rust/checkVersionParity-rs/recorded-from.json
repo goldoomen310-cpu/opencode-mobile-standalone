@@ -1,0 +1,27 @@
+{
+  "unit": "check-version-parity.mjs",
+  "files": 1,
+  "fingerprint": "7e94a11f07c11423",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 30,
+  "cases_hash": "aa729cc65b2af157",
+  "coverage": {
+    "lines": 78,
+    "reached": 48,
+    "files": [
+      {
+        "file": "check-version-parity.mjs",
+        "lines": 78,
+        "reached": 48,
+        "missed": "57-62, 64-70, 72-78, 80, 82-88, 91-92"
+      }
+    ]
+  },
+  "generated": 30,
+  "dropped": 0,
+  "inapplicable": 0
+}

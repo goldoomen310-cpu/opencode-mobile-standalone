@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\scripts",
+  "unit": "check-version-parity.mjs",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "check-version-parity-rs",
+  "exports": [
+    {
+      "name": "versionParityErrors",
+      "file": "check-version-parity.mjs",
+      "line": 10,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
