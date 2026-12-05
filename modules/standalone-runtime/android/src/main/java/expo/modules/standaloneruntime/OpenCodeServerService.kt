@@ -136,7 +136,7 @@ class OpenCodeServerService : Service() {
     }
 
     ensureNotificationChannel()
-    AdbShellBridgeServer.start()
+    AdbShellBridgeServer.start(this)
     val notification = buildNotification(intent?.getIntExtra(EXTRA_PORT, 4096) ?: 4096)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
       startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
@@ -212,6 +212,22 @@ This APK bundles `assets/re-tools.tar.gz`: a lean Alpine ARM64 PRoot guest (Open
 - `/system/bin/sh ${shizukuScript.absolutePath} "unzip -p ${d}(pm path cc.agentlabs.opencode | head -n 1 | sed 's/^package://') assets/re-tools-install.sh > /data/local/tmp/install-re-tools.sh && chmod +x /data/local/tmp/install-re-tools.sh && /data/local/tmp/install-re-tools.sh"`
 Then run tools as uid 2000: `/data/local/tmp/re-tools/bin/jadx -d <outdir> <apk>` (copy APKs to `/data/local/tmp` first; the guest sees it at `/host_tmp` and `/sdcard` at `/host_sdcard`), `/data/local/tmp/re-tools/bin/apktool d <apk> -o <dir>`, `/data/local/tmp/re-tools/bin/python3 ...`, `/data/local/tmp/re-tools/bin/gh ...`, and `/data/local/tmp/re-tools/bin/re-guest '<guest command>'` for guest commands such as `apk add --no-cache <pkg>` or `pip3 install <pkg>`.
 Efficiency: installation is one-time and idempotent (exits immediately if already installed; `RE_FORCE=1` reinstalls). For long decompiles, run detached via the bridge (`setsid <cmd> > /data/local/tmp/<tool>.log 2>&1 < /dev/null &`) and poll the log instead of blocking a tool call, and page large outputs with `sed -n '<a>,<b>p'` rather than dumping whole files.
+
+## Live Dump (Virtual Sandbox) + Downloadable Decompile Assets
+This APK embeds **no** Frida binaries. Optional decompile assets (Frida Gadget, frida-server, dump scripts) are downloaded on demand from this repo's `live-dump-assets` GitHub release (Settings -> Standalone & Shizuku -> Live Dump -> Download Decompile Assets; the repo is private, so a session-only GitHub token may be required) and installed, SHA-256-verified, at `/sdcard/Android/data/cc.agentlabs.opencode/files/live-dump-assets/` (guest: `/host_sdcard/Android/data/cc.agentlabs.opencode/files/live-dump-assets/`).
+Live dumps (in-process sandbox loader: target Application runs under a virtual Context; decrypted DEX + extracted libs + loaded native ranges are harvested) land at `/sdcard/Android/data/cc.agentlabs.opencode/files/live-dumps/<package>-<stamp>/` with a `manifest.json`. Prefer `dex/runtime/` DEX over static `classes*.dex`, then decompile with the re-tools JADX above (bridge `cp` the dump dir to `/data/local/tmp` first if the guest must read it). Do **not** try Frida/JDWP/ptrace attach from the shell against a non-debuggable installed game: Android blocks it (verified: maps/mem read, `run-as`, and `am dumpheap` all deny). Frida Gadget repack (`scripts/live-dump/repack-gadget.sh`) is the fallback for offline targets; it needs ARM64 `aapt2` for `apktool b`. See `scripts/live-dump/README.md` in the repo for limits (no activity virtualization yet, repack signature caveats).
+
+## VM Control + Efficient Command Execution (agent)
+Control the sandbox/target through the bridge HTTP control plane on `http://127.0.0.1:4097` (JSON bodies; `package` = target package):
+- `GET /vm/status?package=<pkg>` — latest dump dir + workdir + ADB state
+- `GET /vm/files?package=<pkg>&path=virtual-data&limit=200` — capped recursive listing (path-traversal guarded)
+- `GET /vm/file?package=<pkg>&path=virtual-data/<file>&maxBytes=262144` — capped read (text, or base64 for binary)
+- `POST /vm/exec` `{"package":"<pkg>","command":"ls -la","timeoutSec":20}` — runs inside the sandbox workdir with cleared env, concurrent capped output, hard timeout (max 25s over HTTP). For longer work, redirect to a file in the sandbox and page it with `/vm/file`.
+- `POST /vm/launch` / `POST /vm/stop` `{"package":"<pkg>"}` — bring the real target to the foreground / force-stop it via the shell bridge.
+- `POST /vm/screenshot` `{"package":"<pkg>"}` — screencaps the current screen via the shell (app-uid screencap is denied by Android) and pulls the PNG into `live-dumps/<pkg>-screenshots/`; read that image path with your file tools to see the VM/target.
+- `POST /vm/clear` `{"package":"<pkg>"}` — wipes the sandbox workdir contents.
+Efficiency on this host: every bridge exec opens a fresh ADB shell channel, so **batch** related checks into ONE compound command (`cd <dir>; cmd1; cmd2`) per step, keep output small (redirect to a file and page it), put an internal `timeout <n>` on anything that can hang, and run anything over ~25s detached (`setsid <cmd> > /data/local/tmp/x.log 2>&1 < /dev/null &`, then poll the log) — the bridge socket times out at 30s. Never run pagers/interactive prompts (`PAGER=cat` is preset). The same rules apply to `shizuku.sh "..."` calls.
+
 ## Desktop-like Shell Ergonomics
 - `ENV` (`~/.shinit`), `PAGER=cat`, `GIT_TERMINAL_PROMPT=0`, and `PATH` (`~/.local/bin:/data/local/tmp/re-tools/bin:...`) are preconfigured so tools never hang on interactive pagers or prompts.
 - Use `shizuku "<cmd>"` (or `/system/bin/sh ${shizukuScript.absolutePath} "<cmd>"`) for uid-2000 commands, and `~/sdcard` for shared storage.

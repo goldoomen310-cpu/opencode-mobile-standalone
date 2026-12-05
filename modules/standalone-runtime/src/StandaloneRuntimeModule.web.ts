@@ -4,6 +4,13 @@ import type {
   AdbDiscoveryState,
   AdbStatus,
   ShellExecResult,
+  SandboxStatus,
+  SandboxFileList,
+  SandboxFileContent,
+  SandboxExecResult,
+  SandboxAppResult,
+  SandboxScreenshot,
+  SandboxClearResult,
 } from "./StandaloneRuntimeModule"
 
 const unavailable = async (): Promise<never> => {
@@ -61,4 +68,30 @@ export default {
   }),
   pushFileAdb: unavailable as unknown as (localPath: string, remotePath: string) => Promise<boolean>,
   pullFileAdb: unavailable as unknown as (remotePath: string, localPath: string) => Promise<boolean>,
+  getSandboxStatus: async (packageName: string): Promise<SandboxStatus> => ({
+    package: packageName,
+    dumpDir: null,
+    hasManifest: false,
+    workDir: "",
+    adb: { connected: false, host: null, port: null, uid: null, lastError: null },
+  }),
+  listSandboxFiles: unavailable as unknown as (
+    packageName: string,
+    subpath: string,
+    limit: number,
+  ) => Promise<SandboxFileList>,
+  readSandboxFile: unavailable as unknown as (
+    packageName: string,
+    subpath: string,
+    maxBytes: number,
+  ) => Promise<SandboxFileContent>,
+  execSandboxCommand: unavailable as unknown as (
+    packageName: string,
+    command: string,
+    timeoutSec: number,
+  ) => Promise<SandboxExecResult>,
+  launchSandboxApp: unavailable as unknown as (packageName: string) => Promise<SandboxAppResult>,
+  stopSandboxApp: unavailable as unknown as (packageName: string) => Promise<SandboxAppResult>,
+  captureSandboxScreenshot: unavailable as unknown as (packageName: string) => Promise<SandboxScreenshot>,
+  clearSandboxData: unavailable as unknown as (packageName: string) => Promise<SandboxClearResult>,
 }

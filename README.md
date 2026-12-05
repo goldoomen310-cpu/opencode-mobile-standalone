@@ -62,6 +62,20 @@ Known limit: `apktool b` (rebuild) needs an ARM64 `aapt2`, which upstream
 apktool does not bundle for Linux ARM64, so on-device use is decode-only
 (JADX + apktool decode, both verified); rebuild in CI or on a desktop.
 
+### Live dump (virtual sandbox) + downloadable decompile assets
+
+Settings → **Standalone & Shizuku → Live Dump** can dump a game *while it
+runs*: the `virtual-runtime` module loads the target in-process under a
+virtual context, runs its `Application`, and harvests decrypted DEX,
+extracted native libs, and loaded native ranges into
+`live-dumps/<package>-<stamp>/manifest.json` — no ptrace/root needed (the
+shell bridge cannot ptrace non-debuggable apps). Frida Gadget / frida-server
+are **not embedded** in the APK: they are an optional, SHA-256-verified
+download from this repo's `live-dump-assets` GitHub release (published by
+`.github/workflows/live-dump-assets.yml`), installed to
+`live-dump-assets/` for Gadget-repack and debuggable-target workflows.
+See `scripts/live-dump/README.md` for the flow and phase-1 limits.
+
 ## Credits
 * Upstream client: [dzianisv/opencode-mobile](https://github.com/dzianisv/opencode-mobile)
 * Native Bionic `opencode` binary: [bd-loser/opencode-bionic](https://github.com/bd-loser/opencode-bionic)

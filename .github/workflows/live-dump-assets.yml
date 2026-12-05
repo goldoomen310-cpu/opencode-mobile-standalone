@@ -1,0 +1,83 @@
+name: Live Dump Assets
+
+# Publishes the optional, downloadable Frida/live-dump asset bundle to the
+# fixed `live-dump-assets` release. The APK itself embeds nothing Frida-sized:
+# Settings -> Standalone & Shizuku -> Live Dump downloads this zip on demand
+# (see modules/virtual-runtime AssetStore.kt for the verified install flow).
+#
+# Manual-only (workflow_dispatch) or on a version tag, so push traffic does
+# not churn releases or burn Actions minutes.
+on:
+  workflow_dispatch:
+    inputs:
+      asset_version:
+        description: "Asset bundle version recorded in manifest.json"
+        required: false
+        default: "1"
+  push:
+    tags: ["live-dump-assets-v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-dump-assets
+  cancel-in-progress: true
+
+jobs:
+  publish-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install bundle tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xz-utils zip
+
+      - name: Build asset bundle
+        run: |
+          set -euo pipefail
+          if [ -n "${{ inputs.asset_version }}" ]; then
+            V="${{ inputs.asset_version }}"
+          elif [ "${GITHUB_REF_TYPE:-}" = "tag" ]; then
+            V="${GITHUB_REF_NAME#live-dump-assets-v}"
+          else
+            V="run-${GITHUB_RUN_NUMBER}"
+          fi
+          mkdir -p "$RUNNER_TEMP/asset-out"
+          bash scripts/live-dump/build-assets.sh "$RUNNER_TEMP/asset-out/staging" "$V"
+          cp "$RUNNER_TEMP/asset-out/live-dump-assets.zip" "$RUNNER_TEMP/live-dump-assets.zip"
+          cp "$RUNNER_TEMP/asset-out/live-dump-assets.zip.sha256" "$RUNNER_TEMP/live-dump-assets.zip.sha256"
+          echo "ASSET_VERSION=$V" >> "$GITHUB_ENV"
+
+      - name: Publish to live-dump-assets release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          NOTES="Optional Frida live-dump assets (gadget + frida-server + dump scripts), downloaded on demand by the app. Version: $ASSET_VERSION. Not embedded in the APK."
+          if gh release view live-dump-assets --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload live-dump-assets \
+              "$RUNNER_TEMP/live-dump-assets.zip" \
+              "$RUNNER_TEMP/live-dump-assets.zip.sha256" \
+              --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit live-dump-assets --repo "$GITHUB_REPOSITORY" \
+              --title "Live dump assets ($ASSET_VERSION)" --notes "$NOTES"
+          else
+            gh release create live-dump-assets \
+              "$RUNNER_TEMP/live-dump-assets.zip" \
+              "$RUNNER_TEMP/live-dump-assets.zip.sha256" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Live dump assets ($ASSET_VERSION)" --notes "$NOTES"
+          fi
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-dump-assets
+          path: |
+            ${{ runner.temp }}/live-dump-assets.zip
+            ${{ runner.temp }}/live-dump-assets.zip.sha256
+          retention-days: 7
+          if-no-files-found: error
