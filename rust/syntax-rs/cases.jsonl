@@ -1,0 +1,50 @@
+{"fn":"tokenizeLine","args":["const x = 1"],"ok":[{"text":"const","kind":"keyword"},{"text":" x = ","kind":"plain"},{"text":"1","kind":"number"}],"post":true}
+{"fn":"tokenizeLine","args":["function foo(bar) { return \"hi\"; }"],"ok":[{"text":"function","kind":"keyword"},{"text":" ","kind":"plain"},{"text":"foo","kind":"function"},{"text":"(bar) { ","kind":"plain"},{"text":"return","kind":"keyword"},{"text":" ","kind":"plain"},{"text":"\"hi\"","kind":"string"},{"text":"; }","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["// comment only"],"ok":[{"text":"// comment only","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["let s = 'it\\'s';"],"ok":[{"text":"let","kind":"keyword"},{"text":" s = ","kind":"plain"},{"text":"'it\\'s'","kind":"string"},{"text":";","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["/* block */ code"],"ok":[{"text":"/* block */","kind":"comment"},{"text":" code","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["/* unterminated"],"ok":[{"text":"/* unterminated","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["# hash comment"],"ok":[{"text":"# hash comment","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["x = 1 # trailing","python"],"ok":[{"text":"x = ","kind":"plain"},{"text":"1","kind":"number"},{"text":" ","kind":"plain"},{"text":"# trailing","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["x = 1 # not comment"],"ok":[{"text":"x = ","kind":"plain"},{"text":"1","kind":"number"},{"text":" # not comment","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["  # indented hash"],"ok":[{"text":"  ","kind":"plain"},{"text":"# indented hash","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["const MAX_SIZE = 0xFF;"],"ok":[{"text":"const","kind":"keyword"},{"text":" ","kind":"plain"},{"text":"MAX_SIZE","kind":"constant"},{"text":" = ","kind":"plain"},{"text":"0xFF","kind":"number"},{"text":";","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["return 3.14e-2 + 1_000_000"],"ok":[{"text":"return","kind":"keyword"},{"text":" ","kind":"plain"},{"text":"3.14e-2","kind":"number"},{"text":" + ","kind":"plain"},{"text":"1_000_000","kind":"number"}],"post":true}
+{"fn":"tokenizeLine","args":["MyClass instance = new MyClass()"],"ok":[{"text":"MyClass","kind":"type"},{"text":" instance = ","kind":"plain"},{"text":"new","kind":"keyword"},{"text":" ","kind":"plain"},{"text":"MyClass","kind":"type"},{"text":"()","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["\"unterminated string"],"ok":[{"text":"\"unterminated string","kind":"string"}],"post":true}
+{"fn":"tokenizeLine","args":["`template ${expr}` done"],"ok":[{"text":"`template ${expr}`","kind":"string"},{"text":" done","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["a.b(c)"],"ok":[{"text":"a.","kind":"plain"},{"text":"b","kind":"function"},{"text":"(c)","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":[""],"ok":[],"post":true}
+{"fn":"tokenizeLine","args":["123abc"],"ok":[{"text":"123abc","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["0xG"],"ok":[{"text":"0xG","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["$foo = _bar9()"],"ok":[{"text":"$foo = ","kind":"plain"},{"text":"_bar9","kind":"function"},{"text":"()","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["else if (x) {}"],"ok":[{"text":"else","kind":"keyword"},{"text":" ","kind":"plain"},{"text":"if","kind":"keyword"},{"text":" (x) {}","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["let s = \"📁\""],"ok":[{"text":"let","kind":"keyword"},{"text":" s = ","kind":"plain"},{"text":"\"📁\"","kind":"string"}],"post":true}
+{"fn":"tokenizeLine","args":["x # c","PY"],"ok":[{"text":"x ","kind":"plain"},{"text":"# c","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["# c","Python"],"ok":[{"text":"# c","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["value = A$ + B2 && MAX_1"],"ok":[{"text":"value = ","kind":"plain"},{"text":"A$","kind":"type"},{"text":" + ","kind":"plain"},{"text":"B2","kind":"constant"},{"text":" && ","kind":"plain"},{"text":"MAX_1","kind":"constant"}],"post":true}
+{"fn":"tokenizeLine","args":["//c","python"],"ok":[{"text":"//c","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["'a\\\\b' + \"c\\\"d\""],"ok":[{"text":"'a\\\\b'","kind":"string"},{"text":" + ","kind":"plain"},{"text":"\"c\\\"d\"","kind":"string"}],"post":true}
+{"fn":"tokenizeLine","args":["i = 42; j = 4.5; k = .5; l = 1e10; m = 0b101"],"ok":[{"text":"i = ","kind":"plain"},{"text":"42","kind":"number"},{"text":"; j = ","kind":"plain"},{"text":"4.5","kind":"number"},{"text":"; k = .","kind":"plain"},{"text":"5","kind":"number"},{"text":"; l = ","kind":"plain"},{"text":"1e10","kind":"number"},{"text":"; m = 0b101","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":[""],"ok":[],"post":true}
+{"fn":"tokenizeLine","args":["const x = 42 // answer"],"ok":[{"text":"const","kind":"keyword"},{"text":" x = ","kind":"plain"},{"text":"42","kind":"number"},{"text":" ","kind":"plain"},{"text":"// answer","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["if (foo(bar, 'baz')) { return `tpl ${x}` }"],"ok":[{"text":"if","kind":"keyword"},{"text":" (","kind":"plain"},{"text":"foo","kind":"function"},{"text":"(bar, ","kind":"plain"},{"text":"'baz'","kind":"string"},{"text":")) { ","kind":"plain"},{"text":"return","kind":"keyword"},{"text":" ","kind":"plain"},{"text":"`tpl ${x}`","kind":"string"},{"text":" }","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["/* block */ MAX_SIZE = 0xFF_FF"],"ok":[{"text":"/* block */","kind":"comment"},{"text":" ","kind":"plain"},{"text":"MAX_SIZE","kind":"constant"},{"text":" = ","kind":"plain"},{"text":"0xFF_FF","kind":"number"}],"post":true}
+{"fn":"tokenizeLine","args":["def f(x):"],"ok":[{"text":"def","kind":"keyword"},{"text":" ","kind":"plain"},{"text":"f","kind":"function"},{"text":"(x):","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["s = \"esc\\\"aped\" + 'raw'"],"ok":[{"text":"s = ","kind":"plain"},{"text":"\"esc\\\"aped\"","kind":"string"},{"text":" + ","kind":"plain"},{"text":"'raw'","kind":"string"}],"post":true}
+{"fn":"tokenizeLine","args":["// just \"a string\"",{"$undefined":true}],"ok":[{"text":"// just \"a string\"","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["x /* mid */ y",{"$undefined":true}],"ok":[{"text":"x ","kind":"plain"},{"text":"/* mid */","kind":"comment"},{"text":" y","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["\"a\\\"b\" + 'c'",{"$undefined":true}],"ok":[{"text":"\"a\\\"b\"","kind":"string"},{"text":" + ","kind":"plain"},{"text":"'c'","kind":"string"}],"post":true}
+{"fn":"tokenizeLine","args":["`tpl ${x}`",{"$undefined":true}],"ok":[{"text":"`tpl ${x}`","kind":"string"}],"post":true}
+{"fn":"tokenizeLine","args":["\"unterminated",{"$undefined":true}],"ok":[{"text":"\"unterminated","kind":"string"}],"post":true}
+{"fn":"tokenizeLine","args":["42 3.14 0xFF 1_000 1e3",{"$undefined":true}],"ok":[{"text":"42","kind":"number"},{"text":" ","kind":"plain"},{"text":"3.14","kind":"number"},{"text":" ","kind":"plain"},{"text":"0xFF","kind":"number"},{"text":" ","kind":"plain"},{"text":"1_000","kind":"number"},{"text":" ","kind":"plain"},{"text":"1e3","kind":"number"}],"post":true}
+{"fn":"tokenizeLine","args":["const",{"$undefined":true}],"ok":[{"text":"const","kind":"keyword"}],"post":true}
+{"fn":"tokenizeLine","args":["return",{"$undefined":true}],"ok":[{"text":"return","kind":"keyword"}],"post":true}
+{"fn":"tokenizeLine","args":["MyType",{"$undefined":true}],"ok":[{"text":"MyType","kind":"type"}],"post":true}
+{"fn":"tokenizeLine","args":["MAX_SIZE",{"$undefined":true}],"ok":[{"text":"MAX_SIZE","kind":"constant"}],"post":true}
+{"fn":"tokenizeLine","args":["compute(",{"$undefined":true}],"ok":[{"text":"compute","kind":"function"},{"text":"(","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["value",{"$undefined":true}],"ok":[{"text":"value","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["#!/usr/bin/env node",{"$undefined":true}],"ok":[{"text":"#!/usr/bin/env node","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["x = 1 # set x","python"],"ok":[{"text":"x = ","kind":"plain"},{"text":"1","kind":"number"},{"text":" ","kind":"plain"},{"text":"# set x","kind":"comment"}],"post":true}
+{"fn":"tokenizeLine","args":["a # b",{"$undefined":true}],"ok":[{"text":"a # b","kind":"plain"}],"post":true}
+{"fn":"tokenizeLine","args":["# note","python"],"ok":[{"text":"# note","kind":"comment"}],"post":true}

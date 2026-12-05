@@ -1,0 +1,22 @@
+{"fn":"tokenizeLine","args":[""]}
+{"fn":"tokenizeLine","args":["const x = 42 // answer"]}
+{"fn":"tokenizeLine","args":["if (foo(bar, 'baz')) { return `tpl ${x}` }"]}
+{"fn":"tokenizeLine","args":["/* block */ MAX_SIZE = 0xFF_FF"]}
+{"fn":"tokenizeLine","args":["def f(x):"]}
+{"fn":"tokenizeLine","args":["s = \"esc\\\"aped\" + 'raw'"]}
+{"fn":"tokenizeLine","args":["// just \"a string\"",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["x /* mid */ y",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["\"a\\\"b\" + 'c'",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["`tpl ${x}`",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["\"unterminated",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["42 3.14 0xFF 1_000 1e3",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["const",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["return",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["MyType",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["MAX_SIZE",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["compute(",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["value",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["#!/usr/bin/env node",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["x = 1 # set x","python"]}
+{"fn":"tokenizeLine","args":["a # b",{"$undefined":true}]}
+{"fn":"tokenizeLine","args":["# note","python"]}
