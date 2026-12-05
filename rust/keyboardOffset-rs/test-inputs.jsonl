@@ -1,0 +1,15 @@
+{"fn":"jsKeyboardPaddingApplies","args":["android",33]}
+{"fn":"jsKeyboardPaddingApplies","args":["android",34]}
+{"fn":"jsKeyboardPaddingApplies","args":["android",35]}
+{"fn":"jsKeyboardPaddingApplies","args":["android",36]}
+{"fn":"jsKeyboardPaddingApplies","args":["ios",17]}
+{"fn":"jsKeyboardPaddingApplies","args":["ios","17.0"]}
+{"fn":"jsKeyboardPaddingApplies","args":["android","35"]}
+{"fn":"keyboardPadding","args":["android",351.28]}
+{"fn":"keyboardPadding","args":["android",0]}
+{"fn":"keyboardPadding","args":["android",-20]}
+{"fn":"keyboardPadding","args":["ios",351.28]}
+{"fn":"keyboardPadding","args":["android",358.6125]}
+{"fn":"keyboardVerticalOffset","args":["ios",0]}
+{"fn":"keyboardVerticalOffset","args":["ios",61.29]}
+{"fn":"keyboardVerticalOffset","args":["android",61.293]}
