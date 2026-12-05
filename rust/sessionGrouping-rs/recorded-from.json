@@ -1,0 +1,27 @@
+{
+  "unit": "session-grouping.ts",
+  "files": 1,
+  "fingerprint": "9a95805b1c8d8983",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false
+  },
+  "cases": 12,
+  "cases_hash": "3bc7515354f02a19",
+  "coverage": {
+    "lines": 27,
+    "reached": 27,
+    "files": [
+      {
+        "file": "session-grouping.ts",
+        "lines": 27,
+        "reached": 27,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 12,
+  "dropped": 0,
+  "inapplicable": 0
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "session-grouping.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "session-grouping-rs",
+  "exports": [
+    {
+      "name": "groupByDirectory",
+      "file": "session-grouping.ts",
+      "line": 15,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "({ directory: string })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "DirectoryGroup<({ directory: string })>[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

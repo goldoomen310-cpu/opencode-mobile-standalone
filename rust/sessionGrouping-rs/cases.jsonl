@@ -1,0 +1,12 @@
+{"fn":"groupByDirectory","args":[[{"directory":"/a","id":1},{"directory":"/b","id":2},{"directory":"/a","id":3}]],"ok":[{"directory":"/a","items":[{"directory":"/a","id":1},{"directory":"/a","id":3}]},{"directory":"/b","items":[{"directory":"/b","id":2}]}],"post":true}
+{"fn":"groupByDirectory","args":[[]],"ok":[],"post":true}
+{"fn":"groupByDirectory","args":[[{"id":1},{"id":2}]],"ok":[{"directory":{"$undefined":true},"items":[{"id":1},{"id":2}]}],"post":true}
+{"fn":"groupByDirectory","args":[[null]],"error":"Cannot read properties of null (reading 'directory')","error_type":"TypeError","post":true}
+{"fn":"groupByDirectory","args":[[{"directory":123,"id":1},{"directory":123,"id":2},{"directory":"123","id":3}]],"ok":[{"directory":123,"items":[{"directory":123,"id":1},{"directory":123,"id":2}]},{"directory":"123","items":[{"directory":"123","id":3}]}],"post":true}
+{"fn":"groupByDirectory","args":[[{"directory":null,"id":1},{"id":2}]],"ok":[{"directory":null,"items":[{"directory":null,"id":1}]},{"directory":{"$undefined":true},"items":[{"id":2}]}],"post":true}
+{"fn":"groupByDirectory","args":[[{"directory":"","id":1},{"directory":"","id":2}]],"ok":[{"directory":"","items":[{"directory":"","id":1},{"directory":"","id":2}]}],"post":true}
+{"fn":"groupByDirectory","args":[[{"directory":"/x"},"plain",42,{"directory":"/x","id":9}]],"ok":[{"directory":"/x","items":[{"directory":"/x"},{"directory":"/x","id":9}]},{"directory":{"$undefined":true},"items":["plain",42]}],"post":true}
+{"fn":"groupByDirectory","args":[[{"id":"1","directory":"/a"},{"id":"2","directory":"/b"},{"id":"3","directory":"/a"}]],"ok":[{"directory":"/a","items":[{"id":"1","directory":"/a"},{"id":"3","directory":"/a"}]},{"directory":"/b","items":[{"id":"2","directory":"/b"}]}],"post":true}
+{"fn":"groupByDirectory","args":[[{"id":"1","directory":"/z"},{"id":"2","directory":"/a"}]],"ok":[{"directory":"/z","items":[{"id":"1","directory":"/z"}]},{"directory":"/a","items":[{"id":"2","directory":"/a"}]}],"post":true}
+{"fn":"groupByDirectory","args":[[]],"ok":[],"post":true}
+{"fn":"groupByDirectory","args":[[{"id":"1","directory":"/a"},{"id":"2","directory":"/a"}]],"ok":[{"directory":"/a","items":[{"id":"1","directory":"/a"},{"id":"2","directory":"/a"}]}],"post":true}

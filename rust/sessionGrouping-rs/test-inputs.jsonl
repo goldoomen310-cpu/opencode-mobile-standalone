@@ -1,0 +1,4 @@
+{"fn":"groupByDirectory","args":[[{"id":"1","directory":"/a"},{"id":"2","directory":"/b"},{"id":"3","directory":"/a"}]]}
+{"fn":"groupByDirectory","args":[[{"id":"1","directory":"/z"},{"id":"2","directory":"/a"}]]}
+{"fn":"groupByDirectory","args":[[]]}
+{"fn":"groupByDirectory","args":[[{"id":"1","directory":"/a"},{"id":"2","directory":"/a"}]]}
