@@ -1,0 +1,128 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\scripts",
+  "unit": "release-uptake.mjs",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "release-uptake-rs",
+  "exports": [
+    {
+      "name": "versionOf",
+      "file": "release-uptake.mjs",
+      "line": 63,
+      "params": [
+        {
+          "name": "release",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "compareVersions",
+      "file": "release-uptake.mjs",
+      "line": 75,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "b",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "gatedShareFromSessions",
+      "file": "release-uptake.mjs",
+      "line": 96,
+      "params": [
+        {
+          "name": "sessionsJson",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "gateVersion",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "staleLeader",
+      "file": "release-uptake.mjs",
+      "line": 138,
+      "params": [
+        {
+          "name": "summary",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "dailySeries",
+      "file": "release-uptake.mjs",
+      "line": 188,
+      "params": [
+        {
+          "name": "sessionsJson",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "gateVersion",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "projectShare",
+      "file": "release-uptake.mjs",
+      "line": 153,
+      "reason": "Date-object math stays with JS Date"
+    }
+  ],
+  "end_state": "replace"
+}
