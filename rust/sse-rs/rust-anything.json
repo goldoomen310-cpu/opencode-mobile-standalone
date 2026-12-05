@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "sse.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "sse-rs",
+  "exports": [],
+  "classes": [
+    {
+      "name": "SSEParser",
+      "file": "sse.ts",
+      "line": 35,
+      "constructor": [],
+      "methods": [
+        {
+          "name": "push",
+          "file": "sse.ts",
+          "line": 45,
+          "params": [
+            {
+              "name": "chunk",
+              "ts_type": "string",
+              "optional": false,
+              "rest": false
+            }
+          ],
+          "returns": "string[]",
+          "is_async": false,
+          "is_generator": false,
+          "type_params": [],
+          "uses_instanceof": false
+        }
+      ],
+      "blocker": null
+    }
+  ],
+  "js_only": [],
+  "end_state": "replace"
+}
