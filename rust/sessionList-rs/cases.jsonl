@@ -1,0 +1,16 @@
+{"fn":"legacySessionQuery","args":[null],"ok":"","post":true}
+{"fn":"legacySessionQuery","args":[{}],"ok":"","post":true}
+{"fn":"legacySessionQuery","args":[{"roots":true}],"ok":"?roots=true","post":true}
+{"fn":"legacySessionQuery","args":[{"limit":25}],"ok":"?limit=25","post":true}
+{"fn":"legacySessionQuery","args":[{"limit":0}],"ok":"","post":true}
+{"fn":"legacySessionQuery","args":[{"search":"hello world"}],"ok":"?search=hello+world","post":true}
+{"fn":"legacySessionQuery","args":[{"roots":true,"limit":10,"search":"a&b=c"}],"ok":"?roots=true&limit=10&search=a%26b%3Dc","post":true}
+{"fn":"legacySessionQuery","args":[{"search":"café 📁"}],"ok":"?search=caf%C3%A9+%F0%9F%93%81","post":true}
+{"fn":"legacySessionQuery","args":[{"roots":false,"limit":null}],"ok":"","post":true}
+{"fn":"legacySessionQuery","args":[{"limit":33.7}],"ok":"?limit=33.7","post":true}
+{"fn":"legacySessionQuery","args":[{"search":42}],"ok":"?search=42","post":true}
+{"fn":"legacySessionQuery","args":[{"search":"a+b*c.d_e-f~g"}],"ok":"?search=a%2Bb*c.d_e-f%7Eg","post":true}
+{"fn":"legacySessionQuery","args":[{"$undefined":true}],"ok":"","post":true}
+{"fn":"legacySessionQuery","args":[{"roots":true,"limit":50}],"ok":"?roots=true&limit=50","post":true}
+{"fn":"legacySessionQuery","args":[{}],"ok":"","post":true}
+{"fn":"legacySessionQuery","args":[{"search":"x"}],"ok":"?search=x","post":true}

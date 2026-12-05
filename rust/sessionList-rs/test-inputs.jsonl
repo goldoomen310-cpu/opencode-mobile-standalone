@@ -1,0 +1,3 @@
+{"fn":"legacySessionQuery","args":[{"roots":true,"limit":50}]}
+{"fn":"legacySessionQuery","args":[{}]}
+{"fn":"legacySessionQuery","args":[{"search":"x"}]}

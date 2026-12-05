@@ -1,0 +1,44 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "session-list.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "session-list-rs",
+  "exports": [
+    {
+      "name": "legacySessionQuery",
+      "file": "session-list.ts",
+      "line": 50,
+      "params": [
+        {
+          "name": "params",
+          "ts_type": "SessionListParams",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "normalizeSessions",
+      "file": "session-list.ts",
+      "line": 36,
+      "reason": "uses `Session`, which mentions `Carried`, a class or library type"
+    },
+    {
+      "name": "loadSessionList",
+      "file": "session-list.ts",
+      "line": 63,
+      "reason": "uses `SessionListTransport`, which has function members"
+    }
+  ],
+  "end_state": "replace"
+}
