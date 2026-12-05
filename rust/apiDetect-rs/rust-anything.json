@@ -1,0 +1,38 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "api-detect.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "api-detect-rs",
+  "exports": [
+    {
+      "name": "isLegacyApi",
+      "file": "api-detect.ts",
+      "line": 78,
+      "params": [
+        {
+          "name": "api",
+          "ts_type": "(\"v1\" | \"v2\") | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "detectServerApi",
+      "file": "api-detect.ts",
+      "line": 54,
+      "reason": "takes or returns a function"
+    }
+  ],
+  "end_state": "replace"
+}

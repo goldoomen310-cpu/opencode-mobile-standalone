@@ -1,0 +1,10 @@
+{"fn":"isLegacyApi","args":["v1"],"ok":true,"post":true}
+{"fn":"isLegacyApi","args":["v2"],"ok":false,"post":true}
+{"fn":"isLegacyApi","args":[null],"ok":false,"post":true}
+{"fn":"isLegacyApi","args":[{"$undefined":true}],"ok":false,"post":true}
+{"fn":"isLegacyApi","args":["V1"],"ok":false,"post":true}
+{"fn":"isLegacyApi","args":[""],"ok":false,"post":true}
+{"fn":"isLegacyApi","args":[],"ok":false,"post":true}
+{"fn":"isLegacyApi","args":["v1"],"ok":true,"post":true}
+{"fn":"isLegacyApi","args":["v2"],"ok":false,"post":true}
+{"fn":"isLegacyApi","args":[{"$undefined":true}],"ok":false,"post":true}

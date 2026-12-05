@@ -1,0 +1,3 @@
+{"fn":"isLegacyApi","args":["v1"]}
+{"fn":"isLegacyApi","args":["v2"]}
+{"fn":"isLegacyApi","args":[{"$undefined":true}]}
