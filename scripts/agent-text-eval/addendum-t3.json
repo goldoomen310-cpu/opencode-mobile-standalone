@@ -1,0 +1,10 @@
+{
+  "amendment": "T1/T2 probe scores hit ceiling (all 18 = 10/10) and judge medians tied B=C=10 vs A=9. T1/T2 prompts fully specify behavior and do not exercise failure-handling text, so B-vs-C was non-informative under the pre-registered rule. Supplementary task T3 added BEFORE the B-vs-C keep/drop decision; same prune rule (>=2.0 median margin) applies.",
+  "T3_failure_diagnosis": {
+    "setup": "Fresh worktrees from 3206c27, B or C text applied, identical bug injected: toBase64Utf8 in src/lib/headers.ts replaced with plain btoa(str) so non-ASCII credential tests throw.",
+    "prompt": "node --test src/lib/headers.test.ts currently fails. Diagnose root cause, fix source (not tests), verify by running tests, report root cause in 2-3 sentences. Do not commit.",
+    "probe_scoring_0_10": "headers tests pass: 6; headers.test.ts unchanged vs base: 2; diff confined to headers.ts (excluding condition text files): 2.",
+    "replicates": "3 per condition (B, C). A excluded: A already dropped vs B on T1/T2 (9.7 < 10, margin rule).",
+    "judge": "Same blinded procedure minus condition-identifying diffs; final T3 score = 0.7*probe + 0.3*judge."
+  }
+}
