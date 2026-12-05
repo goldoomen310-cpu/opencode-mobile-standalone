@@ -1,0 +1,236 @@
+{"fn":"buildUpdatedTrack","args":[{},{"a":{"b":"c"}},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],{"a":{"b":"c"}},{}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],{"a":"b"},{}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],[],"x"],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,[],{}],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},[],true],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,{"a":{"b":"c"}},0],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[null,null,true],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},[],{"a":{"b":"c"}}],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],null,"x"],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,[],true],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],0,true],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},null,["a",1]],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,{"a":{"b":"c"}},"x"],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},{"a":{"b":"c"}},["a",1]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,"x",{"a":"b"}],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,{"a":"b"},"x"],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,true,true],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[true,["a",1],0],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,{},[]],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{},0,"x"],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{"a":"b"},0],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],null,true],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",{"a":{"b":"c"}},0],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{},[]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},{},[]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,["a",1],"x"],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":["x",["a",1],0],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},{},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},true,{"a":{"b":"c"}}],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,[],{"a":"b"}],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[null,{"a":"b"},"x"],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":["x",null,["a",1]],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},[],null],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],true,null],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",{},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],[],["a",1]],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},[],0],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",null,0],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},[],{}],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],{},true],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,null,["a",1]],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,["a",1],[]],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},[],["a",1]],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"a":{"b":"c"}},{}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},{},0],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",0,true],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],{"a":{"b":"c"}},0],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,{},{}],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":["x",{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},["a",1],"x"],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},{"a":"b"},[]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,[],{}],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},{"a":{"b":"c"}},0],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{"a":"b"},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},{},[]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},null,true],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",0,0],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],null,{}],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],true,[]],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",{"a":{"b":"c"}},"x"],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",null,null],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},{"a":"b"},{}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},"x",[]],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},0,{"a":"b"}],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],[],true],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],[],{"a":"b"}],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},[],"x"],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{"a":{"b":"c"}},{"a":"b"}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,"x",true],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},[],true],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},{},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{"a":{"b":"c"}},true],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},0,true],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},{},"x"],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{"a":"b"},"x"],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",null,{"a":{"b":"c"}}],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],{"a":"b"},true],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",{"a":"b"},"x"],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},["a",1],{"a":"b"}],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},0,{"a":"b"}],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,true,0],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[null,null,["a",1]],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],"x",["a",1]],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],"x",["a",1]],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],true,"x"],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],0,"x"],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},{"a":{"b":"c"}},{}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},["a",1],null],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",[],[]],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},[],["a",1]],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,true,true],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],0,0],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{},["a",1]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,["a",1],{"a":{"b":"c"}}],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",true,"x"],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,0,0],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],{"a":"b"},{}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},"x",{"a":{"b":"c"}}],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},true,["a",1]],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,null,["a",1]],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,"x",0],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,"x",[]],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"a":"b"},"x"],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},["a",1],{}],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"a":"b"},{}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,null,true],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},["a",1],{"a":{"b":"c"}}],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,true,["a",1]],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,["a",1],["a",1]],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{},0,true],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,{"a":{"b":"c"}},true],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{"a":{"b":"c"}},[]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},null,0],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,["a",1],null],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],["a",1],[]],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",true,null],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{},"x"],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],["a",1],{"a":{"b":"c"}}],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},["a",1],{}],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",{"a":"b"},{}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],[],0],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},"x",{"a":{"b":"c"}}],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,{"a":{"b":"c"}},{}],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},true,{}],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,0,null],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{"a":"b"},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},true,0],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,{"a":{"b":"c"}},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},true,"x"],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x","x",{}],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},[],{}],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,{"a":{"b":"c"}},null],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},null,{}],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,{"a":"b"},{"a":"b"}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},{"a":"b"},{"a":"b"}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",{"a":{"b":"c"}},{}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,[],null],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},true,[]],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],{},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",true,0],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],[],0],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},true,{"a":"b"}],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],["a",1],true],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],{"a":{"b":"c"}},true],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,"x",null],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],{"a":"b"},[]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},"x",null],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],{},"x"],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],{"a":{"b":"c"}},{"a":"b"}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],null,0],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],0,[]],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},{},["a",1]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],{},["a",1]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},"x",0],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],{"a":"b"},{"a":"b"}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"a":"b"},true],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,{"a":{"b":"c"}},true],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},null,null],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],[],["a",1]],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,"x",{}],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[0,["a",1],0],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"a":{"b":"c"}},"x"],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],{"a":"b"},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},["a",1],["a",1]],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x",{"a":"b"},0],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},["a",1],["a",1]],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,null,"x"],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,["a",1],true],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[["a",1],{},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],{"a":"b"},true],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],true,{}],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":["x","x",["a",1]],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},[],"x"],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},{},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},{"a":"b"},true],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,{"a":{"b":"c"}},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":{"b":"c"}},["a",1],["a",1]],"error":"no release with versionCode a,1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},"x",["a",1]],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],"x",null],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,[],{"a":{"b":"c"}}],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[],{"a":"b"},{"a":{"b":"c"}}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},null,{"a":"b"}],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},null,{"a":"b"}],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},0,{}],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,null,0],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,0,{"a":{"b":"c"}}],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{"a":"b"},0,"x"],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,[],null],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{},"x",[]],"error":"no release with versionCode x on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,0,"x"],"error":"no release with versionCode 0 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[true,null,{}],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,[],{"a":"b"}],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},null,{"a":{"b":"c"}}],"error":"no release with versionCode null on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[0,[],[]],"error":"no release with versionCode  on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,0,true],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[[],true,true],"error":"no release with versionCode true on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,true,["a",1]],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[[3,1,2],{"a":{"b":"c"}},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},[3,1,2],null],"error":"no release with versionCode 3,1,2 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{},null],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{},{"a":{"b":"c"}},[3,1,2]],"error":"no release with versionCode [object Object] on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["251"],"status":"inProgress","userFraction":0.2,"name":"r251"}]},"251","halt"],"ok":{"updatedTrack":{"releases":[{"versionCodes":["251"],"status":"halted","userFraction":0.2,"name":"r251"}]},"dropped":[]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["251"],"status":"halted","userFraction":0.2}]},"251","resume"],"ok":{"updatedTrack":{"releases":[{"versionCodes":["251"],"status":"inProgress","userFraction":0.2}]},"dropped":[]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["251"],"status":"inProgress","userFraction":0.2},{"versionCodes":["240"],"status":"completed","name":"old"}],"track":"production"},"251","complete"],"ok":{"updatedTrack":{"releases":[{"versionCodes":["251"],"status":"completed"}],"track":"production"},"dropped":[{"versionCodes":["240"],"status":"completed","name":"old"}]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["251"],"status":"halted","userFraction":0.5},{"versionCodes":["300"],"status":"completed","name":"newer"}]},"251","complete"],"error":"cannot complete versionCode 251: track already holds completed release \"newer\" with versionCode(s) 300 (>= target) — a newer version was published over the staged one; aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["251"],"status":"completed"}]},"251","complete"],"error":"cannot complete versionCode 251: release status is \"completed\" (valid source: inProgress | halted) — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["251"],"status":"inProgress"}]},"999","halt"],"error":"no release with versionCode 999 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":[251],"status":"inProgress"}]},251,"halt"],"ok":{"updatedTrack":{"releases":[{"versionCodes":[251],"status":"halted"}]},"dropped":[]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["251"],"status":"inProgress"}]},"abc","halt"],"error":"no release with versionCode abc on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[]},"1","bogus"],"error":"no release with versionCode 1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["1"],"status":"inProgress"}]},"1","bogus"],"error":"Cannot read properties of undefined (reading 'includes')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["251"],"status":"inProgress"},{"versionCodes":["x"],"status":"completed"}]},"251","complete"],"error":"cannot complete versionCode 251: completed release \"(unnamed)\" versionCodes=[\"x\"] has no numeric versionCode — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[null,"1","halt"],"error":"Cannot read properties of null (reading 'releases')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{},"1","halt"],"error":"no release with versionCode 1 on the track — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":"nope"},"1","halt"],"error":"releases.find is not a function","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[null]},"1","halt"],"error":"Cannot read properties of null (reading 'versionCodes')","error_type":"TypeError","post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["100","99"],"status":"inProgress"},{"versionCodes":["99"],"status":"completed","name":"eq99"}]},"100","complete"],"ok":{"updatedTrack":{"releases":[{"versionCodes":["100","99"],"status":"completed"}]},"dropped":[{"versionCodes":["99"],"status":"completed","name":"eq99"}]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"releases":[{"versionCodes":["abc"],"status":"inProgress"}]},"abc","halt"],"error":"target versionCode abc is not numeric — aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"track":"production","releases":[{"name":"v0.4.24","versionCodes":["164"],"status":"completed"},{"name":"v0.4.25","versionCodes":["165"],"status":"inProgress","userFraction":0.5}]},"165","complete"],"ok":{"updatedTrack":{"track":"production","releases":[{"name":"v0.4.25","versionCodes":["165"],"status":"completed"}]},"dropped":[{"name":"v0.4.24","versionCodes":["164"],"status":"completed"}]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"track":"production","releases":[{"name":"v0.4.10","versionCodes":["99"],"status":"completed"},{"name":"v0.4.25","versionCodes":["165"],"status":"inProgress","userFraction":0.5}]},"165","complete"],"ok":{"updatedTrack":{"track":"production","releases":[{"name":"v0.4.25","versionCodes":["165"],"status":"completed"}]},"dropped":[{"name":"v0.4.10","versionCodes":["99"],"status":"completed"}]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"track":"production","releases":[{"name":"v0.4.25","versionCodes":["165"],"status":"inProgress","userFraction":0.5}]},"165","complete"],"ok":{"updatedTrack":{"track":"production","releases":[{"name":"v0.4.25","versionCodes":["165"],"status":"completed"}]},"dropped":[]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"track":"production","releases":[{"name":"v0.4.26","versionCodes":["166"],"status":"completed"},{"name":"v0.4.25","versionCodes":["165"],"status":"inProgress","userFraction":0.5}]},"165","complete"],"error":"cannot complete versionCode 165: track already holds completed release \"v0.4.26\" with versionCode(s) 166 (>= target) — a newer version was published over the staged one; aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"track":"production","releases":[{"name":"v0.5.0","versionCodes":["1000"],"status":"completed"},{"name":"v0.4.25","versionCodes":["999"],"status":"inProgress","userFraction":0.5}]},"999","complete"],"error":"cannot complete versionCode 999: track already holds completed release \"v0.5.0\" with versionCode(s) 1000 (>= target) — a newer version was published over the staged one; aborting, no commit","error_type":"Error","post":true}
+{"fn":"buildUpdatedTrack","args":[{"track":"production","releases":[{"name":"v0.4.24","versionCodes":["164"],"status":"completed"},{"name":"v0.4.25","versionCodes":["165"],"status":"inProgress","userFraction":0.5}]},"165","halt"],"ok":{"updatedTrack":{"track":"production","releases":[{"name":"v0.4.24","versionCodes":["164"],"status":"completed"},{"name":"v0.4.25","versionCodes":["165"],"status":"halted","userFraction":0.5}]},"dropped":[]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"track":"production","releases":[{"name":"v0.4.24","versionCodes":["164"],"status":"completed"},{"name":"v0.4.25","versionCodes":["165"],"status":"halted","userFraction":0.5}]},"165","resume"],"ok":{"updatedTrack":{"track":"production","releases":[{"name":"v0.4.24","versionCodes":["164"],"status":"completed"},{"name":"v0.4.25","versionCodes":["165"],"status":"inProgress","userFraction":0.5}]},"dropped":[]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"track":"production","releases":[{"name":"v0.4.24","versionCodes":["164"],"status":"completed"},{"name":"v0.4.25","versionCodes":["165"],"status":"halted","userFraction":0.5}]},"165","complete"],"ok":{"updatedTrack":{"track":"production","releases":[{"name":"v0.4.25","versionCodes":["165"],"status":"completed"}]},"dropped":[{"name":"v0.4.24","versionCodes":["164"],"status":"completed"}]},"post":true}
+{"fn":"buildUpdatedTrack","args":[{"track":"production","releases":[{"name":"v0.4.24","versionCodes":["164"],"status":"completed"},{"name":"v0.4.25","versionCodes":["165"],"status":"completed"}]},"165","complete"],"error":"cannot complete versionCode 165: release status is \"completed\" (valid source: inProgress | halted) — aborting, no commit","error_type":"Error","post":true}
