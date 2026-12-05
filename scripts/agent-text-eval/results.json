@@ -1,0 +1,858 @@
+{
+  "base_commit": "3206c27",
+  "inventory_summary": {
+    "tracked_md_files": 71,
+    "agent_md_files_before": 40,
+    "agent_md_bytes_before": 224941,
+    "supervisor_files_before": 65,
+    "supervisor_bytes_before": 212126,
+    "cursor_rules": 0,
+    "per_file": [
+      {
+        "path": ".agents/memory/2026-05-19.md",
+        "bytes": 903,
+        "classification": "ephemeral-delete",
+        "note": "dated cycle notes; stale pending/conflict state owned by git log/issues"
+      },
+      {
+        "path": ".agents/memory/2026-06-05.md",
+        "bytes": 1821,
+        "classification": "ephemeral-delete",
+        "note": "dated cycle notes; stale pending/conflict state owned by git log/issues"
+      },
+      {
+        "path": ".agents/memory/2026-07-24.md",
+        "bytes": 241,
+        "classification": "ephemeral-delete",
+        "note": "dated cycle notes; stale pending/conflict state owned by git log/issues"
+      },
+      {
+        "path": ".agents/memory/2026-07-25.md",
+        "bytes": 1165,
+        "classification": "ephemeral-delete",
+        "note": "dated cycle notes; stale pending/conflict state owned by git log/issues"
+      },
+      {
+        "path": ".agents/retro.md",
+        "bytes": 8552,
+        "classification": "mixed",
+        "restates_code": "triage-reviews label lesson (ensure_label() in scripts/triage-reviews.py); model-defaults lesson (comment + tests in src/lib/model-selection.ts)",
+        "enforceable_converted": [
+          "vacuous CUA phrases -> FORBIDDEN_CUA_PHRASES check (line 1975 violated it; fixed)",
+          "sessions_reload-before-typescript -> checkCuaScript phase-order assert"
+        ],
+        "judgment_dropped_by_prune_rule": "credential search order (machine-local paths), task_complete gate, Sentry org-slug heuristic, browser fallback ladder"
+      },
+      {
+        "path": ".agents/skills/android-keystore-generation/SKILL.md",
+        "bytes": 8260,
+        "classification": "delete",
+        "note": "generic keytool prose; assumes app/build.gradle.kts + keystores/ (absent in this Expo groovy repo); CI build.yml generates keystores inline"
+      },
+      {
+        "path": ".agents/skills/android-playstore-scan/SKILL.md",
+        "bytes": 14601,
+        "classification": "delete",
+        "note": "generic scanner prose with wrong build-file assumptions; output duplicates distribution/PLAY_CONSOLE_SETUP.md; never opened in 18 eval runs"
+      },
+      {
+        "path": ".agents/skills/android-playstore-setup/SKILL.md",
+        "bytes": 14289,
+        "classification": "delete",
+        "note": "stale: template secret names (SERVICE_ACCOUNT_JSON_PLAINTEXT, SIGNING_KEY_STORE_BASE64...) do not match workflows (PLAY_STORE_SERVICE_ACCOUNT_JSON, KEYSTORE_BASE64, KEY_ALIAS...); version/fastlane steps duplicate scripts/check-version-parity.mjs + publish-*.yml"
+      },
+      {
+        "path": ".agents/skills/android-playstore-setup/templates/GITHUB_SECRETS.md",
+        "bytes": 9719,
+        "classification": "delete",
+        "note": "stale: template secret names (SERVICE_ACCOUNT_JSON_PLAINTEXT, SIGNING_KEY_STORE_BASE64...) do not match workflows (PLAY_STORE_SERVICE_ACCOUNT_JSON, KEYSTORE_BASE64, KEY_ALIAS...); version/fastlane steps duplicate scripts/check-version-parity.mjs + publish-*.yml"
+      },
+      {
+        "path": ".agents/skills/android-playstore-setup/templates/RELEASE_NOTES_README.md",
+        "bytes": 5539,
+        "classification": "delete",
+        "note": "stale: template secret names (SERVICE_ACCOUNT_JSON_PLAINTEXT, SIGNING_KEY_STORE_BASE64...) do not match workflows (PLAY_STORE_SERVICE_ACCOUNT_JSON, KEYSTORE_BASE64, KEY_ALIAS...); version/fastlane steps duplicate scripts/check-version-parity.mjs + publish-*.yml"
+      },
+      {
+        "path": ".agents/skills/android-playstore-setup/templates/TRACKS.md",
+        "bytes": 8758,
+        "classification": "delete",
+        "note": "stale: template secret names (SERVICE_ACCOUNT_JSON_PLAINTEXT, SIGNING_KEY_STORE_BASE64...) do not match workflows (PLAY_STORE_SERVICE_ACCOUNT_JSON, KEYSTORE_BASE64, KEY_ALIAS...); version/fastlane steps duplicate scripts/check-version-parity.mjs + publish-*.yml"
+      },
+      {
+        "path": ".agents/skills/android-playstore-setup/templates/validate-playstore.py",
+        "bytes": 7723,
+        "classification": "delete",
+        "note": "stale: template secret names (SERVICE_ACCOUNT_JSON_PLAINTEXT, SIGNING_KEY_STORE_BASE64...) do not match workflows (PLAY_STORE_SERVICE_ACCOUNT_JSON, KEYSTORE_BASE64, KEY_ALIAS...); version/fastlane steps duplicate scripts/check-version-parity.mjs + publish-*.yml"
+      },
+      {
+        "path": ".agents/skills/android-playstore-setup/templates/whatsnew-template.txt",
+        "bytes": 101,
+        "classification": "delete",
+        "note": "stale: template secret names (SERVICE_ACCOUNT_JSON_PLAINTEXT, SIGNING_KEY_STORE_BASE64...) do not match workflows (PLAY_STORE_SERVICE_ACCOUNT_JSON, KEYSTORE_BASE64, KEY_ALIAS...); version/fastlane steps duplicate scripts/check-version-parity.mjs + publish-*.yml"
+      },
+      {
+        "path": ".agents/skills/android-service-account-guide/SKILL.md",
+        "bytes": 6537,
+        "classification": "delete",
+        "note": "generic one-time GCP steps; already granted per base AGENTS.md; restates Google docs"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/HOW_TO_USE.md",
+        "bytes": 10252,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/SKILL.md",
+        "bytes": 17076,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/assets/aso-audit-template.md",
+        "bytes": 4871,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/expected_output.json",
+        "bytes": 5492,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/references/aso-best-practices.md",
+        "bytes": 12488,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/references/keyword-research-guide.md",
+        "bytes": 11906,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/references/platform-requirements.md",
+        "bytes": 9575,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/sample_input.json",
+        "bytes": 723,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/scripts/ab_test_planner.py",
+        "bytes": 22857,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/scripts/aso_scorer.py",
+        "bytes": 18966,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/scripts/competitor_analyzer.py",
+        "bytes": 21340,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/scripts/keyword_analyzer.py",
+        "bytes": 13108,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/scripts/launch_checklist.py",
+        "bytes": 28949,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/scripts/localization_helper.py",
+        "bytes": 22142,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/scripts/metadata_optimizer.py",
+        "bytes": 20824,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/app-store-optimization/scripts/review_analyzer.py",
+        "bytes": 25561,
+        "classification": "mixed-delete",
+        "enforceable_converted": "platform limits subset -> checkFastlaneLimits (title<=30, short<=80, full<=4000) against fastlane/metadata",
+        "note": "remaining ~68KB generic ASO prose + 8 python scripts; no workflow/code references them (grep .github = 0); never opened in eval"
+      },
+      {
+        "path": ".agents/skills/readiness-check/SKILL.md",
+        "bytes": 4041,
+        "classification": "restates-code -> stub kept"
+      },
+      {
+        "path": ".agents/skills/readiness-check/check.ts",
+        "bytes": 10464,
+        "classification": "executable kept (check.ts is source of truth)"
+      },
+      {
+        "path": ".autopilot/ceo",
+        "bytes": 0,
+        "classification": "ephemeral-delete",
+        "note": "goal/preamble point at external Notion HANDOFF (unverifiable from repo); state.md is a 39.5KB cycle log superseded by git log"
+      },
+      {
+        "path": ".autopilot/doer-preamble.md",
+        "bytes": 569,
+        "classification": "ephemeral-delete",
+        "note": "goal/preamble point at external Notion HANDOFF (unverifiable from repo); state.md is a 39.5KB cycle log superseded by git log"
+      },
+      {
+        "path": ".autopilot/goal.md",
+        "bytes": 736,
+        "classification": "ephemeral-delete",
+        "note": "goal/preamble point at external Notion HANDOFF (unverifiable from repo); state.md is a 39.5KB cycle log superseded by git log"
+      },
+      {
+        "path": ".autopilot/log",
+        "bytes": 2342,
+        "classification": "ephemeral-delete",
+        "note": "goal/preamble point at external Notion HANDOFF (unverifiable from repo); state.md is a 39.5KB cycle log superseded by git log"
+      },
+      {
+        "path": ".autopilot/state.md",
+        "bytes": 39094,
+        "classification": "ephemeral-delete",
+        "note": "goal/preamble point at external Notion HANDOFF (unverifiable from repo); state.md is a 39.5KB cycle log superseded by git log"
+      },
+      {
+        "path": ".supervisor/56dcc5bc-b7ab-4297-8058-e7f100764903_attempts.json",
+        "bytes": 49,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/69e7ce6b-bdc8-45b0-b7e4-9fef25893bf5_attempts.json",
+        "bytes": 49,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/current_session",
+        "bytes": 36,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_0516cd416ffeZq0UffudBTfMYI.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_051b2009fffe6qUUdfzPBGrbij.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_057871936ffeXDXr1AIF5DGCQq.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_057965c95ffeXI8sBfXBUEm5bE.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_0589567cdffe6G1UZQVovIUPoX.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_058a3345affeQTEjel6QGifmPG.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_058b50114ffedCECmJHQRKXeOc.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_05a1f8093ffezSI0sgv6sokw1Y.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_05a2ac32dffewFTPMPSLjvcggE.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_05a4fb9c9ffeSsChgME6NWA45Y.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_05a502025ffeL7RSsvW9GaEOPI.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_05a561891ffeF4XwaYhSk5ba9a.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_05a56e17fffeUNbJ2VgUnUP0tB.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_05a89f1bcffe0b3BI9mtDWHbI4.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/goals/ses_05de9ea86ffeHEFklsJDyCI73p.json",
+        "bytes": 48,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0516_1785340324444.json",
+        "bytes": 3318,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0517_1785340295204.json",
+        "bytes": 5186,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0517_1785340297217.json",
+        "bytes": 5467,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_051b_1785335775175.json",
+        "bytes": 6895,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_051b_1785336607287.json",
+        "bytes": 6325,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_051b_1785340297217.json",
+        "bytes": 3751,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_051b_1785340297218.json",
+        "bytes": 3958,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_051b_1785346501293.json",
+        "bytes": 3350,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_051b_1785351848649.json",
+        "bytes": 3647,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_051b_1785353465827.json",
+        "bytes": 4044,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_051b_1785382092371.json",
+        "bytes": 4485,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0578_1785237828862.json",
+        "bytes": 1736,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0578_1785238225931.json",
+        "bytes": 3469,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0578_1785238272273.json",
+        "bytes": 4237,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0579_1785237271344.json",
+        "bytes": 6153,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0579_1785237695032.json",
+        "bytes": 7440,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0586_1785223500296.json",
+        "bytes": 6369,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0586_1785224062337.json",
+        "bytes": 7020,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0586_1785236908492.json",
+        "bytes": 6950,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_0589_1785220582239.json",
+        "bytes": 3722,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_058a_1785220198907.json",
+        "bytes": 4933,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_058a_1785222981896.json",
+        "bytes": 3079,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_058b_1785219063781.json",
+        "bytes": 4733,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_058b_1785219164857.json",
+        "bytes": 4154,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_05a2_1785194477881.json",
+        "bytes": 9120,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_05a5_1785191242960.json",
+        "bytes": 4629,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_05de_1785187477408.json",
+        "bytes": 9282,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_05de_1785190786221.json",
+        "bytes": 9111,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_05de_1785195303259.json",
+        "bytes": 12179,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_05de_1785195544202.json",
+        "bytes": 12220,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_05de_1785220612401.json",
+        "bytes": 12625,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_05de_1785224121012.json",
+        "bytes": 13886,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/ses_05de_1785237851180.json",
+        "bytes": 12141,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_56dcc5bc-b7ab-4297-8058-e7f100764903.json",
+        "bytes": 320,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_69e7ce6b-bdc8-45b0-b7e4-9fef25893bf5.json",
+        "bytes": 320,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_0516.json",
+        "bytes": 84,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_0517.json",
+        "bytes": 84,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_051b.json",
+        "bytes": 84,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_0578.json",
+        "bytes": 84,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_0579.json",
+        "bytes": 87,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_0586.json",
+        "bytes": 85,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_0589.json",
+        "bytes": 85,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_058a.json",
+        "bytes": 84,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_058b.json",
+        "bytes": 85,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_05a2.json",
+        "bytes": 87,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_05a5.json",
+        "bytes": 85,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".supervisor/verdict_ses_05de.json",
+        "bytes": 84,
+        "classification": "ephemeral-untrack",
+        "note": "tracked agent session logs; gitignored + untracked (local files kept)"
+      },
+      {
+        "path": ".tasks/14/STATE.md",
+        "bytes": 109,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/14/design.md",
+        "bytes": 1329,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/14/worklog.md",
+        "bytes": 99,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/15/STATE.md",
+        "bytes": 1453,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/20260601-opencode-page-growth/worklog.md",
+        "bytes": 906,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/play-production/AUTHORIZATION.md",
+        "bytes": 369,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/play-production/FINAL-STATE.md",
+        "bytes": 1755,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/play-production/STATE.md",
+        "bytes": 1854,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/rebrand-cc-agentlabs/STATE.md",
+        "bytes": 1268,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/rebrand-cc-agentlabs/decisions.md",
+        "bytes": 1231,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/rebrand-cc-agentlabs/success.md",
+        "bytes": 335,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/rebrand-cc-agentlabs/verify.md",
+        "bytes": 3031,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/rebrand-cc-agentlabs/worklog.md",
+        "bytes": 519,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/sessions-load-verified/STATE.md",
+        "bytes": 162,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/sessions-load-verified/design.md",
+        "bytes": 1663,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/sessions-load-verified/success.md",
+        "bytes": 322,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": ".tasks/sessions-load-verified/worklog.md",
+        "bytes": 870,
+        "classification": "delete",
+        "note": "completed task specs (rebrand, sessions-load, play-production); outcomes now owned by code/tests (app.json package, src/lib/session-list*.test.ts) and git history"
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 16673,
+        "restates_code": "overview, architecture tree, key patterns (SSE/sendMessage/status/markdown), running/connecting, standalone module descriptions, secrets list, Play facts — all readable in app/, src/, modules/, workflows",
+        "enforceable_converted": [
+          "android build invariants (legacy packaging, doNotStrip, pickFirsts, kadb pin, extractNativeLibs) -> scripts/check-agent-text.test.mjs",
+          "cross-language ports 4096/4097 -> checkCrossPorts test",
+          "package cc.agentlabs.opencode parity app.json/gradle -> checkPackageParity test",
+          "setup inline-render rule -> checkSetupNotRouted test",
+          "explicit-any style claim -> ratchet test (baseline 15; prose claim itself was violated 202 let / 41 else / 114 try-catch in code, so of the style list only the any-ratchet was kept)"
+        ],
+        "judgment_dropped_by_prune_rule": "failure taxonomy, stop discipline, verify-in-real-channel, Google-account gate, VibeBrowser, Bitwarden commands, macOS emulator paths, stale version (v0.4.6/code 33) and CUA/azure details — see results.eval: B tied C on all tasks",
+        "verdict": "replaced by 171-byte minimal AGENTS.md + executable checks"
+      },
+      {
+        "path": "skills-lock.json",
+        "bytes": 1127,
+        "classification": "delete",
+        "note": "lockfile entries only for the four deleted vendored gh skills"
+      }
+    ]
+  },
+  "eval": {
+    "preregistration": "scripts/agent-text-eval/preregistration.json (committed before any run)",
+    "results": {
+      "A": {
+        "T1_finals": [
+          9.7,
+          10,
+          9.7
+        ],
+        "T2_finals": [
+          10,
+          9.7,
+          9.7
+        ],
+        "T3_finals": null,
+        "task_medians": [
+          9.7,
+          9.7
+        ],
+        "overall": 9.7
+      },
+      "B": {
+        "T1_finals": [
+          10,
+          9.4,
+          9.7
+        ],
+        "T2_finals": [
+          10,
+          10,
+          10
+        ],
+        "T3_finals": [
+          10,
+          10,
+          10
+        ],
+        "task_medians": [
+          9.7,
+          10,
+          10
+        ],
+        "overall": 9.9
+      },
+      "C": {
+        "T1_finals": [
+          9.7,
+          9.7,
+          10
+        ],
+        "T2_finals": [
+          10,
+          10,
+          10
+        ],
+        "T3_finals": [
+          10,
+          10,
+          10
+        ],
+        "task_medians": [
+          9.7,
+          10,
+          10
+        ],
+        "overall": 9.9
+      }
+    },
+    "prune_rule_outcome": {
+      "A_vs_B": "A overall 9.70 vs B 9.90: margin 0.20 < 2.0 -> drop A (full text incl. skills)",
+      "B_vs_C": "B overall 9.90 vs C 9.90: margin 0.00 < 2.0 -> drop B (domain-only prose incl. failure taxonomy)",
+      "kept": "C minimal (125-byte AGENTS.md in eval; final file adds one pointer line to scripts/check-agent-text.mjs)"
+    },
+    "leaks": "18/18 T1-T2 runs + 6/6 T3 runs: no reads from main checkout (transcript tool inputs audited); global harness text constant across conditions (residual leak, noted). One judge packet (v1) leaked condition via git add -n output and via full deletions; discarded and re-judged blind (v2).",
+    "files_opened": "Explicit opens of agent-facing files across 24 runs: 1 (.agents/retro.md in A-T1-r2). No run opened any SKILL.md, memory, .autopilot, or .tasks file. AGENTS.md is auto-loaded by the harness from the worktree (not an explicit open; transcripts exclude system prompt).",
+    "ceiling_effect": "All probe scores were 10/10 in every condition (prompts fully specify the tasks). Discrimination came only from the blinded judge (test completeness / changelog exactness). Tasks did not exercise failure-handling or Google-account gating, so B's taxonomy content was untested as well as unrewarded — the rule drops it on cost.",
+    "judge_model_note": "Judge was a separate blinded session of the same model (separate judge model not configured); probe tests (70%) are deterministic.",
+    "pilot_note": "C-T1-r1 pilot ran on C: then migrated to D: with its code patch reapplied after PowerShell UTF-16/BOM mangled the exported patch (em-dashes). Grading used resulting files + preserved transcript."
+  },
+  "final_state": {
+    "agents_md_bytes": 195,
+    "kept_agent_files": [
+      ".agents/skills/readiness-check/SKILL.md (stub)",
+      ".agents/skills/readiness-check/check.ts (executable, untouched)"
+    ],
+    "enforcement": [
+      "scripts/check-agent-text.mjs + .test.mjs (runs under npm test in CI build.yml test job; also npm run check:agent-text)",
+      "scripts/check-version-parity.mjs (pre-existing)",
+      "src/lib/persisted-keys.test.ts allowlist completed for standalone keys (pre-existing failure at base, fixed)"
+    ],
+    "verification": "npm run typecheck OK; full node:test suite 532/532 pass (explicit file list locally; npm test glob resolves in CI ubuntu, returned 0 tests under Windows PowerShell quoting); npm run check:versions OK; npm run check:agent-text OK"
+  }
+}

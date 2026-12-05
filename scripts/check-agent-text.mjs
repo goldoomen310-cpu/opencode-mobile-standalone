@@ -1,5 +1,7 @@
 import { execSync } from "node:child_process"
 import { readFileSync, existsSync } from "node:fs"
+import { resolve } from "node:path"
+import { pathToFileURL } from "node:url"
 
 // Agent-facing text budget. Prose that restates code or can be checked
 // mechanically lives here as executable checks instead of markdown.
@@ -115,7 +117,7 @@ export function inventory(rootFiles = null) {
   const sizes = Object.fromEntries(agentMd.map((f) => [f, readFileSync(f).length]))
   return {
     agentMdFiles: agentMd.length,
-    agentMdBytes: Object.values(sizes).sum ?? Object.values(sizes).reduce((s, n) => s + n, 0),
+    agentMdBytes: Object.values(sizes).reduce((s, n) => s + n, 0),
     allMdFiles: md.length,
     allMdBytes: md.reduce((s, f) => s + readFileSync(f).length, 0),
     sizes,
@@ -167,5 +169,5 @@ export function main() {
   }
 }
 
-const isMain = process.argv[1] && import.meta.url === `file://${process.argv[1].replaceAll("\\", "/")}`
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href
 if (isMain) main()

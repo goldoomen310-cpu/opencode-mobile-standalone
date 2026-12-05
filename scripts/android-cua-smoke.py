@@ -1972,7 +1972,7 @@ def run_scenario_hello_world_e2e(
             "Otherwise tap '+' or 'Add Connection', "
             f"enter the URL '{opencode_url}', leave username/password blank, tap Save. "
             "After saving, navigate to the Sessions tab. "
-            "Report done once you are on the Sessions screen and can see the session list (even if empty)."
+            "Report done once you are on the Sessions screen, loading has finished (no spinner), and the session list area is rendered."
         ),
         steps=20,
     )

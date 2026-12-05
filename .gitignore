@@ -25,6 +25,7 @@ android/app/src/main/assets/index.android.bundle
 # writes <name>.png to the CLI's current working directory at invocation time,
 # not a fixed subdirectory. CI invokes `maestro test` from artifacts/screenshots/
 # so uploads stay tidy; these are never committed, only attached as CI artifacts.
+.supervisor/
 artifacts/screenshots/
 positive-S*.png
 negative-S*.png
