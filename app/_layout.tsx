@@ -10,6 +10,7 @@ import i18n from "../src/lib/i18n/config"
 import { useAuth } from "../src/stores/auth"
 import { useConnections } from "../src/stores/connections"
 import { useStandalone } from "../src/stores/standalone"
+import SetupScreen from "./setup"
 import { useEvents } from "../src/stores/events"
 import { useCatalog } from "../src/stores/catalog"
 import { useSettings } from "../src/stores/settings"
@@ -32,17 +33,11 @@ function RootLayout() {
   const { initialize: initAuth, isLoading: authLoading } = useAuth()
   const standaloneLoaded = useStandalone((s) => s.loaded)
   const setupCompleted = useStandalone((s) => s.setupCompleted)
-  const setupRouted = useRef(false)
   const { loadConnections, isLoading: connectionsLoading, client } = useConnections()
   const sseStarted = useRef(false)
   const notifPermissionRequested = useRef(false)
 
-  useEffect(() => {
-    if (standaloneLoaded && !setupCompleted && !setupRouted.current) {
-      setupRouted.current = true
-      router.replace("/setup")
-    }
-  }, [standaloneLoaded, setupCompleted])
+
 
   // Telemetry consent state: null = loading, 'unknown' = show modal, else decided
   const [consentState, setConsentState] = useState<"loading" | "unknown" | "decided">("loading")
@@ -203,6 +198,9 @@ function RootLayout() {
         <BottomSheetModalProvider>
           <QueryClientProvider client={queryClient}>
             <AuthGate>
+            {standaloneLoaded && !setupCompleted ? (
+              <SetupScreen />
+            ) : (
             <Stack
               screenOptions={{
                 headerStyle: {
@@ -245,6 +243,7 @@ function RootLayout() {
                 }}
               />
             </Stack>
+            )}
               <StatusBar style={isDark ? "light" : "dark"} />
             </AuthGate>
           </QueryClientProvider>

@@ -38,10 +38,14 @@ class StandaloneRuntimeModule : Module() {
         putExtra(OpenCodeServerService.EXTRA_USE_ADB, useAdbShell)
         putExtra(OpenCodeServerService.EXTRA_SERVER_PASSWORD, serverPassword)
       }
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        context.startForegroundService(intent)
-      } else {
-        context.startService(intent)
+      try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+          context.startForegroundService(intent)
+        } else {
+          context.startService(intent)
+        }
+      } catch (t: Throwable) {
+        OpenCodeServerService.appendLog("[error] startForegroundService failed: ${t.message}")
       }
       Thread.sleep(600)
       OpenCodeServerService.getStatus()

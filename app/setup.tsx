@@ -10,7 +10,6 @@ import {
   ScrollView,
 } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
-import { router } from "expo-router"
 import { Ionicons } from "@expo/vector-icons"
 import { useStandalone } from "../src/stores/standalone"
 
@@ -53,7 +52,6 @@ export default function SetupScreen() {
       await stopShizukuNotificationSetup().catch(() => {})
     }
     await markSetupCompleted()
-    router.replace("/")
   }
 
   return (
