@@ -1,0 +1,10 @@
+{"fn":"isColdSessionLoad","args":[{"$undefined":true},"s1"]}
+{"fn":"isColdSessionLoad","args":[null,"s1"]}
+{"fn":"isColdSessionLoad","args":["s1","s2"]}
+{"fn":"isColdSessionLoad","args":["s1","s1"]}
+{"fn":"isLiveEventForSession","args":["s1","s1"]}
+{"fn":"isLiveEventForSession","args":["s1","s2"]}
+{"fn":"isLiveEventForSession","args":[{"$undefined":true},"s1"]}
+{"fn":"isLiveEventForSession","args":[null,"s1"]}
+{"fn":"isLiveEventForSession","args":["s1",{"$undefined":true}]}
+{"fn":"isLiveEventForSession","args":["s1",null]}

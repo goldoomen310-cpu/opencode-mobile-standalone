@@ -1,0 +1,61 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "session-load-reconcile.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "session-load-reconcile-rs",
+  "exports": [
+    {
+      "name": "isColdSessionLoad",
+      "file": "session-load-reconcile.ts",
+      "line": 29,
+      "params": [
+        {
+          "name": "currentSessionID",
+          "ts_type": "string | null | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "targetSessionID",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isLiveEventForSession",
+      "file": "session-load-reconcile.ts",
+      "line": 39,
+      "params": [
+        {
+          "name": "eventSessionID",
+          "ts_type": "string | null | undefined",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "activeSessionID",
+          "ts_type": "string | null | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
