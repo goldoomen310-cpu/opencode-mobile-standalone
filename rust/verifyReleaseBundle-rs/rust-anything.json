@@ -1,0 +1,139 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\scripts",
+  "unit": "verify-release-bundle.mjs",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "verify-release-bundle-rs",
+  "exports": [
+    {
+      "name": "checkBundle",
+      "file": "verify-release-bundle.mjs",
+      "line": 57,
+      "params": [
+        {
+          "name": "bundle",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "opts",
+          "ts_type": "unknown",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "bundleDebugId",
+      "file": "verify-release-bundle.mjs",
+      "line": 89,
+      "params": [
+        {
+          "name": "bundle",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "sourceMapDebugId",
+      "file": "verify-release-bundle.mjs",
+      "line": 98,
+      "params": [
+        {
+          "name": "sourceMap",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkDebugId",
+      "file": "verify-release-bundle.mjs",
+      "line": 117,
+      "params": [
+        {
+          "name": "bundle",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sourceMap",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "dsnProjectId",
+      "file": "verify-release-bundle.mjs",
+      "line": 134,
+      "params": [
+        {
+          "name": "dsn",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "checkAppConfig",
+      "file": "verify-release-bundle.mjs",
+      "line": 140,
+      "params": [
+        {
+          "name": "configJson",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "expectedVersion",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

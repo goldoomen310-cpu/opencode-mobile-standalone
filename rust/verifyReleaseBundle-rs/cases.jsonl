@@ -1,0 +1,525 @@
+{"fn":"checkBundle","args":[true,{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x",{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],"x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,{"$undefined":true}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true,null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x","x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},{"$undefined":true}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,"x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,"x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},"x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},"x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true,0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x",null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x",{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,{"$undefined":true}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x",{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x",[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x",0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],"x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true,true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],{"$undefined":true}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x",true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true,["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],{"$undefined":true}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true,"x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true,{"$undefined":true}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},{"$undefined":true}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},0],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x",{"$undefined":true}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x",["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},{"$undefined":true}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true,{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true,{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true,[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},"x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{},{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,null],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[0,["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[true],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[],{}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[null,{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],{"a":{"b":"c"}}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[["a",1],["a",1]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"a":"b"},[]],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["X","x"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["x","X"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[[3,1,2],{"a":"b"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"bundleDebugId","args":[[]],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[0],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[true],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[{}],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":["x"],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[null],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[["a",1]],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[["a",1]],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[0],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[{}],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[[]],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[null],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[true],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["x"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":"b"},{}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[true,null],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[0,true],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":"b"},{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[],null],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[null,{}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[null,"x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[["a",1],"x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{},{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[null,{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[null,["a",1]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[true,0],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[0,{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":"b"},0],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[0,[]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{},{"a":{"b":"c"}}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[true,{}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},["a",1]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[true,[]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[["a",1],[]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[["a",1],0],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":"b"},[]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x",true],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[true,"x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{},null],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{},0],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},true],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":"b"},null],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[["a",1],{"a":{"b":"c"}}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[0,null],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[["a",1],{}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x",["a",1]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[["a",1],true],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[null,null],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[["a",1],null],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[true,{"a":{"b":"c"}}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[null,0],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[],{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[],{"a":{"b":"c"}}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[true,{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[["a",1],["a",1]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x",{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{},"x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[null,{"a":{"b":"c"}}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{},true],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[0,0],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},null],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[true,["a",1]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[0,{"a":{"b":"c"}}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[true,true],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[],{}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},"x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[null,[]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x",0],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":"b"},["a",1]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[["a",1],{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":"b"},"x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{},{}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},0],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{},[]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[],true],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x",{}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{},["a",1]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x",[]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x",{"a":{"b":"c"}}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x","x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},[]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[],0],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[0,["a",1]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[0,{}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},{}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[],["a",1]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":"b"},true],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[0,"x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x",null],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[null,true],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[],"x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[],[]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["X","x"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["x","X"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[[3,1,2],{"a":"b"}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":[{"a":{"b":"c"}},[3,1,2]],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"dsnProjectId","args":[[]],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[true],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":["x"],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[{"a":{"b":"c"}}],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[{}],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[null],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[0],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[{"a":"b"}],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[["a",1]],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[[3,1,2]],"ok":null,"post":true}
+{"fn":"checkAppConfig","args":["x",{"a":{"b":"c"}}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{},true],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{},[]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":{"b":"c"}},true],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":"b"},{}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":{"b":"c"}},{}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[null,{"a":"b"}],"ok":["bundle app.config version undefined, expected [object Object]"],"post":true}
+{"fn":"checkAppConfig","args":["x",["a",1]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{},["a",1]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[0,null],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[0,{}],"ok":["bundle app.config version undefined, expected [object Object]"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":"b"},true],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[[],{"a":{"b":"c"}}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":{"b":"c"}},null],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[[],{"a":"b"}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[["a",1],{}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[[],"x"],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[0,true],"ok":["bundle app.config version undefined, expected true"],"post":true}
+{"fn":"checkAppConfig","args":[[],null],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[["a",1],{"a":{"b":"c"}}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":{"b":"c"}},{"a":"b"}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[null,["a",1]],"ok":["bundle app.config version undefined, expected a,1"],"post":true}
+{"fn":"checkAppConfig","args":[0,{"a":"b"}],"ok":["bundle app.config version undefined, expected [object Object]"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":{"b":"c"}},0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[0,"x"],"ok":["bundle app.config version undefined, expected x"],"post":true}
+{"fn":"checkAppConfig","args":["x",true],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":"b"},"x"],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{},{"a":"b"}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":{"b":"c"}},{"a":{"b":"c"}}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":{"b":"c"}},["a",1]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":"b"},["a",1]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[true,{}],"ok":["bundle app.config version undefined, expected [object Object]"],"post":true}
+{"fn":"checkAppConfig","args":["x",{}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":"b"},{"a":"b"}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["x",{"a":"b"}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[[],{}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[true,null],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[{},0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[{"a":"b"},[]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{},"x"],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":"b"},{"a":{"b":"c"}}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[null,0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[true,{"a":{"b":"c"}}],"ok":["bundle app.config version undefined, expected [object Object]"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":{"b":"c"}},[]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[null,"x"],"ok":["bundle app.config version undefined, expected x"],"post":true}
+{"fn":"checkAppConfig","args":[true,"x"],"ok":["bundle app.config version undefined, expected x"],"post":true}
+{"fn":"checkAppConfig","args":[true,{"a":"b"}],"ok":["bundle app.config version undefined, expected [object Object]"],"post":true}
+{"fn":"checkAppConfig","args":[["a",1],0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[0,0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[[],[]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"a":{"b":"c"}},"x"],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["x",null],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[["a",1],{"a":"b"}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[null,true],"ok":["bundle app.config version undefined, expected true"],"post":true}
+{"fn":"checkAppConfig","args":[true,0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[{"a":"b"},0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[true,[]],"ok":["bundle app.config version undefined, expected "],"post":true}
+{"fn":"checkAppConfig","args":[["a",1],[]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["x","x"],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[["a",1],["a",1]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[0,{"a":{"b":"c"}}],"ok":["bundle app.config version undefined, expected [object Object]"],"post":true}
+{"fn":"checkAppConfig","args":[["a",1],null],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[{"a":"b"},null],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[[],0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[null,{}],"ok":["bundle app.config version undefined, expected [object Object]"],"post":true}
+{"fn":"checkAppConfig","args":[true,true],"ok":["bundle app.config version undefined, expected true"],"post":true}
+{"fn":"checkAppConfig","args":[[],true],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["x",[]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{},null],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[null,{"a":{"b":"c"}}],"ok":["bundle app.config version undefined, expected [object Object]"],"post":true}
+{"fn":"checkAppConfig","args":[0,["a",1]],"ok":["bundle app.config version undefined, expected a,1"],"post":true}
+{"fn":"checkAppConfig","args":[null,[]],"ok":["bundle app.config version undefined, expected "],"post":true}
+{"fn":"checkAppConfig","args":[null,null],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[true,["a",1]],"ok":["bundle app.config version undefined, expected a,1"],"post":true}
+{"fn":"checkAppConfig","args":[{},{"a":{"b":"c"}}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[["a",1],"x"],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[0,[]],"ok":["bundle app.config version undefined, expected "],"post":true}
+{"fn":"checkAppConfig","args":["x",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":[["a",1],true],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{},{}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[[],["a",1]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["x","X"],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6},{"a":{"b":"c"}}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7},{"a":{"b":"c"}}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":[[3,1,2],{"a":{"b":"c"}}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["x",{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["x",{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["x",[3,1,2]],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkBundle","args":["transport-noise new-fingerprint-cap hourly-cap always-send connect (?:timeout noise.dropped_since_last https://abcdef0123456789@o123.ingest.sentry.io/456"],"ok":[],"post":true}
+{"fn":"checkBundle","args":["nothing here"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["transport-noise https://abcdef0123456789@o.ingest.us/999",{"expectedProjectId":"456"}],"ok":["noise gate missing from bundle — absent markers: new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","bundled DSN points at project 999, expected 456"],"post":true}
+{"fn":"checkBundle","args":["transport-noise https://abcdef0123456789@o.ingest.us/999",{"expectedProjectId":999}],"ok":["noise gate missing from bundle — absent markers: new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last"],"post":true}
+{"fn":"checkBundle","args":["transport-noise https://ABCDEF0123456789@o.ingest.us/999"],"ok":["noise gate missing from bundle — absent markers: new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":["https://short@o.ingest.us/1"],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last","no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"bundleDebugId","args":["xx sentry-dbid-123E4567-E89B-12D3-A456-426614174000 yy"],"ok":"123e4567-e89b-12d3-a456-426614174000","post":true}
+{"fn":"bundleDebugId","args":["sentry-dbid-not-a-uuid"],"ok":null,"post":true}
+{"fn":"bundleDebugId","args":["sentry-dbid-123456789-e89b-12d3-a456-426614174000"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\": \"123E4567-E89B-12D3-A456-426614174000\"}"],"ok":"123e4567-e89b-12d3-a456-426614174000","post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"123e4567-e89b-12d3-a456-426614174000\"}"],"ok":"123e4567-e89b-12d3-a456-426614174000","post":true}
+{"fn":"sourceMapDebugId","args":["//# debugId=123E4567-E89B-12D3-A456-426614174000"],"ok":"123e4567-e89b-12d3-a456-426614174000","post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":1}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000 and \"debugId\": \"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\""],"ok":"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee","post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"123e4567-e89b-12d3-a456-426614174000\"}"],"ok":[],"post":true}
+{"fn":"checkDebugId","args":["no marker","no map id"],"ok":["no sentry-dbid-<uuid> marker in the shipped bundle — no Debug ID to symbolicate against","no Debug ID found in the release source map"],"post":true}
+{"fn":"dsnProjectId","args":["https://key@o.ingest.sentry.io/4511436292292608"],"ok":"4511436292292608","post":true}
+{"fn":"dsnProjectId","args":["https://key@o.ingest.sentry.io/4511436292292608/"],"ok":"4511436292292608","post":true}
+{"fn":"dsnProjectId","args":["  https://key@host/123  "],"ok":"123","post":true}
+{"fn":"dsnProjectId","args":["https://key@host/123//"],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[""],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[null],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[42],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":["no-slash-digits"],"ok":null,"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"0.4.29\"}","0.4.29"],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"0.4.28\"}","0.4.29"],"ok":["bundle app.config version 0.4.28, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["not json","0.4.29"],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":1}","1"],"ok":["bundle app.config version 1, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"1\"}",1],"ok":["bundle app.config version 1, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["null","x"],"ok":["bundle app.config version undefined, expected x"],"post":true}
+{"fn":"checkAppConfig","args":["{}",""],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"1\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["42","x"],"ok":["bundle app.config version undefined, expected x"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"0.4.14\"}","0.4.14"],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"0.4.13\"}","0.4.14"],"ok":["bundle app.config version 0.4.13, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{","0.4.14"],"ok":["base/assets/app.config is not valid JSON"],"post":true}
+{"fn":"checkAppConfig","args":["{",null],"ok":[],"post":true}
+{"fn":"checkBundle","args":[{"$buffer":[0,1,104,101,114,109,101,115,116,114,97,110,115,112,111,114,116,45,110,111,105,115,101,0,110,101,119,45,102,105,110,103,101,114,112,114,105,110,116,45,99,97,112,0,104,111,117,114,108,121,45,99,97,112,0,97,108,119,97,121,115,45,115,101,110,100,0,99,111,110,110,101,99,116,32,40,63,58,116,105,109,101,111,117,116,0,110,111,105,115,101,46,100,114,111,112,112,101,100,95,115,105,110,99,101,95,108,97,115,116,0,104,116,116,112,115,58,47,47,52,102,50,49,97,56,98,51,99,52,100,53,101,54,102,55,48,56,49,57,50,97,51,98,52,99,53,100,54,101,55,102,64,111,52,53,49,48,49,51,50,54,55,51,53,49,49,52,50,52,46,105,110,103,101,115,116,46,117,115,46,115,101,110,116,114,121,46,105,111,47,52,53,49,49,52,51,54,50,57,50,50,57,50,54,48,56]},{"expectedProjectId":"4511436292292608"}],"ok":[],"post":true}
+{"fn":"checkBundle","args":[{"$buffer":[104,101,114,109,101,115,104,116,116,112,115,58,47,47,52,102,50,49,97,56,98,51,99,52,100,53,101,54,102,55,48,56,49,57,50,97,51,98,52,99,53,100,54,101,55,102,64,111,52,53,49,48,49,51,50,54,55,51,53,49,49,52,50,52,46,105,110,103,101,115,116,46,117,115,46,115,101,110,116,114,121,46,105,111,47,52,53,49,49,52,51,54,50,57,50,50,57,50,54,48,56]},{"expectedProjectId":"4511436292292608"}],"ok":["noise gate missing from bundle — absent markers: transport-noise, new-fingerprint-cap, hourly-cap, always-send, connect (?:timeout, noise.dropped_since_last"],"post":true}
+{"fn":"checkBundle","args":[{"$buffer":[104,101,114,109,101,115,110,101,119,45,102,105,110,103,101,114,112,114,105,110,116,45,99,97,112,124,104,111,117,114,108,121,45,99,97,112,124,97,108,119,97,121,115,45,115,101,110,100,124,99,111,110,110,101,99,116,32,40,63,58,116,105,109,101,111,117,116,124,110,111,105,115,101,46,100,114,111,112,112,101,100,95,115,105,110,99,101,95,108,97,115,116,104,116,116,112,115,58,47,47,52,102,50,49,97,56,98,51,99,52,100,53,101,54,102,55,48,56,49,57,50,97,51,98,52,99,53,100,54,101,55,102,64,111,52,53,49,48,49,51,50,54,55,51,53,49,49,52,50,52,46,105,110,103,101,115,116,46,117,115,46,115,101,110,116,114,121,46,105,111,47,52,53,49,49,52,51,54,50,57,50,50,57,50,54,48,56]},{"expectedProjectId":"4511436292292608"}],"ok":["noise gate missing from bundle — absent markers: transport-noise"],"post":true}
+{"fn":"checkBundle","args":[{"$buffer":[104,101,114,109,101,115,116,114,97,110,115,112,111,114,116,45,110,111,105,115,101,124,110,101,119,45,102,105,110,103,101,114,112,114,105,110,116,45,99,97,112,124,104,111,117,114,108,121,45,99,97,112,124,97,108,119,97,121,115,45,115,101,110,100,124,99,111,110,110,101,99,116,32,40,63,58,116,105,109,101,111,117,116,124,110,111,105,115,101,46,100,114,111,112,112,101,100,95,115,105,110,99,101,95,108,97,115,116]},{"expectedProjectId":"4511436292292608"}],"ok":["no Sentry DSN baked into the bundle — telemetry would be a silent no-op"],"post":true}
+{"fn":"checkBundle","args":[{"$buffer":[0,1,104,101,114,109,101,115,116,114,97,110,115,112,111,114,116,45,110,111,105,115,101,0,110,101,119,45,102,105,110,103,101,114,112,114,105,110,116,45,99,97,112,0,104,111,117,114,108,121,45,99,97,112,0,97,108,119,97,121,115,45,115,101,110,100,0,99,111,110,110,101,99,116,32,40,63,58,116,105,109,101,111,117,116,0,110,111,105,115,101,46,100,114,111,112,112,101,100,95,115,105,110,99,101,95,108,97,115,116,0,104,116,116,112,115,58,47,47,52,102,50,49,97,56,98,51,99,52,100,53,101,54,102,55,48,56,49,57,50,97,51,98,52,99,53,100,54,101,55,102,64,111,52,53,49,48,49,51,50,54,55,51,53,49,49,52,50,52,46,105,110,103,101,115,116,46,117,115,46,115,101,110,116,114,121,46,105,111,47,57,57,57,57,57,57,57,57,57,57]},{"expectedProjectId":"4511436292292608"}],"ok":["bundled DSN points at project 9999999999, expected 4511436292292608"],"post":true}
+{"fn":"checkBundle","args":[{"$buffer":[0,1,104,101,114,109,101,115,116,114,97,110,115,112,111,114,116,45,110,111,105,115,101,0,110,101,119,45,102,105,110,103,101,114,112,114,105,110,116,45,99,97,112,0,104,111,117,114,108,121,45,99,97,112,0,97,108,119,97,121,115,45,115,101,110,100,0,99,111,110,110,101,99,116,32,40,63,58,116,105,109,101,111,117,116,0,110,111,105,115,101,46,100,114,111,112,112,101,100,95,115,105,110,99,101,95,108,97,115,116,0,104,116,116,112,115,58,47,47,52,102,50,49,97,56,98,51,99,52,100,53,101,54,102,55,48,56,49,57,50,97,51,98,52,99,53,100,54,101,55,102,64,111,52,53,49,48,49,51,50,54,55,51,53,49,49,52,50,52,46,105,110,103,101,115,116,46,117,115,46,115,101,110,116,114,121,46,105,111,47,52,53,49,49,52,51,54,50,57,50,50,57,50,54,48,56]},{}],"ok":[],"post":true}
+{"fn":"dsnProjectId","args":["https://4f21a8b3c4d5e6f708192a3b4c5d6e7f@o4510132673511424.ingest.us.sentry.io/4511436292292608"],"ok":"4511436292292608","post":true}
+{"fn":"dsnProjectId","args":["https://4f21a8b3c4d5e6f708192a3b4c5d6e7f@o4510132673511424.ingest.us.sentry.io/4511436292292608/"],"ok":"4511436292292608","post":true}
+{"fn":"dsnProjectId","args":[""],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":[{"$undefined":true}],"ok":null,"post":true}
+{"fn":"dsnProjectId","args":["not-a-dsn"],"ok":null,"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"héllo wörld\"}","0.4.29"],"ok":["bundle app.config version héllo wörld, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":-7}","1"],"ok":["bundle app.config version -7, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"héllo wörld\"}",1],"ok":["bundle app.config version héllo wörld, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"héllo wörld\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"héllo wörld\"}","0.4.14"],"ok":["bundle app.config version héllo wörld, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"👍🏽 thumbs\"}","0.4.29"],"ok":["bundle app.config version 👍🏽 thumbs, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":-1}","1"],"ok":["bundle app.config version -1, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"👍🏽 thumbs\"}",1],"ok":["bundle app.config version 👍🏽 thumbs, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"👍🏽 thumbs\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"👍🏽 thumbs\"}","0.4.14"],"ok":["bundle app.config version 👍🏽 thumbs, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"日本語\"}","0.4.29"],"ok":["bundle app.config version 日本語, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":0}","1"],"ok":["bundle app.config version 0, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"日本語\"}",1],"ok":["bundle app.config version 日本語, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"日本語\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"日本語\"}","0.4.14"],"ok":["bundle app.config version 日本語, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"\"}","0.4.29"],"ok":["bundle app.config version , expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":2147483648}","1"],"ok":["bundle app.config version 2147483648, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"\"}",1],"ok":["bundle app.config version , expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"\"}","0.4.14"],"ok":["bundle app.config version , expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"é\"}","0.4.29"],"ok":["bundle app.config version é, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":-2147483649}","1"],"ok":["bundle app.config version -2147483649, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"é\"}",1],"ok":["bundle app.config version é, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"é\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"é\"}","0.4.14"],"ok":["bundle app.config version é, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"İstanbul\"}","0.4.29"],"ok":["bundle app.config version İstanbul, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":9007199254740993}","1"],"ok":["bundle app.config version 9007199254740992, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"İstanbul\"}",1],"ok":["bundle app.config version İstanbul, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"İstanbul\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"İstanbul\"}","0.4.14"],"ok":["bundle app.config version İstanbul, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"straße\"}","0.4.29"],"ok":["bundle app.config version straße, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":9223372036854775807}","1"],"ok":["bundle app.config version 9223372036854776000, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"straße\"}",1],"ok":["bundle app.config version straße, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"straße\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"straße\"}","0.4.14"],"ok":["bundle app.config version straße, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"ılık ırmak\"}","0.4.29"],"ok":["bundle app.config version ılık ırmak, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":-9223372036854775808}","1"],"ok":["bundle app.config version -9223372036854776000, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"ılık ırmak\"}",1],"ok":["bundle app.config version ılık ırmak, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"ılık ırmak\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"ılık ırmak\"}","0.4.14"],"ok":["bundle app.config version ılık ırmak, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"👨‍👩‍👧 family\"}","0.4.29"],"ok":["bundle app.config version 👨‍👩‍👧 family, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":-7.5}","1"],"ok":["bundle app.config version -7.5, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"👨‍👩‍👧 family\"}",1],"ok":["bundle app.config version 👨‍👩‍👧 family, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"👨‍👩‍👧 family\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"👨‍👩‍👧 family\"}","0.4.14"],"ok":["bundle app.config version 👨‍👩‍👧 family, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a b\"}","0.4.29"],"ok":["bundle app.config version a b, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":0.1}","1"],"ok":["bundle app.config version 0.1, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a b\"}",1],"ok":["bundle app.config version a b, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a b\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a b\"}","0.4.14"],"ok":["bundle app.config version a b, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"ΣΊΣΥΦΟΣ\"}","0.4.29"],"ok":["bundle app.config version ΣΊΣΥΦΟΣ, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":0.30000000000000004}","1"],"ok":["bundle app.config version 0.30000000000000004, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"ΣΊΣΥΦΟΣ\"}",1],"ok":["bundle app.config version ΣΊΣΥΦΟΣ, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"ΣΊΣΥΦΟΣ\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"ΣΊΣΥΦΟΣ\"}","0.4.14"],"ok":["bundle app.config version ΣΊΣΥΦΟΣ, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a😀b\"}","0.4.29"],"ok":["bundle app.config version a😀b, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":1e+21}","1"],"ok":["bundle app.config version 1e+21, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a😀b\"}",1],"ok":["bundle app.config version a😀b, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a😀b\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a😀b\"}","0.4.14"],"ok":["bundle app.config version a😀b, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"﻿bom\"}","0.4.29"],"ok":["bundle app.config version ﻿bom, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":1e-7}","1"],"ok":["bundle app.config version 1e-7, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"﻿bom\"}",1],"ok":["bundle app.config version ﻿bom, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"﻿bom\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"﻿bom\"}","0.4.14"],"ok":["bundle app.config version ﻿bom, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a²b x½ y①\"}","0.4.29"],"ok":["bundle app.config version a²b x½ y①, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":5e-324}","1"],"ok":["bundle app.config version 5e-324, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a²b x½ y①\"}",1],"ok":["bundle app.config version a²b x½ y①, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a²b x½ y①\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a²b x½ y①\"}","0.4.14"],"ok":["bundle app.config version a²b x½ y①, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"aⅠb Ⅻ\"}","0.4.29"],"ok":["bundle app.config version aⅠb Ⅻ, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":1.7976931348623157e+308}","1"],"ok":["bundle app.config version 1.7976931348623157e+308, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"aⅠb Ⅻ\"}",1],"ok":["bundle app.config version aⅠb Ⅻ, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"aⅠb Ⅻ\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"aⅠb Ⅻ\"}","0.4.14"],"ok":["bundle app.config version aⅠb Ⅻ, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a𐐀b 𝐀bc\"}","0.4.29"],"ok":["bundle app.config version a𐐀b 𝐀bc, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":9007199254740992.0}","1"],"ok":["bundle app.config version 9007199254740992, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a𐐀b 𝐀bc\"}",1],"ok":["bundle app.config version a𐐀b 𝐀bc, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a𐐀b 𝐀bc\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"a𐐀b 𝐀bc\"}","0.4.14"],"ok":["bundle app.config version a𐐀b 𝐀bc, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"कि ٣٤\"}","0.4.29"],"ok":["bundle app.config version कि ٣٤, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":null}","1"],"ok":["bundle app.config version null, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"कि ٣٤\"}",1],"ok":["bundle app.config version कि ٣٤, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"कि ٣٤\"}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":\"कि ٣٤\"}","0.4.14"],"ok":["bundle app.config version कि ٣٤, expected 0.4.14"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":null}","0.4.29"],"ok":["bundle app.config version null, expected 0.4.29"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":null}",1],"ok":["bundle app.config version null, expected 1"],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":null}",0],"ok":[],"post":true}
+{"fn":"checkAppConfig","args":["{\"version\":null}","0.4.14"],"ok":["bundle app.config version null, expected 0.4.14"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"héllo wörld\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"👍🏽 thumbs\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"日本語\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"é\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"İstanbul\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"straße\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"ılık ırmak\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"👨‍👩‍👧 family\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"a b\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"ΣΊΣΥΦΟΣ\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"a😀b\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"﻿bom\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"a²b x½ y①\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"aⅠb Ⅻ\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"a𐐀b 𝐀bc\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":\"कि ٣٤\"}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"checkDebugId","args":["sentry-dbid-123E4567-E89B-12D3-A456-426614174000","{\"debug_id\":null}"],"ok":["no Debug ID found in the release source map"],"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"héllo wörld\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"héllo wörld\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":-7}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"👍🏽 thumbs\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"👍🏽 thumbs\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":-1}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"日本語\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"日本語\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":0}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":2147483648}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"é\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"é\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":-2147483649}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"İstanbul\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"İstanbul\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":9007199254740993}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"straße\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"straße\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":9223372036854775807}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"ılık ırmak\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"ılık ırmak\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":-9223372036854775808}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"👨‍👩‍👧 family\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"👨‍👩‍👧 family\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":-7.5}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"a b\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"a b\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":0.1}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"ΣΊΣΥΦΟΣ\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"ΣΊΣΥΦΟΣ\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":0.30000000000000004}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"a😀b\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"a😀b\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":1e+21}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"﻿bom\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"﻿bom\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":1e-7}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"a²b x½ y①\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"a²b x½ y①\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":5e-324}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"aⅠb Ⅻ\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"aⅠb Ⅻ\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":1.7976931348623157e+308}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"a𐐀b 𝐀bc\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"a𐐀b 𝐀bc\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":9007199254740992.0}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":\"कि ٣٤\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":\"कि ٣٤\"}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"version\":null}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debugId\":null}"],"ok":null,"post":true}
+{"fn":"sourceMapDebugId","args":["{\"debug_id\":null}"],"ok":null,"post":true}
