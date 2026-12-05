@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "status-labels.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "status-labels-rs",
+  "exports": [
+    {
+      "name": "statusFromPart",
+      "file": "status-labels.ts",
+      "line": 19,
+      "params": [
+        {
+          "name": "part",
+          "ts_type": "{ type?: unknown; tool?: unknown }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}

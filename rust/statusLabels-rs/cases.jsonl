@@ -1,0 +1,30 @@
+{"fn":"statusFromPart","args":[{"type":"reasoning"}],"ok":"Thinking...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"read"}],"ok":"Gathering context...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"bash"}],"ok":"Running command...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"unknowntool"}],"ok":"Running unknowntool...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":""}],"ok":"Working...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool"}],"ok":"Working...","post":true}
+{"fn":"statusFromPart","args":[{"type":"text"}],"ok":"Writing...","post":true}
+{"fn":"statusFromPart","args":[{"type":"other"}],"ok":"Working...","post":true}
+{"fn":"statusFromPart","args":[{}],"ok":"Working...","post":true}
+{"fn":"statusFromPart","args":[null],"error":"Cannot read properties of null (reading 'type')","error_type":"TypeError","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":42}],"ok":"Running 42...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":{}}],"ok":"Running [object Object]...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"grep"}],"ok":"Searching codebase...","post":true}
+{"fn":"statusFromPart","args":[{"type":"reasoning"}],"ok":"Thinking...","post":true}
+{"fn":"statusFromPart","args":[{"type":"text"}],"ok":"Writing...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"grep"}],"ok":"Searching codebase...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"bash"}],"ok":"Running command...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"edit"}],"ok":"Making edits...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"list"}],"ok":"Searching codebase...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"glob"}],"ok":"Searching codebase...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"write"}],"ok":"Making edits...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"apply_patch"}],"ok":"Making edits...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"frobnicate"}],"ok":"Running frobnicate...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool"}],"ok":"Working...","post":true}
+{"fn":"statusFromPart","args":[{"type":"file"}],"ok":"Working...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"read"}],"ok":"Gathering context...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"webfetch"}],"ok":"Searching web...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"task"}],"ok":"Delegating...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"todowrite"}],"ok":"Planning...","post":true}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"todoread"}],"ok":"Planning...","post":true}

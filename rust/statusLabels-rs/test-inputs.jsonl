@@ -1,0 +1,17 @@
+{"fn":"statusFromPart","args":[{"type":"reasoning"}]}
+{"fn":"statusFromPart","args":[{"type":"text"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"grep"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"bash"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"edit"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"list"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"glob"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"write"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"apply_patch"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"frobnicate"}]}
+{"fn":"statusFromPart","args":[{"type":"tool"}]}
+{"fn":"statusFromPart","args":[{"type":"file"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"read"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"webfetch"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"task"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"todowrite"}]}
+{"fn":"statusFromPart","args":[{"type":"tool","tool":"todoread"}]}
