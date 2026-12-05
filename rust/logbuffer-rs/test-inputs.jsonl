@@ -1,0 +1,2 @@
+{"fn":"formatLogLines","args":[[{"ts":1767323045678,"level":"info","tag":"net","message":"hello"},{"ts":1767323046000,"level":"error","tag":"db","message":"boom"}]]}
+{"fn":"formatLogLines","args":[[]]}

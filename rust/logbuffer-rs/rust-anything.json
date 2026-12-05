@@ -1,0 +1,44 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "logbuffer.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "logbuffer-rs",
+  "exports": [
+    {
+      "name": "formatLogLines",
+      "file": "logbuffer.ts",
+      "line": 47,
+      "params": [
+        {
+          "name": "entries",
+          "ts_type": "LogEntry[]",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "getLogEntries",
+      "file": "logbuffer.ts",
+      "line": 43,
+      "reason": "module-level ring buffer state stays in JS"
+    },
+    {
+      "name": "clearLog",
+      "file": "logbuffer.ts",
+      "line": 56,
+      "reason": "module-level ring buffer state stays in JS"
+    }
+  ],
+  "end_state": "replace"
+}

@@ -1,0 +1,12 @@
+{"fn":"formatLogLines","args":[[]],"ok":"","post":true}
+{"fn":"formatLogLines","args":[[{"ts":0,"level":"info","tag":"app","message":"hello"}]],"ok":"00:00:00.000 INFO  [app] hello","post":true}
+{"fn":"formatLogLines","args":[[{"ts":1784721600123,"level":"error","tag":"net","message":"boom"}]],"ok":"12:00:00.123 ERROR [net] boom","post":true}
+{"fn":"formatLogLines","args":[[{"ts":-1,"level":"debug","tag":"t","message":"m"}]],"ok":"23:59:59.999 DEBUG [t] m","post":true}
+{"fn":"formatLogLines","args":[[{"ts":{"$num":"NaN"},"level":"info","tag":"t","message":"m"}]],"error":"Invalid time value","error_type":"RangeError","post":true}
+{"fn":"formatLogLines","args":[[{"ts":0,"level":42,"tag":"t","message":"m"}]],"error":"e.level.toUpperCase is not a function","error_type":"TypeError","post":true}
+{"fn":"formatLogLines","args":[[null]],"error":"Cannot read properties of null (reading 'ts')","error_type":"TypeError","post":true}
+{"fn":"formatLogLines","args":[[{"ts":0,"level":"warn","tag":5,"message":7}]],"ok":"00:00:00.000 WARN  [5] 7","post":true}
+{"fn":"formatLogLines","args":[[{"ts":86399999,"level":"error","tag":"x","message":"a"},{"ts":86400000,"level":"info","tag":"y","message":"b"}]],"ok":"23:59:59.999 ERROR [x] a\n00:00:00.000 INFO  [y] b","post":true}
+{"fn":"formatLogLines","args":[[{"ts":1000,"level":"warning","tag":"longlevel","message":"z"}]],"ok":"00:00:01.000 WARNING [longlevel] z","post":true}
+{"fn":"formatLogLines","args":[[{"ts":1767323045678,"level":"info","tag":"net","message":"hello"},{"ts":1767323046000,"level":"error","tag":"db","message":"boom"}]],"ok":"03:04:05.678 INFO  [net] hello\n03:04:06.000 ERROR [db] boom","post":true}
+{"fn":"formatLogLines","args":[[]],"ok":"","post":true}
