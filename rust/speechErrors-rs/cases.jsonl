@@ -1,0 +1,8 @@
+{"fn":"isBenignSpeechError","args":["no-speech"],"ok":true,"post":true}
+{"fn":"isBenignSpeechError","args":["aborted"],"ok":true,"post":true}
+{"fn":"isBenignSpeechError","args":["NETWORK"],"ok":false,"post":true}
+{"fn":"isBenignSpeechError","args":[null],"ok":false,"post":true}
+{"fn":"isBenignSpeechError","args":[""],"ok":false,"post":true}
+{"fn":"isBenignSpeechError","args":[{"$undefined":true}],"ok":false,"post":true}
+{"fn":"isBenignSpeechError","args":["no-speech "],"ok":false,"post":true}
+{"fn":"isBenignSpeechError","args":[],"ok":false,"post":true}

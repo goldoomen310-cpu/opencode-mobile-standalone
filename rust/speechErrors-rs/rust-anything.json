@@ -1,0 +1,31 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "speech-errors.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "speech-errors-rs",
+  "exports": [
+    {
+      "name": "isBenignSpeechError",
+      "file": "speech-errors.ts",
+      "line": 12,
+      "params": [
+        {
+          "name": "code",
+          "ts_type": "string | undefined",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
