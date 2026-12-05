@@ -1,0 +1,37 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\components\\chat",
+  "unit": "diff-compute.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "diff-compute-rs",
+  "exports": [
+    {
+      "name": "computeDiff",
+      "file": "diff-compute.ts",
+      "line": 34,
+      "params": [
+        {
+          "name": "before",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "after",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "DiffLine[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "replace"
+}
