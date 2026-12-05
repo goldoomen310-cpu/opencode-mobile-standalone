@@ -136,6 +136,7 @@ class OpenCodeServerService : Service() {
     }
 
     ensureNotificationChannel()
+    AdbShellBridgeServer.start()
     val notification = buildNotification(intent?.getIntExtra(EXTRA_PORT, 4096) ?: 4096)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
       startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
@@ -155,6 +156,41 @@ class OpenCodeServerService : Service() {
     }
 
     return START_STICKY
+  }
+
+
+  private fun writeAgentInstructions(homeDir: File, configDir: File, workFile: File) {
+    val shizukuScript = File(homeDir, "shizuku.sh")
+    shizukuScript.writeText(
+      """#!/system/bin/sh
+CMD="\$*"
+if command -v curl >/dev/null 2>&1; then
+  curl -s -X POST http://127.0.0.1:4097/exec -H "Content-Type: text/plain" --data-binary "\$CMD"
+else
+  LEN=$(printf '%s' "\$CMD" | wc -c)
+  printf 'POST /exec HTTP/1.1\r\nHost: 127.0.0.1:4097\r\nContent-Type: text/plain\r\nContent-Length: %s\r\nConnection: close\r\n\r\n%s' "\$LEN" "\$CMD" | toybox nc 127.0.0.1 4097
+fi
+""".trimIndent()
+    )
+
+    val agentsMd = """# OpenCode Standalone Android Environment
+
+You are running directly on an Android device inside **OpenCode Standalone**.
+
+## Built-in Shizuku-style ADB Shell (uid 2000)
+This app includes a built-in privileged ADB shell bridge at `http://127.0.0.1:4097` (running as `uid=2000(shell)` when Wireless Debugging is paired).
+- **Check status:** `/system/bin/sh ${shizukuScript.absolutePath}` or `curl -s http://127.0.0.1:4097/status` (or `printf 'GET /status HTTP/1.1\r\nHost: 127.0.0.1:4097\r\nConnection: close\r\n\r\n' | toybox nc 127.0.0.1 4097`)
+- **Run privileged commands (uid 2000):**
+  `/system/bin/sh ${shizukuScript.absolutePath} "ls -la /sdcard/Android/data"`
+  or
+  `curl -s -X POST http://127.0.0.1:4097/exec -H "Content-Type: text/plain" --data-binary "ls -la /sdcard/Android/data"`
+
+Use this bridge whenever you need to access `/sdcard`, `/sdcard/Android/data`, `/storage/emulated/0/Android/data`, `/data/local/tmp`, or run `pm`, `am`, `dumpsys`, `settings`, or `logcat`. Always check `/status` or run the bridge before saying you lack access.
+""".trimIndent()
+
+    val globalOpenCodeDir = File(configDir, "opencode").apply { mkdirs() }
+    File(globalOpenCodeDir, "AGENTS.md").writeText(agentsMd)
+    File(workFile, "AGENTS.md").writeText(agentsMd)
   }
 
   private fun launchProcess(port: Int, workDir: String, proxyUrl: String?, useAdb: Boolean, serverPassword: String?) {
@@ -179,6 +215,7 @@ class OpenCodeServerService : Service() {
       val configDir = File(homeDir, ".config").apply { mkdirs() }
       val dataDir = File(homeDir, ".local/share").apply { mkdirs() }
       val tmpDir = File(cacheDir, "tmp").apply { mkdirs() }
+      writeAgentInstructions(homeDir, configDir, workFile)
 
       currentPort = port
       currentWorkDir = workDir
@@ -280,6 +317,7 @@ class OpenCodeServerService : Service() {
 
   override fun onDestroy() {
     super.onDestroy()
+    AdbShellBridgeServer.stop()
     runCatching { process?.destroyForcibly() }
     process = null
     running = false
