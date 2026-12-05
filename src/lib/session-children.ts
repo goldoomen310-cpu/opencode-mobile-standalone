@@ -21,10 +21,17 @@ export type ChildStatus = "running" | "done" | "idle" | "failed"
 // rows of the grandparent. Newest-first by time.updated, same sort as
 // normalizeSessions in session-list.ts.
 export function selectChildren(all: Session[], parentID: string): Session[] {
+  return selectChildrenValue(all, parentID) as Session[]
+}
+
+/** Untyped core of selectChildren, split out for the Rust port. */
+export function selectChildrenValue(all: unknown, parentID: unknown): unknown[] {
   if (!Array.isArray(all) || !parentID) return []
+  const updatedOf = (s: unknown): number =>
+    Number((s as { time?: { updated?: unknown } } | null)?.time?.updated ?? 0)
   return all
-    .filter((s) => s?.parentID === parentID)
-    .sort((a, b) => (b.time?.updated ?? 0) - (a.time?.updated ?? 0))
+    .filter((s) => (s as { parentID?: unknown } | null)?.parentID === parentID)
+    .sort((a, b) => updatedOf(b) - updatedOf(a))
 }
 
 // Checked in this order (design §3):
@@ -43,10 +50,20 @@ export function deriveChildStatus(
   sessionStatus: Record<string, ChildSessionStatus>,
   sessionErrors: Record<string, string>,
 ): ChildStatus {
-  if (sessionErrors[child.id]) return "failed"
-  const status = sessionStatus[child.id]?.type
+  return deriveChildStatusValue(child, sessionStatus, sessionErrors) as ChildStatus
+}
+
+/** Untyped core of deriveChildStatus, split out for the Rust port. */
+export function deriveChildStatusValue(
+  child: unknown,
+  sessionStatus: unknown,
+  sessionErrors: unknown,
+): string {
+  const id = String((child as { id?: unknown }).id)
+  if ((sessionErrors as Record<string, unknown>)[id]) return "failed"
+  const status = (sessionStatus as Record<string, { type?: unknown }>)[id]?.type
   if (status === "busy" || status === "retry") return "running"
-  if (child.time?.idle != null || status === "idle") return "done"
+  if ((child as { time?: { idle?: unknown } | null }).time?.idle != null || status === "idle") return "done"
   return "idle"
 }
 
@@ -68,11 +85,20 @@ export function summarizeChildren(
   sessionStatus: Record<string, ChildSessionStatus>,
   sessionErrors: Record<string, string>,
 ): ChildSummary {
-  const summary: ChildSummary = { total: 0, running: 0, done: 0, failed: 0, idle: 0, worst: "none" }
+  return summarizeChildrenValue(children, sessionStatus, sessionErrors) as ChildSummary
+}
+
+/** Untyped core of summarizeChildren, split out for the Rust port. */
+export function summarizeChildrenValue(
+  children: unknown,
+  sessionStatus: unknown,
+  sessionErrors: unknown,
+): { total: number; running: number; done: number; failed: number; idle: number; worst: string } {
+  const summary = { total: 0, running: 0, done: 0, failed: 0, idle: 0, worst: "none" }
   if (!Array.isArray(children)) return summary
   summary.total = children.length
   for (const child of children) {
-    summary[deriveChildStatus(child, sessionStatus, sessionErrors)] += 1
+    summary[deriveChildStatusValue(child, sessionStatus, sessionErrors) as keyof typeof summary] += 1
   }
   if (summary.failed > 0) summary.worst = "failed"
   else if (summary.running > 0) summary.worst = "running"

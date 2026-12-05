@@ -1,0 +1,116 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "session-children.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "session-children-rs",
+  "exports": [
+    {
+      "name": "selectChildrenValue",
+      "file": "session-children.ts",
+      "line": 28,
+      "params": [
+        {
+          "name": "all",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "parentID",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "deriveChildStatusValue",
+      "file": "session-children.ts",
+      "line": 57,
+      "params": [
+        {
+          "name": "child",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sessionStatus",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sessionErrors",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "summarizeChildrenValue",
+      "file": "session-children.ts",
+      "line": 92,
+      "params": [
+        {
+          "name": "children",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sessionStatus",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "sessionErrors",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ total: number; running: number; done: number; failed: number; idle: number; worst: string }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "selectChildren",
+      "file": "session-children.ts",
+      "line": 23,
+      "reason": "uses `Session`, which mentions `Carried`, a class or library type"
+    },
+    {
+      "name": "deriveChildStatus",
+      "file": "session-children.ts",
+      "line": 48,
+      "reason": "uses `Session`, which mentions `Carried`, a class or library type"
+    },
+    {
+      "name": "summarizeChildren",
+      "file": "session-children.ts",
+      "line": 83,
+      "reason": "uses `Session`, which mentions `Carried`, a class or library type"
+    }
+  ],
+  "end_state": "replace"
+}
