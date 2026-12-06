@@ -94,11 +94,18 @@ export function summarizeChildrenValue(
   sessionStatus: unknown,
   sessionErrors: unknown,
 ): { total: number; running: number; done: number; failed: number; idle: number; worst: string } {
-  const summary = { total: 0, running: 0, done: 0, failed: 0, idle: 0, worst: "none" }
+  const summary: { total: number; running: number; done: number; failed: number; idle: number; worst: string } = {
+    total: 0,
+    running: 0,
+    done: 0,
+    failed: 0,
+    idle: 0,
+    worst: "none",
+  }
   if (!Array.isArray(children)) return summary
   summary.total = children.length
   for (const child of children) {
-    summary[deriveChildStatusValue(child, sessionStatus, sessionErrors) as keyof typeof summary] += 1
+    summary[deriveChildStatusValue(child, sessionStatus, sessionErrors) as "running" | "done" | "failed" | "idle"] += 1
   }
   if (summary.failed > 0) summary.worst = "failed"
   else if (summary.running > 0) summary.worst = "running"

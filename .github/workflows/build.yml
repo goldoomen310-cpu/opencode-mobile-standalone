@@ -205,7 +205,7 @@ jobs:
 
       - name: Build APK
         working-directory: android
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
 
       - name: Assert RECORD_AUDIO in built APK manifest
         # Issue #302: expo-image-picker with microphonePermission: false emits
