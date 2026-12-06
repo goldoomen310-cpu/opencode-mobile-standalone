@@ -125,7 +125,8 @@ fn to_number(v: &Value) -> f64 {
     }
 }
 
-fn marker(v: &Value, key: &str) -> Option<&Value> {
+#[allow(clippy::elided_lifetimes_in_paths)]
+fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
     match v {
         Value::Object(map) if map.len() == 1 => map.get(key),
         _ => None,
