@@ -1,0 +1,314 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\opencode-mobile-standalone\\src\\lib",
+  "unit": "v2-shape.ts",
+  "language": "ts",
+  "kind": "wasm",
+  "crate_name": "v2-shape-rs",
+  "exports": [
+    {
+      "name": "toSessionValue",
+      "file": "v2-shape.ts",
+      "line": 217,
+      "params": [
+        {
+          "name": "info",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toMessageWithPartsValue",
+      "file": "v2-shape.ts",
+      "line": 326,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toPermissionRequestValue",
+      "file": "v2-shape.ts",
+      "line": 380,
+      "params": [
+        {
+          "name": "req",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toQuestionRequestValue",
+      "file": "v2-shape.ts",
+      "line": 403,
+      "params": [
+        {
+          "name": "form",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "formAnswerFromFieldsValue",
+      "file": "v2-shape.ts",
+      "line": 442,
+      "params": [
+        {
+          "name": "fields",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "answers",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toAgentValue",
+      "file": "v2-shape.ts",
+      "line": 473,
+      "params": [
+        {
+          "name": "a",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toCommandValue",
+      "file": "v2-shape.ts",
+      "line": 492,
+      "params": [
+        {
+          "name": "c",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toProjectValue",
+      "file": "v2-shape.ts",
+      "line": 502,
+      "params": [
+        {
+          "name": "p",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toFileEntriesValue",
+      "file": "v2-shape.ts",
+      "line": 512,
+      "params": [
+        {
+          "name": "location",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "entries",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "toProviderCatalogValue",
+      "file": "v2-shape.ts",
+      "line": 540,
+      "params": [
+        {
+          "name": "providers",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "models",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "defaultModel",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "V2EventTranslator",
+      "file": "v2-shape.ts",
+      "line": 602,
+      "reason": "class: stateful SSE translator class stays in JS"
+    },
+    {
+      "name": "rememberPermissionRequest",
+      "file": "v2-shape.ts",
+      "line": 190,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "rememberForm",
+      "file": "v2-shape.ts",
+      "line": 194,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "forgetPendingRequest",
+      "file": "v2-shape.ts",
+      "line": 198,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "pendingRequestInfo",
+      "file": "v2-shape.ts",
+      "line": 202,
+      "reason": "module-level pending-request registry state stays in JS"
+    },
+    {
+      "name": "clearPendingRequests",
+      "file": "v2-shape.ts",
+      "line": 206,
+      "reason": "returns nothing: the recording only compares return values, so a port that does nothing would pass"
+    },
+    {
+      "name": "toSession",
+      "file": "v2-shape.ts",
+      "line": 212,
+      "reason": "uses `Session`, which mentions `Carried`, a class or library type"
+    },
+    {
+      "name": "toMessageWithParts",
+      "file": "v2-shape.ts",
+      "line": 321,
+      "reason": "uses `MessageWithParts`, which mentions `User`, a class or library type"
+    },
+    {
+      "name": "toPermissionRequest",
+      "file": "v2-shape.ts",
+      "line": 375,
+      "reason": "typed original delegates to the ported Value core"
+    },
+    {
+      "name": "toQuestionRequest",
+      "file": "v2-shape.ts",
+      "line": 398,
+      "reason": "typed original delegates to the ported Value core"
+    },
+    {
+      "name": "formAnswerFromFields",
+      "file": "v2-shape.ts",
+      "line": 437,
+      "reason": "typed original delegates to the ported Value core"
+    },
+    {
+      "name": "toAgent",
+      "file": "v2-shape.ts",
+      "line": 468,
+      "reason": "typed original delegates to the ported Value core"
+    },
+    {
+      "name": "toCommand",
+      "file": "v2-shape.ts",
+      "line": 487,
+      "reason": "typed original delegates to the ported Value core"
+    },
+    {
+      "name": "toProject",
+      "file": "v2-shape.ts",
+      "line": 497,
+      "reason": "typed original delegates to the ported Value core"
+    },
+    {
+      "name": "toFileEntries",
+      "file": "v2-shape.ts",
+      "line": 507,
+      "reason": "typed original delegates to the ported Value core"
+    },
+    {
+      "name": "toProviderCatalog",
+      "file": "v2-shape.ts",
+      "line": 527,
+      "reason": "typed original delegates to the ported Value core"
+    }
+  ],
+  "end_state": "replace"
+}

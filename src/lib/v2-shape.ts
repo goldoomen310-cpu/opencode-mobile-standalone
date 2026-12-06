@@ -210,27 +210,33 @@ export function clearPendingRequests(): void {
 // --- conversions ---------------------------------------------------------------
 
 export function toSession(info: V2SessionInfo): Session {
+  return toSessionValue(info) as never
+}
+
+/** Untyped core of toSession, split out for the Rust port. */
+export function toSessionValue(info: unknown): unknown {
+  const info2 = info as V2SessionInfo
   return {
-    id: info.id,
+    id: info2.id,
     slug: "",
-    projectID: info.projectID,
-    directory: info.location?.directory ?? "",
-    parentID: info.parentID,
-    title: info.title ?? "",
+    projectID: info2.projectID,
+    directory: info2.location?.directory ?? "",
+    parentID: info2.parentID,
+    title: info2.title ?? "",
     version: "",
     // #187: carry agent/model/idle — V2SessionInfo has them, the old mapping
     // dropped them, and the subagent rows need them without a per-child fetch.
     // Omitted (not undefined-valued) when the server sends none, so the
     // mapped shape is unchanged for sessions without them.
-    ...(info.agent !== undefined ? { agent: info.agent } : {}),
-    ...(info.model ? { model: { providerID: info.model.providerID, modelID: info.model.id } } : {}),
+    ...(info2.agent !== undefined ? { agent: info2.agent } : {}),
+    ...(info2.model ? { model: { providerID: info2.model.providerID, modelID: info2.model.id } } : {}),
     time: {
-      created: info.time?.created ?? 0,
-      updated: info.time?.updated ?? 0,
-      archived: info.time?.archived,
-      ...(info.time?.idle !== undefined ? { idle: info.time.idle } : {}),
+      created: info2.time?.created ?? 0,
+      updated: info2.time?.updated ?? 0,
+      archived: info2.time?.archived,
+      ...(info2.time?.idle !== undefined ? { idle: info2.time.idle } : {}),
     },
-    revert: info.revert ? { messageID: info.revert.messageID, partID: info.revert.partID } : undefined,
+    revert: info2.revert ? { messageID: info2.revert.messageID, partID: info2.revert.partID } : undefined,
   }
 }
 
@@ -313,8 +319,14 @@ function assistantParts(messageID: string, content: V2AssistantContentPart[] | u
 // with parts, so markers are dropped and the rest reshaped. Input is expected
 // oldest-first (order=asc); output preserves that order.
 export function toMessageWithParts(messages: V2Message[]): MessageWithParts[] {
+  return toMessageWithPartsValue(messages) as never
+}
+
+/** Untyped core of toMessageWithParts, split out for the Rust port. */
+export function toMessageWithPartsValue(messages: unknown): unknown {
+  const messages2 = messages as V2Message[]
   const out: MessageWithParts[] = []
-  for (const m of messages) {
+  for (const m of messages2) {
     if (m.type === "user") {
       out.push({
         info: {
@@ -361,13 +373,19 @@ export function toMessageWithParts(messages: V2Message[]): MessageWithParts[] {
 }
 
 export function toPermissionRequest(req: V2PermissionRequest) {
+  return toPermissionRequestValue(req) as never
+}
+
+/** Untyped core of toPermissionRequest, split out for the Rust port. */
+export function toPermissionRequestValue(req: unknown): unknown {
+  const req2 = req as V2PermissionRequest
   return {
-    id: req.id,
-    sessionID: req.sessionID,
-    permission: req.action,
-    patterns: req.resources || [],
-    metadata: req.metadata || {},
-    tool: req.source?.type === "tool" && req.source.messageID ? { messageID: req.source.messageID, callID: req.source.id ?? "" } : undefined,
+    id: req2.id,
+    sessionID: req2.sessionID,
+    permission: req2.action,
+    patterns: req2.resources || [],
+    metadata: req2.metadata || {},
+    tool: req2.source?.type === "tool" && req2.source.messageID ? { messageID: req2.source.messageID, callID: req2.source.id ?? "" } : undefined,
   }
 }
 
@@ -378,7 +396,13 @@ function answerFields(fields: V2FormField[]): V2FormField[] {
 }
 
 export function toQuestionRequest(form: V2FormInfo) {
-  const questions = answerFields(form.fields).map((f) => {
+  return toQuestionRequestValue(form) as never
+}
+
+/** Untyped core of toQuestionRequest, split out for the Rust port. */
+export function toQuestionRequestValue(form: unknown): unknown {
+  const form2 = form as V2FormInfo
+  const questions = answerFields(form2.fields).map((f) => {
     const options = (f.options || []).map((o) => ({ label: o.label || o.value, description: o.description || "" }))
     if (f.type === "boolean") {
       return {
@@ -402,8 +426,8 @@ export function toQuestionRequest(form: V2FormInfo) {
     }
   })
   return {
-    id: form.id,
-    sessionID: form.sessionID,
+    id: form2.id,
+    sessionID: form2.sessionID,
     questions,
     tool: undefined,
   }
@@ -411,10 +435,17 @@ export function toQuestionRequest(form: V2FormInfo) {
 
 // Map QuestionPrompt's label-based answers back to v2's keyed Form.Answer.
 export function formAnswerFromFields(fields: V2FormField[] | undefined, answers: string[][]): Record<string, unknown> {
+  return formAnswerFromFieldsValue(fields, answers) as never
+}
+
+/** Untyped core of formAnswerFromFields, split out for the Rust port. */
+export function formAnswerFromFieldsValue(fields: unknown, answers: unknown): unknown {
+  const fields2 = fields as V2FormField[] | undefined
+  const answers2 = answers as string[][]
   const answer: Record<string, unknown> = {}
-  for (let i = 0; i < (fields || []).length; i++) {
-    const f = fields![i]
-    const selected = answers[i] || []
+  for (let i = 0; i < (fields2 || []).length; i++) {
+    const f = fields2![i]
+    const selected = answers2[i] || []
     const valueOf = (label: string): string => {
       const opt = (f.options || []).find((o) => (o.label || o.value) === label)
       return opt ? opt.value : label
@@ -435,29 +466,54 @@ export function formAnswerFromFields(fields: V2FormField[] | undefined, answers:
 }
 
 export function toAgent(a: V2AgentInfo): Agent {
+  return toAgentValue(a) as never
+}
+
+/** Untyped core of toAgent, split out for the Rust port. */
+export function toAgentValue(a: unknown): unknown {
+  const a2 = a as V2AgentInfo
   return {
-    name: a.id,
-    description: a.description,
-    mode: a.mode,
-    hidden: a.hidden,
-    color: a.color,
-    model: a.model ? { modelID: a.model.id, providerID: a.model.providerID } : undefined,
+    name: a2.id,
+    description: a2.description,
+    mode: a2.mode,
+    hidden: a2.hidden,
+    color: a2.color,
+    model: a2.model ? { modelID: a2.model.id, providerID: a2.model.providerID } : undefined,
     options: {},
-    steps: a.steps,
+    steps: a2.steps,
   }
 }
 
 export function toCommand(c: V2CommandInfo): Command {
-  return { name: c.name, description: c.description, template: "", hints: [], mcp: false }
+  return toCommandValue(c) as never
+}
+
+/** Untyped core of toCommand, split out for the Rust port. */
+export function toCommandValue(c: unknown): unknown {
+  const c2 = c as V2CommandInfo
+  return { name: c2.name, description: c2.description, template: "", hints: [], mcp: false }
 }
 
 export function toProject(p: V2ProjectInfo): Project {
-  return { id: p.id, name: p.canonical, path: { cwd: p.canonical, root: p.canonical, absolute: p.canonical } }
+  return toProjectValue(p) as never
+}
+
+/** Untyped core of toProject, split out for the Rust port. */
+export function toProjectValue(p: unknown): unknown {
+  const p2 = p as V2ProjectInfo
+  return { id: p2.id, name: p2.canonical, path: { cwd: p2.canonical, root: p2.canonical, absolute: p2.canonical } }
 }
 
 export function toFileEntries(location: V2LocationRef | undefined, entries: V2FsEntry[]): FileEntry[] {
-  const base = location?.directory ?? ""
-  return entries.map((e) => ({
+  return toFileEntriesValue(location, entries) as never
+}
+
+/** Untyped core of toFileEntries, split out for the Rust port. */
+export function toFileEntriesValue(location: unknown, entries: unknown): unknown {
+  const location2 = location as V2LocationRef | undefined
+  const entries2 = entries as V2FsEntry[]
+  const base = location2?.directory ?? ""
+  return entries2.map((e) => ({
     name: e.path.split("/").filter(Boolean).pop() || e.path,
     path: e.path,
     absolute: e.path.startsWith("/") ? e.path : `${base}/${e.path}`.replace(/\/{2,}/g, "/"),
@@ -477,12 +533,20 @@ export function toProviderCatalog(
   default: Record<string, string>
   connected: string[]
 } {
+  return toProviderCatalogValue(providers, models, defaultModel) as never
+}
+
+/** Untyped core of toProviderCatalog, split out for the Rust port. */
+export function toProviderCatalogValue(providers: unknown, models: unknown, defaultModel: unknown): unknown {
+  const providers2 = providers as V2ProviderInfo[]
+  const models2 = models as V2ModelInfo[]
+  const defaultModel2 = defaultModel as V2ModelInfo | null
   const byProvider = new Map<string, { id: string; name: string; models: Record<string, any> }>()
-  for (const p of providers || []) {
+  for (const p of providers2 || []) {
     byProvider.set(p.id, { id: p.id, name: p.name, models: {} })
   }
   const connected = new Set<string>()
-  for (const m of models || []) {
+  for (const m of models2 || []) {
     if (!byProvider.has(m.providerID)) {
       byProvider.set(m.providerID, { id: m.providerID, name: m.providerID, models: {} })
     }
@@ -508,7 +572,7 @@ export function toProviderCatalog(
     }
   }
   const defaultByProvider: Record<string, string> = {}
-  if (defaultModel) defaultByProvider[defaultModel.providerID] = defaultModel.id
+  if (defaultModel2) defaultByProvider[defaultModel2.providerID] = defaultModel2.id
   return {
     all: Array.from(byProvider.values()).filter((p) => Object.keys(p.models).length > 0),
     default: defaultByProvider,
