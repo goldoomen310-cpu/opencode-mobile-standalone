@@ -125,10 +125,9 @@ fn to_number(v: &Value) -> f64 {
     }
 }
 
-#[allow(clippy::elided_lifetimes_in_paths)]
-fn marker<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {
+fn marker(v: &Value, key: &'static str) -> Option<Value> {
     match v {
-        Value::Object(map) if map.len() == 1 => map.get(key),
+        Value::Object(map) if map.len() == 1 => map.get(key).cloned(),
         _ => None,
     }
 }
@@ -142,10 +141,13 @@ fn jsify(v: &Value) -> Result<Option<Value>, String> {
     if marker(v, "$bigint").is_some() {
         return Err("TypeError: Do not know how to serialize a BigInt".to_string());
     }
-    if let Some(date) = marker(v, "$date").and_then(Value::as_str) {
-        return Ok(Some(Value::String(date.to_string())));
+    if let Some(date) = marker(v, "$date").and_then(|val| val.as_str().map(str::to_string)) {
+        return Ok(Some(Value::String(date)));
     }
-    if let Some(units) = marker(v, "$utf16").and_then(Value::as_array) {
+    if let Some(units) = marker(v, "$utf16").and_then(|val| match val {
+        Value::Array(items) => Some(items),
+        _ => None,
+    }) {
         let units: Vec<u16> = units
             .iter()
             .filter_map(|u| u.as_u64().and_then(|n| u16::try_from(n).ok()))
@@ -633,7 +635,7 @@ fn answer_fields(fields: &Value) -> Result<Vec<Value>, String> {
     Ok(out)
 }
 
-fn first_truthy<'a>(values: &[&'a Value]) -> Value {
+fn first_truthy(values: &[&Value]) -> Value {
     for v in values {
         if js_truthy(v) {
             return (*v).clone();
@@ -787,8 +789,7 @@ pub fn form_answer_from_fields_value(fields: Value, answers: Value) -> Result<Va
             if !matches!(&selected, Value::Array(_)) {
                 return Err("TypeError: selected.map is not a function".to_string());
             }
-            let mapped: Result<Vec<Value>, String> =
-                selected_items.iter().map(|v| value_of(v)).collect();
+            let mapped: Result<Vec<Value>, String> = selected_items.iter().map(value_of).collect();
             answer.insert(key, Value::Array(mapped?));
         } else if ty == Value::String("boolean".to_string()) {
             let first = &selected_items[0];
@@ -897,11 +898,8 @@ pub fn to_file_entries_value(location: Value, entries: Value) -> Result<Value, S
         let Value::String(path_text) = &path_v else {
             return Err("TypeError: path.split is not a function".to_string());
         };
-        let last_segment = path_text
-            .split('/')
-            .filter(|seg| !seg.is_empty())
-            .last()
-            .unwrap_or(path_text.as_str());
+        let segments: Vec<&str> = path_text.split('/').filter(|seg| !seg.is_empty()).collect();
+        let last_segment = segments.last().copied().unwrap_or(path_text.as_str());
         let name = if last_segment.is_empty() {
             path_text.clone()
         } else {
@@ -983,6 +981,8 @@ fn iterable_or_empty(v: &Value) -> Result<Vec<Value>, String> {
     }
 }
 
+type ProviderEntry = (Value, Value, Vec<(String, Value)>);
+
 /// Port of `toProviderCatalogValue` (`v2-shape.ts`).
 pub fn to_provider_catalog_value(
     providers: Value,
@@ -990,10 +990,10 @@ pub fn to_provider_catalog_value(
     default_model: Value,
 ) -> Result<Value, String> {
     // (provider key, entry object with models as ordered pairs)
-    let mut by_provider: Vec<(Value, Value, Vec<(String, Value)>)> = Vec::new();
-    let find_entry = |list: &Vec<(Value, Value, Vec<(String, Value)>)>,
-                      key: &Value|
-     -> Option<usize> { list.iter().position(|(k, _, _)| key_eq(k, key)) };
+    let mut by_provider: Vec<ProviderEntry> = Vec::new();
+    let find_entry = |list: &Vec<ProviderEntry>, key: &Value| -> Option<usize> {
+        list.iter().position(|(k, _, _)| key_eq(k, key))
+    };
     for p in &iterable_or_empty(&providers)? {
         let pid = prop_strict(p, "id")?;
         by_provider.push((
